@@ -70,6 +70,12 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 | [`fde-engagement`](skills/fde/fde-engagement/README.md) | Run, teach, review, or report on an end-to-end FDE engagement |
 | [`fde-readout`](skills/fde/fde-readout/README.md) | Build evidence-bound FDE readouts as HTML, PowerPoint, or both |
 
+### Presentations
+
+| Skill | Use it for |
+|---|---|
+| [`findings-deck`](skills/presentations/findings-deck/README.md) | Turn findings and their sources into one HTML slide deck that opens offline |
+
 ## How skills are tested
 
 Each change is checked for package validity, activation accuracy, output behavior, regressions, and instruction cost. Static readiness and actual effectiveness are reported separately.
@@ -115,15 +121,23 @@ npx skills@latest update --project -y
 ├── drafts/
 │   └── README.md
 └── skills/
-    └── fde/
-        ├── fde-engagement/
-        │   ├── SKILL.md
-        │   ├── README.md
-        │   ├── assets/
-        │   ├── evals/
-        │   ├── references/
-        │   └── scripts/
-        └── fde-readout/
+    ├── fde/
+    │   ├── fde-engagement/
+    │   │   ├── SKILL.md
+    │   │   ├── README.md
+    │   │   ├── assets/
+    │   │   ├── evals/
+    │   │   ├── references/
+    │   │   └── scripts/
+    │   └── fde-readout/
+    │       ├── SKILL.md
+    │       ├── README.md
+    │       ├── assets/
+    │       ├── evals/
+    │       ├── references/
+    │       └── scripts/
+    └── presentations/
+        └── findings-deck/
             ├── SKILL.md
             ├── README.md
             ├── assets/

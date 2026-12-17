@@ -1,5 +1,11 @@
 # Third-party notices
 
+## Findings deck
+
+[Asta Sans](skills/presentations/findings-deck/assets/asta-sans-latin-variable.woff2) is distributed under the [SIL Open Font License](skills/presentations/findings-deck/assets/OFL.txt). Copyright 2024 The Asta Sans Project Authors.
+
+The [icon set](skills/presentations/findings-deck/assets/icons.json) contains Lucide shapes (ISC), including Feather-derived work (MIT), from React Icons (MIT). See the [copyright notices and licenses](skills/presentations/findings-deck/assets/icons-LICENSE.txt).
+
 ## No AI Slop
 
 This repository adapts editing concepts and named writing-pattern categories from [Peter Yang's No AI Slop skill](https://github.com/petergyang/no-ai-slop), version 1.0.6.

@@ -1,0 +1,27 @@
+{
+  "skill_name": "findings-deck",
+  "should_trigger": [
+    "Turn these inspection findings and log excerpts into a self-contained HTML presentation.",
+    "I need slides of our survey results that open in a browser with no internet.",
+    "Make an offline deck from the trial results with the source under each claim.",
+    "Present the counts in this findings JSON as a dark browser deck.",
+    "Put these research observations into one HTML slide file I can send to reviewers.",
+    "Show our measured outcomes and their evidence as slides I can open from disk.",
+    "Build a light HTML presentation of the audit findings, including the sample sizes.",
+    "I have observations and citations but no numbers. Make a browser slide deck.",
+    "Make an offline findings presentation from the attached field notes.",
+    "Turn this comparison into evidence slides for a browser, with the proposed action clearly labeled."
+  ],
+  "should_not_trigger": [
+    "Summarize the findings in an email.",
+    "Build a live dashboard that refreshes the chart from a database.",
+    "Make an editable PowerPoint pitch deck for a product launch.",
+    "Review this existing deck for awkward sentences.",
+    "Export our active customer engagement ReadoutPlan to HTML and PowerPoint.",
+    "Audit the evidence behind this claim and tell me if it holds up.",
+    "Give me a single bar chart in the chat.",
+    "Make a printable HTML invoice from these counts.",
+    "Create a slide template with no content.",
+    "Find the survey results and save the raw measurements as JSON."
+  ]
+}

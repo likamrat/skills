@@ -8,11 +8,13 @@ import {
   rm,
   writeFile,
 } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+const skills = manifest.skills.map((path) => basename(path));
 const cli = "npx";
 const version = process.env.SKILLS_SMOKE_VERSION ?? "1.5.22";
 const source = process.env.SKILLS_SMOKE_SOURCE ?? root;
@@ -62,12 +64,11 @@ try {
   const list = run(["add", source, "--list"]);
   check(list.status === 0, `source discovery failed:\n${list.output}`);
   check(
-    list.output.includes("fde-engagement") &&
-      list.output.includes("fde-readout"),
-    "source discovery did not list both skills",
+    skills.every((skill) => list.output.includes(skill)),
+    "source discovery did not list all registered skills",
   );
 
-  for (const skill of ["fde-engagement", "fde-readout"]) {
+  for (const skill of skills) {
     const cwd = await project(`install-${skill}`);
     const install = run(
       [
@@ -101,6 +102,15 @@ try {
       failures.push(
         `${skill} project install is missing SKILL.md or source preflight`,
       );
+    }
+    if (skill === "findings-deck") {
+      const installed = join(cwd, ".agents", "skills", skill);
+      const deck = spawnSync(process.execPath, [
+        join(installed, "scripts", "render.mjs"),
+        join(installed, "assets", "example.json"),
+        "example.html",
+      ], { cwd, encoding: "utf8" });
+      check(deck.status === 0, `installed findings deck failed: ${deck.stderr}`);
     }
     if (skill === "fde-readout") {
       try {
@@ -184,7 +194,7 @@ try {
     { cwd: wildcardCwd },
   );
   check(wildcard.status === 0, `wildcard install failed:\n${wildcard.output}`);
-  for (const skill of ["fde-engagement", "fde-readout"]) {
+  for (const skill of skills) {
     try {
       await access(
         join(wildcardCwd, ".agents", "skills", skill, "SKILL.md"),
