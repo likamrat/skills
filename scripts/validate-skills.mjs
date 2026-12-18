@@ -120,7 +120,7 @@ const engagementPreflight = await readFile(
   join(root, "skills", "fde", "fde-engagement", "scripts", "preflight-sources.mjs"),
   "utf8",
 );
-for (const directory of ["skills/fde/fde-readout", "skills/presentations/editorial-slides-html"]) {
+for (const directory of ["skills/fde/fde-readout", "skills/presentations/html-slides-editorial"]) {
   const preflight = await readFile(join(root, directory, "scripts", "preflight-sources.mjs"), "utf8");
   check(engagementPreflight === preflight, `${directory} must use the same standalone source preflight`);
 }

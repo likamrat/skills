@@ -1,10 +1,10 @@
-# Editorial Slides HTML
+# HTML Slides: Editorial
 
 Turn a set of findings into one HTML presentation. Each slide pairs a claim with the observation behind it and a source the reader can check. Long evidence continues on another slide with the same citation.
 
 ## Install
 
-Follow the [30-second setup](../../../README.md#installation-30-second-setup) and select `editorial-slides-html`. Rendering uses Node.js without additional packages.
+Follow the [30-second setup](../../../README.md#installation-30-second-setup) and select `html-slides-editorial`. Rendering uses Node.js without additional packages.
 
 ## Use
 

@@ -1,7 +1,7 @@
 {
-  "skill_name": "editorial-slides-html",
+  "skill_name": "html-slides-editorial",
   "should_trigger": [
-    "Turn these inspection findings and log excerpts into a self-contained HTML presentation.",
+    "Turn these inspection findings and log excerpts into self-contained HTML slides using the Editorial theme.",
     "I need slides of our survey results that open in a browser with no internet.",
     "Make an offline deck from the trial results with the source under each claim.",
     "Present the counts in this findings JSON as a dark browser deck.",

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const example = join(root, "assets", "example.json");
-const directory = await mkdtemp(join(tmpdir(), "editorial-slides-html-"));
+const directory = await mkdtemp(join(tmpdir(), "html-slides-editorial-"));
 const render = (...args) => spawnSync(process.execPath, [join(root, "scripts", "render.mjs"), ...args], {
   cwd: directory, encoding: "utf8",
 });
@@ -74,7 +74,7 @@ try {
   assert.doesNotMatch(zeroHtml, /NaN|Infinity/);
   assert.match(zeroHtml, /Left<\/span><strong>0<\/strong>/);
   assert.match(zeroHtml, /Right<\/span><strong>0<\/strong>/);
-  console.log("Editorial Slides HTML: both themes, evidence, assets, continuation, input errors and safe saves passed.");
+  console.log("HTML Slides: Editorial passed both color modes, evidence, assets, continuation, input errors and safe saves.");
 } finally {
   await rm(directory, { recursive: true, force: true });
 }

@@ -103,7 +103,7 @@ try {
         `${skill} project install is missing SKILL.md or source preflight`,
       );
     }
-    if (skill === "editorial-slides-html") {
+    if (skill === "html-slides-editorial") {
       const installed = join(cwd, ".agents", "skills", skill);
       const deck = spawnSync(process.execPath, [
         join(installed, "scripts", "render.mjs"),

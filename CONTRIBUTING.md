@@ -15,6 +15,8 @@ skills/
 
 Use a short, recognizable category name. Forward deployed engineering (FDE) skills belong under `skills/fde/` and use names such as `fde-engagement`, `fde-readout`, or `fde-evals`. Keep unrelated work in a sibling category instead of placing it under FDE.
 
+For HTML slide themes, use `skills/presentations/html-slides-<theme>/` and title the skill `HTML Slides: <Theme>`. For example, `html-slides-editorial` appears as **HTML Slides: Editorial**.
+
 ## Drafts
 
 Keep experimental packages under:

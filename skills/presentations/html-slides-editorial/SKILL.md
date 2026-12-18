@@ -1,7 +1,7 @@
 ---
-name: editorial-slides-html
+name: html-slides-editorial
 description: >-
-  Use when the user wants findings, observations, or measured results turned into an offline HTML presentation, with evidence and sources on each slide. Also use for a browser slide deck from a findings JSON file.
+  Use when the user wants HTML slides in the Editorial theme or an offline presentation of findings, observations, or measured results with evidence and sources on each slide. Also use for a browser slide deck from a findings JSON file.
 license: MIT
 compatibility: Requires Node.js 18+ and local file access to render. Playback needs only a browser.
 metadata:
@@ -9,7 +9,7 @@ metadata:
   version: "0.1.0"
 ---
 
-# Editorial Slides HTML
+# HTML Slides: Editorial
 
 Give readers one claim per slide and enough evidence to check it. Deliver one self-contained HTML file. For an editable PowerPoint, a customer engagement decision readout, or a live dashboard, use the workflow for that format.
 
