@@ -39,7 +39,7 @@ Start with what the audience needs to understand or decide. Give the cover a tit
 
 Count the cover and continuation pages toward the requested length unless the brief excludes them. Count a separate appendix only when the limit covers the whole deck. For a short decision talk, lead with the recommendation, show the strongest counterargument and close with the decision and its conditions.
 
-For a quiz, mystery or live reveal, set `hideUpcomingPreviews` to `true`. Put the question before the answer. Use `takeawayLabel` to name a callout in the audience's language, such as "Your turn" or "Clue". Check the slide picker from the question slide before presenting.
+For a quiz, mystery or live reveal, set `hideUpcomingPreviews` to `true`. Use `takeawayLabel` for prompts such as "Your turn" or "Clue". At each pause, [check what the audience already knows](references/layouts.md#read-the-sequence). Move details that give away the answer to the reveal slide.
 
 Let the `headline` state the point. Use `content` for a consequence, qualification or question. Cut recaps and move supporting calculations to the appendix.
 
@@ -107,9 +107,10 @@ Calculate from the original figures. Keep full precision through intermediate st
 Open the copy directly in a browser. The template validates the plan on opening. If it reports an error, correct the named field in the copy and reload. Shorten labels without changing meaning or units. Long passages continue on another slide.
 
 1. Count rendered slides, including continuations. Recalculate derived claims from the brief. Check arrow directions and use **Data** to verify readings and gaps. Keep roles, timing, assumptions and limits consistent across headlines, charts, recommendations, the appendix and your reply.
-2. Open **Check fit** from the slide counter. Fix overflow and split words. On slides flagged for scrolling, [cut repeated text](references/layouts.md#check-the-fit) and recheck before splitting. Preserve readings, connections, citations and caveats. Report any slides that still need scrolling.
+2. Open **Check fit** from the slide counter. Fix overflow and split words. On slides flagged for scrolling, [cut repeated text](references/layouts.md#check-the-fit) before splitting. Preserve readings, connections, citations and caveats.
 3. Desktop previews show one 16:9 slide at a time. Narrow touchscreens start in reading view. Use **Read** and **Present** to inspect both layouts on the same slide. Resizing alone does not switch views.
 4. When viewport controls are available, inspect every slide at 1440 × 900 in presentation view and 390 × 844 in reading view, in light and dark. Check the bottom of each slide against the navigation bar, diagram reading order, fonts, icons and console errors. Select a thumbnail and verify the progress bar and continuation order.
-5. Report only the views you inspected. If limited to a panel, distinguish the size check from a visual review. If you cannot open the file, say so. Do not build a test runner.
+5. After the last edit, reopen the saved file and run **Check fit** again. Match the slide count to the final deck. Report any slide numbers still flagged for scrolling, even if the width fits. Claim no scrolling only if the final check confirms it at 390 × 844 and no observed view contradicts it.
+6. Distinguish measured fit from views you inspected. If you could not check the final file, say so. Do not build a test runner.
 
 Return the full path to the HTML file. Do not publish or send the deck on the user's behalf without a separate request.
