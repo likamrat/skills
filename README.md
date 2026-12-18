@@ -86,7 +86,7 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 
 [![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)](docs/images/html-slides-editorial.png?raw=true)
 
-[Browse the Editorial gallery](docs/html-slides-editorial-gallery.md) or download the [standalone template](skills/presentations/html-slides-editorial/assets/template.html) and open it in a browser. The same file works as widescreen slides and a scrolling phone view.
+[Browse the gallery](docs/html-slides-editorial-gallery.md) or try the [standalone template](skills/presentations/html-slides-editorial/assets/template.html).
 
 ## How skills are tested
 

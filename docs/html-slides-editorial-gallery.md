@@ -2,8 +2,6 @@
 
 [Back to the Editorial README](../skills/presentations/html-slides-editorial/README.md)
 
-Select a thumbnail to open the original image. If the browser scales it down to fit, click the image once to zoom in. Use Ctrl+click or Command+click on a thumbnail to open it in a separate tab.
-
 - [Diagrams and processes](#diagrams-and-processes)
 - [Charts and numbers](#charts-and-numbers)
 - [Story and structure](#story-and-structure)
@@ -51,6 +49,6 @@ Select a thumbnail to open the original image. If the browser scales it down to 
 | **Check fit** | **Print layout** |
 | [![Slide picker showing the desktop and phone sizing report.](images/html-slides-editorial/fit.png)](images/html-slides-editorial/fit.png?raw=true) | [![Four printed pages show a cover, chart, process and architecture diagram without the navigation controls.](images/html-slides-editorial/print.png)](images/html-slides-editorial/print.png?raw=true) |
 
-See the [layout guide](../skills/presentations/html-slides-editorial/references/layouts.md) for help choosing a format.
+[Layout guide](../skills/presentations/html-slides-editorial/references/layouts.md)
 
 [Back to the Editorial README](../skills/presentations/html-slides-editorial/README.md)

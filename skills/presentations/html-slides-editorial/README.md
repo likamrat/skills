@@ -1,10 +1,8 @@
 # HTML Slides: Editorial
 
-Turn an outline, a story, or a lesson into one HTML file that opens offline. Start with a headline and a paragraph. Add a chart, a diagram, or a decision where the audience needs it.
+Turn your notes into a single HTML presentation that works offline. Present in widescreen or scroll through the same deck on your phone.
 
 ## Featured examples
-
-Select a thumbnail to open the full-size image.
 
 | Architecture diagram | Shaded line with notes |
 |:---:|:---:|
@@ -12,11 +10,11 @@ Select a thumbnail to open the full-size image.
 | **Connected steps** | **Progress with colored numbers** |
 | [![Four steps take a book from selection to checkout.](../../../docs/images/html-slides-editorial/flow.png)](../../../docs/images/html-slides-editorial/flow.png?raw=true) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png?raw=true) |
 
-**[Browse all 26 examples](../../../docs/html-slides-editorial-gallery.md)**, including chart styles, story layouts, phone views and print.
+[All 26 examples](../../../docs/html-slides-editorial-gallery.md)
 
 ## Install
 
-Follow the [30-second setup](../../../README.md#installation-30-second-setup) and select `html-slides-editorial`. The [standalone template](assets/template.html) also works on its own. Open it in a browser with JavaScript enabled.
+Choose `html-slides-editorial` in the [30-second setup](../../../README.md#installation-30-second-setup).
 
 ## Use
 
@@ -25,23 +23,19 @@ Turn my workshop outline into offline HTML slides in the Editorial theme.
 Open with a scene from the park and finish with a question for the group.
 ```
 
-The agent copies the template and fills in the [slide plan](references/input.md). The browser checks the plan, lays out the slides and draws the charts. Long passages continue on another slide. The [layout guide](references/layouts.md) explains when to use each format.
+For a [red-to-green trend](references/input.md#progress-colors), specify whether to color the endpoints or all visible values. See the [layout guide](references/layouts.md) for other chart and diagram options.
 
-To highlight improvement, ask for a [red-to-green trend](references/input.md#progress-colors). Choose whether to color just the first and last numbers or every visible reading.
+Under the slide counter, **Check fit** flags overflow and lists slides that need scrolling on a 390 × 844 phone. **Data** shows every reading on a trend chart, including gaps.
 
-## Example
+## Standalone template
 
-Open [template.html](assets/template.html) to see the fictional book cart workshop. Slide 3 pairs a shaded line with two observations and a note on the limits of the count. The file includes the [sample plan](assets/example.json), font, icons, layout rules, controls and license notices. Move or share the HTML file alone.
+Download [template.html](assets/template.html) and open it in a browser with JavaScript enabled. The [sample plan](assets/example.json) covers a book cart workshop.
 
-To make a deck by hand, save a copy and open it in a text editor. Replace the JSON inside the `slide-plan` block near the top. Keep the surrounding tags and escape literal `<` characters in the JSON as `\u003c`. Save and refresh the browser. To start in dark mode, set `data-theme="dark"` on the opening `<html>` tag.
+To edit a copy by hand, replace the JSON inside `slide-plan` with [your own plan](references/input.md). Keep the surrounding tags and escape literal `<` characters as `\u003c`. For dark mode, set `data-theme="dark"` on the opening `<html>` tag.
 
-Desktop windows and side panels open in presentation view. Use the arrows or Page Up and Page Down to move one 16:9 slide at a time. Select **Read** to scroll through the deck with larger text. Narrow touchscreens start in reading view. Select **Present** to see the current slide in widescreen. Resizing the window keeps your choice.
+**Read** and **Present** switch views without losing your place. Print gives you one 16:9 slide per page.
 
-Select the slide counter to jump to a slide. Switch between light and dark with the bottom control. Select **Data** on a trend slide to read every value, including gaps. Print uses one widescreen slide per page without the controls.
-
-Before sharing, select the slide counter and **Check fit**. It checks desktop slide boundaries and tells you which slides need scrolling on a 390 × 844 phone, even when you only have a narrow preview panel. Open the flagged slides to decide what to shorten or split.
-
-The [local source checker](assets/check-sources.html) is only for inspecting third-party material before the agent reads it. It does not send files anywhere and is not part of the presentation.
+The separate [source checker](assets/check-sources.html) checks third-party files locally before the agent reads them.
 
 ## License
 
