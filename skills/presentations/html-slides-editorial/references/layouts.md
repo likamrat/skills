@@ -58,4 +58,6 @@ For a short talk with supporting detail, end the main sequence with the decision
 
 **Check fit** measures desktop edges, phone width, split words and scrolling at 390 × 844. Check flagged slides in reading view. A long metric value moves below its label and note when they cannot fit side by side.
 
-Prefer a short value with the baseline in its note. Cut text that repeats a chart, shorten step descriptions and move supporting detail to the appendix. If the evidence still needs more space, keep it readable and report the scroll. Recount the main slides after any split.
+For a crowded chart, shorten the headline and caption before cutting data. Keep units visible. For a metric, put the baseline in its note. For a diagram, remove optional descriptions that repeat component names, destinations or a process already explained. Keep the actors, connections and any conditions on the handoff.
+
+Recheck the slide. If it still needs space, move supporting detail to the appendix or split at a natural boundary. Recount the main slides and report any remaining scroll.

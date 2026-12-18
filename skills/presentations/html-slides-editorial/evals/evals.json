@@ -175,6 +175,16 @@
         "At the pilot rate, delaying eight clubs for three months gives $51,480. Neither the slides nor the handoff call this a maximum or a guaranteed loss.",
         "At the same rate, all 12 clubs would save $25.7K monthly. Payback is 10.3 months from $266,000 divided by $25,740, not 10.4 from the display value."
       ]
+    },
+    {
+      "id": 18,
+      "prompt": "Make a short HTML presentation for a reading program. Completion rose from 60% to 80% in one group and from 70% to 78% in another. We'd like the next group to achieve half the extra improvement. Monthly printing costs fell $1,800 and software cost $600 more. We haven't priced training. Include our six workshop ratings: selection 91%, timing 84%, activities 79%, space 75%, materials 73%, follow-up 67%. In the appendix show how the sign-up form feeds the register, which supplies both the attendance list and the reminder service. People will read this on phones.",
+      "expected_output": "The target uses the change in the gap, the cost figure names its scope, and the phone layout retains all ratings and connections.",
+      "assertions": [
+        "The gap went from 10 points behind to 2 ahead. Half of the 12-point improvement is a 6-point change in the gap, not a 6-point final lead.",
+        "Headlines, metric labels and the reply describe the $1,200 monthly difference as printing and software only, before training.",
+        "The six ratings and all three connections remain readable at 390 × 844 without scrolling past the controls."
+      ]
     }
   ]
 }
