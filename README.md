@@ -15,8 +15,6 @@ I turn tasks from my day-to-day work into [Agent Skills](https://agentskills.io/
 
 ## Installation (30-second setup)
 
-Choose your skills and agents in the [installer](https://github.com/vercel-labs/skills).
-
 ```bash
 npx skills@latest add likamrat/skills
 ```
