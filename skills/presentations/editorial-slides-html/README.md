@@ -1,10 +1,10 @@
-# Findings deck
+# Editorial Slides HTML
 
 Turn a set of findings into one HTML presentation. Each slide pairs a claim with the observation behind it and a source the reader can check. Long evidence continues on another slide with the same citation.
 
 ## Install
 
-Follow the [30-second setup](../../../README.md#installation-30-second-setup) and select `findings-deck`. Rendering uses Node.js without additional packages.
+Follow the [30-second setup](../../../README.md#installation-30-second-setup) and select `editorial-slides-html`. Rendering uses Node.js without additional packages.
 
 ## Use
 
@@ -30,6 +30,6 @@ To start in dark mode, append `dark` to the command. Choose an unused output fil
 
 ## License
 
-The renderer adapts the [WIRE findings deck](https://github.com/likamrat/wire/tree/main/plugin/skills/wire-findings-deck) under the [MIT license](LICENSE).
+The renderer adapts [WIRE's HTML slide renderer](https://github.com/likamrat/wire/tree/main/plugin/skills/wire-findings-deck) under the [MIT license](LICENSE).
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for the font and icons.

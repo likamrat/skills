@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const example = join(root, "assets", "example.json");
-const directory = await mkdtemp(join(tmpdir(), "findings-deck-"));
+const directory = await mkdtemp(join(tmpdir(), "editorial-slides-html-"));
 const render = (...args) => spawnSync(process.execPath, [join(root, "scripts", "render.mjs"), ...args], {
   cwd: directory, encoding: "utf8",
 });
@@ -74,7 +74,7 @@ try {
   assert.doesNotMatch(zeroHtml, /NaN|Infinity/);
   assert.match(zeroHtml, /Left<\/span><strong>0<\/strong>/);
   assert.match(zeroHtml, /Right<\/span><strong>0<\/strong>/);
-  console.log("Findings deck: both themes, evidence, assets, continuation, input errors and safe saves passed.");
+  console.log("Editorial Slides HTML: both themes, evidence, assets, continuation, input errors and safe saves passed.");
 } finally {
   await rm(directory, { recursive: true, force: true });
 }

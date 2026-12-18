@@ -1,5 +1,5 @@
 {
-  "skill_name": "findings-deck",
+  "skill_name": "editorial-slides-html",
   "should_trigger": [
     "Turn these inspection findings and log excerpts into a self-contained HTML presentation.",
     "I need slides of our survey results that open in a browser with no internet.",

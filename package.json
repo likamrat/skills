@@ -21,7 +21,7 @@
   "skills": [
     "./skills/fde/fde-engagement",
     "./skills/fde/fde-readout",
-    "./skills/presentations/findings-deck"
+    "./skills/presentations/editorial-slides-html"
   ],
   "scripts": {
     "check": "node scripts/check-em-dashes.mjs && node scripts/check-acronyms.mjs && node scripts/validate-skills.mjs && node scripts/check-links.mjs --local && node scripts/test-fde-evaluator.mjs",

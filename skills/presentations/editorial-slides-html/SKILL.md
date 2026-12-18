@@ -1,5 +1,5 @@
 ---
-name: findings-deck
+name: editorial-slides-html
 description: >-
   Use when the user wants findings, observations, or measured results turned into an offline HTML presentation, with evidence and sources on each slide. Also use for a browser slide deck from a findings JSON file.
 license: MIT
@@ -9,7 +9,7 @@ metadata:
   version: "0.1.0"
 ---
 
-# Findings deck
+# Editorial Slides HTML
 
 Give readers one claim per slide and enough evidence to check it. Deliver one self-contained HTML file. For an editable PowerPoint, a customer engagement decision readout, or a live dashboard, use the workflow for that format.
 

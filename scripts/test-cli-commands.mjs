@@ -103,14 +103,14 @@ try {
         `${skill} project install is missing SKILL.md or source preflight`,
       );
     }
-    if (skill === "findings-deck") {
+    if (skill === "editorial-slides-html") {
       const installed = join(cwd, ".agents", "skills", skill);
       const deck = spawnSync(process.execPath, [
         join(installed, "scripts", "render.mjs"),
         join(installed, "assets", "example.json"),
         "example.html",
       ], { cwd, encoding: "utf8" });
-      check(deck.status === 0, `installed findings deck failed: ${deck.stderr}`);
+      check(deck.status === 0, `installed ${skill} failed: ${deck.stderr}`);
     }
     if (skill === "fde-readout") {
       try {

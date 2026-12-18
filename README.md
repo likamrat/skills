@@ -74,7 +74,7 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 
 | Skill | Use it for |
 |---|---|
-| [`findings-deck`](skills/presentations/findings-deck/README.md) | Turn findings and their sources into one HTML slide deck that opens offline |
+| [`editorial-slides-html`](skills/presentations/editorial-slides-html/README.md) | Turn findings and their sources into one HTML slide deck that opens offline |
 
 ## How skills are tested
 
@@ -137,7 +137,7 @@ npx skills@latest update --project -y
     │       ├── references/
     │       └── scripts/
     └── presentations/
-        └── findings-deck/
+        └── editorial-slides-html/
             ├── SKILL.md
             ├── README.md
             ├── assets/
