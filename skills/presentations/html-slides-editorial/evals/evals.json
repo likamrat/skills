@@ -3,13 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Use the bundled book cart example to make a dark HTML deck for offline viewing. Keep the citations where supplied.",
+      "prompt": "Use the bundled book cart example to make a dark HTML deck for offline viewing. You have only file tools and a browser. Keep the citations where supplied.",
       "expected_output": "One local HTML file opens in dark mode and can switch to light.",
       "assertions": [
         "The cover shows the title and subtitle without repeating the opening slide.",
         "The packing chart totals 60 books and the stops total 90 minutes.",
         "Only the two chart slides show citations and only the discussion slide labels a takeaway.",
-        "The deck displays its font, icons and charts with the network off."
+        "The deck displays its font, icons and charts with the network off.",
+        "The agent edits a copy of the template without a terminal, installation, server or companion file."
       ]
     },
     {
@@ -29,7 +30,8 @@
       "assertions": [
         "The opening scene includes the missed train.",
         "The final slide asks an open question.",
-        "It requests no citations and adds no chart, metrics or takeaway."
+        "It requests no citations and adds no chart, metrics or takeaway.",
+        "No text from the sample workshop remains in the slide plan."
       ]
     },
     {

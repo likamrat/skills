@@ -4,7 +4,7 @@ Turn an outline, a story, or a lesson into one HTML presentation. The Editorial 
 
 ## Install
 
-Follow the [30-second setup](../../../README.md#installation-30-second-setup) and select `html-slides-editorial`. Rendering uses Node.js without additional packages.
+Follow the [30-second setup](../../../README.md#installation-30-second-setup) and select `html-slides-editorial`. The [standalone template](assets/template.html) also works on its own. Open it in a browser with JavaScript enabled.
 
 ## Use
 
@@ -13,19 +13,17 @@ Turn my workshop outline into offline HTML slides in the Editorial theme.
 Open with a scene from the park and finish with a question for the group.
 ```
 
-The agent can prepare the [slide plan](references/input.md) from your material, or you can supply it directly. The renderer reads local files only. It checks the input format and text fit. Long passages continue on another slide.
+The agent copies the template and fills in the [slide plan](references/input.md). The browser checks the plan, lays out the slides and draws the charts. Long passages continue on another slide.
 
 ## Example
 
-The [book cart workshop](assets/example.json) opens with a fictional scene, lays out a collection and a route, and closes with a discussion question. From the skill directory, run:
+Open [template.html](assets/template.html) to see the fictional book cart workshop. It includes the [sample plan](assets/example.json), font, icons, layout rules, controls and license notices. Move or share the HTML file alone.
 
-```text
-node scripts/render.mjs assets/example.json book-cart.html
-```
+To make a deck by hand, save a copy and open it in a text editor. Replace the JSON inside the `slide-plan` block near the top. Keep the surrounding tags and escape literal `<` characters in the JSON as `\u003c`. Save and refresh the browser. To start in dark mode, set `data-theme="dark"` on the opening `<html>` tag.
 
-Open `book-cart.html` in a browser. Use the arrows, Page Up and Page Down, or scroll. Switch between light and dark with the bottom control. On a phone the text reflows and columns become horizontal bars. Print uses one widescreen slide per page.
+Use the arrows, Page Up and Page Down, or scroll. Switch between light and dark with the bottom control. On a phone the text reflows and columns become horizontal bars. Print uses one widescreen slide per page.
 
-To start in dark mode, append `dark` to the command. Choose an unused output filename in an existing folder. The file includes the font, icons, charts, controls and license notices. You can move it without the input file or a web server.
+The [local source checker](assets/check-sources.html) is only for inspecting third-party material before the agent reads it. It does not send files anywhere and is not part of the presentation.
 
 ## License
 

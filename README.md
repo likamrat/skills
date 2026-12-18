@@ -141,9 +141,10 @@ npx skills@latest update --project -y
             ├── SKILL.md
             ├── README.md
             ├── assets/
+            │   ├── template.html
+            │   └── check-sources.html
             ├── evals/
-            ├── references/
-            └── scripts/
+            └── references/
 ```
 
 Each installable skill has a `SKILL.md` whose `name` matches its directory. Categories may contain multiple skills.

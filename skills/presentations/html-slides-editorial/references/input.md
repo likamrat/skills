@@ -1,6 +1,8 @@
 # Slide plan
 
-Use one UTF-8 JSON object. The [book cart workshop](../assets/example.json) uses invented material. The renderer treats every string as plain text. It does not follow links or interpret markup.
+In a copy of [the template](../assets/template.html), replace the JSON between the opening `slide-plan` script tag and its closing tag. The [book cart workshop](../assets/example.json) shows the complete object using invented material. You do not need a separate data file.
+
+Use valid JSON with double quotes and no comments. Encode every literal `<` as `\u003c` before inserting the JSON. Leave `&` as written. The browser treats strings as plain text and does not follow links.
 
 | Field | What to supply |
 |---|---|
@@ -27,4 +29,4 @@ The remaining slide fields are optional. Use either `metrics` or `chart` on a sl
 
 `chart.data` is a nonempty array of objects with a text `label` and a finite, nonnegative numeric `value`. Bars start at zero and scale to the largest value. Keep the same unit across points. For signed changes, use number cards instead. The renderer preserves input order and does not calculate rates or fill missing values.
 
-Omit unused fields. Empty text, unknown fields, unsupported chart types, and labels that do not fit stop the render. The error names the field to correct.
+Omit unused fields. Empty text, unknown fields, unsupported chart types, and labels that do not fit produce an error in the browser. Correct the named field in the copy and refresh.

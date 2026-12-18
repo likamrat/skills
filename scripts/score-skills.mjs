@@ -158,6 +158,9 @@ for (const declaredPath of manifest.skills ?? []) {
   const coreLines = content.split(/\r?\n/).length;
   const coreBytes = Buffer.byteLength(content);
   const approximateTokens = Math.ceil(coreBytes / 4);
+  const hasPackageTest =
+    (await exists(join(skillRoot, "scripts", "test-package.mjs"))) ||
+    (await exists(join(root, "scripts", `test-${skillName}.mjs`)));
 
   const specification =
     (name === skillName && description.length > 0 && description.length <= 1024
@@ -167,7 +170,7 @@ for (const declaredPath of manifest.skills ?? []) {
     (await exists(join(skillRoot, "LICENSE")))
       ? 5
       : 0) +
-    ((await exists(join(skillRoot, "scripts", "test-package.mjs"))) &&
+    (hasPackageTest &&
     (await exists(evalsPath)) &&
     (await exists(triggersPath))
       ? 5
@@ -186,7 +189,7 @@ for (const declaredPath of manifest.skills ?? []) {
     (uniqueIds ? 5 : 0);
 
   const deterministic =
-    ((await exists(join(skillRoot, "scripts", "test-package.mjs"))) ? 5 : 0) +
+    (hasPackageTest ? 5 : 0) +
     (validatorScripts.length > 0 ? 5 : 0) +
     (testScripts.length > 0 ? 5 : 0);
 

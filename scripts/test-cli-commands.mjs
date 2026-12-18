@@ -86,31 +86,19 @@ try {
       install.status === 0,
       `${skill} project install failed:\n${install.output}`,
     );
+    const installed = join(cwd, ".agents", "skills", skill);
     try {
-      await access(join(cwd, ".agents", "skills", skill, "SKILL.md"));
-      await access(
-        join(
-          cwd,
-          ".agents",
-          "skills",
-          skill,
-          "scripts",
-          "preflight-sources.mjs",
-        ),
-      );
-    } catch {
-      failures.push(
-        `${skill} project install is missing SKILL.md or source preflight`,
-      );
-    }
-    if (skill === "html-slides-editorial") {
-      const installed = join(cwd, ".agents", "skills", skill);
-      const deck = spawnSync(process.execPath, [
-        join(installed, "scripts", "render.mjs"),
-        join(installed, "assets", "example.json"),
-        "example.html",
-      ], { cwd, encoding: "utf8" });
-      check(deck.status === 0, `installed ${skill} failed: ${deck.stderr}`);
+      await access(join(installed, "SKILL.md"));
+      if (skill === "html-slides-editorial") {
+        const result = spawnSync(process.execPath, [
+          join(root, "scripts", "test-html-slides-editorial.mjs"), installed,
+        ], { cwd, encoding: "utf8" });
+        check(result.status === 0, `installed ${skill} failed: ${result.stderr}`);
+      } else {
+        await access(join(installed, "scripts", "preflight-sources.mjs"));
+      }
+    } catch (error) {
+      failures.push(`${skill} project install check failed: ${error.message}`);
     }
     if (skill === "fde-readout") {
       try {
