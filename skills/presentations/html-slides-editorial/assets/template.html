@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-ZPMmrrx23pQOUCs+SKsKTRGsnaKID12lanKtVo9SUVk=' 'sha256-oaTV7ihr1JQQk6NAMczE8FgWnVHf3QDPZaOzawoVf70='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-jvHEhmRZNScoNoqWUrB0nOGYogQNmjrcGp9/S8Mn3MQ=' 'sha256-uRE+Ulzkri7ZaIXbkOydaRV3r7/lpt0Q2k60GmWiDTg='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -226,8 +226,10 @@ th:first-child{text-align:left}
   p,figure,ul{margin:0;padding:0}
   .cover p,footer,.card{color:var(--muted)}
   .metrics{display:grid;gap:10px}
-  .metrics .card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:12px 16px}
-  .metrics b{grid-column:2;grid-row:1/3}
+  .metrics .card{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px}
+  .metrics .card>div{flex:1 1 9em;min-width:0}
+  .metrics strong{display:block}
+  .metrics b{flex:0 1 max-content;min-width:0;line-height:1.2}
   .focus{padding:20px 0;border-block:1px solid var(--rule)}
   .focus b{font-size:clamp(46px,12cqi,70px);color:var(--bar);line-height:1.2;margin:8px 0}
   .focus span{color:var(--muted)}
@@ -739,7 +741,7 @@ function metricCards(metrics, k, path) {
     svg.push(k.t(left, 442, value, size, 650));
     bounded(note, inner, 23, 400, 2, `${at}.note`).forEach((line, n) =>
       svg.push(k.t(left, 498 + n * 30, line, 23, 400, "start", "muted")));
-    reading.push(`<div class="card"><strong>${esc(label)}</strong><b>${esc(value)}</b><span>${esc(note)}</span></div>`);
+    reading.push(`<div class="card"><div><strong>${esc(label)}</strong>${esc(note)}</div><b>${esc(value)}</b></div>`);
   });
   return { svg: svg.join(""), reading: `<div class="metrics">${reading.join("")}</div>` };
 }
@@ -1119,6 +1121,22 @@ function renderSlides(input, theme) {
 </script>
 <script id="playback">
 "use strict";
+function hasSplitWord(copy) {
+  const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.parentElement.closest("svg, [hidden]")) continue;
+    // Emergency wrapping can split a word across lines without increasing scrollWidth.
+    for (const match of node.data.matchAll(/[\p{L}\p{M}\p{N}]+/gu)) {
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      const rects = range.getClientRects();
+      if (rects.length > 1 && rects[rects.length - 1].top >= rects[0].bottom) return true;
+    }
+  }
+  return false;
+}
+
 async function checkFit(frames, status) {
   status.textContent = "Checking slide sizes...";
   if (!CSS.supports("container-type: inline-size")) {
@@ -1137,7 +1155,7 @@ async function checkFit(frames, status) {
   document.body.append(probe);
   try {
     await document.fonts.ready;
-    const desktop = [], phone = [], scroll = [];
+    const desktop = [], phone = [], wrapping = [], scroll = [];
     frames.forEach((frame, i) => {
       const box = frame.querySelector(".slide > g").getBBox();
       if (!box.width || box.x < 0 || box.y < 0 || box.x + box.width > W || box.y + box.height > H) {
@@ -1145,6 +1163,7 @@ async function checkFit(frames, status) {
       }
       const copy = copies[i];
       if (copy.scrollWidth > copy.clientWidth) phone.push(i + 1);
+      if (hasSplitWord(copy)) wrapping.push(i + 1);
       // The phone frame starts 12px down and the fixed control bar occupies 61px.
       if (copy.lastElementChild.getBoundingClientRect().bottom - copy.getBoundingClientRect().top > 844 - 12 - 61) {
         scroll.push(i + 1);
@@ -1154,6 +1173,7 @@ async function checkFit(frames, status) {
       `Checked ${frames.length} slides.`,
       desktop.length ? `Check desktop edges: ${desktop.join(", ")}.` : "Desktop artwork fits.",
       phone.length ? `Check phone width: ${phone.join(", ")}.` : "Phone width fits.",
+      ...(wrapping.length ? [`Check phone word wrapping: ${wrapping.join(", ")}.`] : []),
       scroll.length ? `Scroll on a 390 × 844 phone: ${scroll.join(", ")}.` : "No scrolling needed at 390 × 844.",
     ].join(" ");
   } catch (error) {

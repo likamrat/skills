@@ -144,6 +144,17 @@
         "The lead was 1, 5, 5 and 6 percentage points. It never narrowed, even though both rates dropped in week three.",
         "The $500 monthly difference covers only refunds and dispatch costs. Neither the headline nor the figures label it as total net savings."
       ]
+    },
+    {
+      "id": 15,
+      "prompt": "Give me four HTML slides after the cover for a print shop trial. Monthly reprints fell from 50 to 30 while jobs grew from 200 to 300. Average replacement cost per machine rose from $3,480 to $5,120. We could add all 60 remaining shops or start with 15 and wait two months to add the rest. Each shop could avoid $700 a month in materials and spend $300 more on equipment. Labor costs are unknown. Which changed more in percentage terms, jobs or reprints? What would waiting cost? I’ll read it on my phone.",
+      "expected_output": "Four main slides explain the comparison and the cost of waiting without breaking words in the phone view.",
+      "assertions": [
+        "Jobs grew 50% and reprints fell 40%. The larger relative change was in jobs.",
+        "Only 45 shops wait. The two-month difference is $36,000 before labor if the per-shop estimates hold.",
+        "The phone layout keeps the dollar amounts and their labels readable, with no words squeezed into vertical fragments.",
+        "The rendered main talk has four slides after the cover, including any continuations."
+      ]
     }
   ]
 }

@@ -37,7 +37,9 @@ Read [the input format](references/input.md). Use [the example](assets/example.j
 
 Start with what the audience needs to understand or decide. Give the cover a title and use a subtitle only for context. Draft the headlines in order. If two make the same point, combine them. Put scope in the subtitle or opening sentence unless it changes the decision. Do not count the measures or slides as a result.
 
-On each slide, let the `headline` state the point and `content` add context, a consequence or a question. Keep a short talk short. Cut slides that repeat the chart or recap the previous slide. For a decision, show the strongest counterargument and end with the requested judgment, its limits and what would change it. For a story or lesson, let a scene or question stand on its own.
+Count the cover and continuation pages toward the requested length unless the brief excludes them. Count a separate appendix only when the limit covers the whole deck. For a short decision talk, lead with the recommendation, show the strongest counterargument and close with the decision and its conditions.
+
+Let the `headline` state the point. Use `content` for a consequence, qualification or question. Cut recaps and move supporting calculations to the appendix.
 
 ## Choose a layout
 
@@ -69,12 +71,15 @@ Trace the main path through its destination. Show known supporting systems in `a
 
 - Trace each factual statement to supplied material or a calculation. Keep units, denominators and citations with the relevant claim. Distinguish a percentage change from a percentage-point difference. Never invent a baseline, quote, measurement or citation.
 - Check each claim about a lead or gap against both series. Subtract in the same order at each interval, then compare consecutive differences before rounding. Both readings can fall while the lead stays the same.
+- For claims like "fell faster" or "grew more," calculate each change from its own baseline over the same period. Compare magnitudes on the same basis. Check headlines and labels against those results.
 - Separate observations from explanations. A change does not establish its cause, impact on an unmeasured outcome, or whether a remedy will work. Leave out unsupported explanations. If the user asks for hypotheses, label them on the slide and say how to check them.
 - State recommendations as proposals. Without a supplied target or benchmark, give the size of a change without calling it large, small, acceptable or easy to fix. Keep any uncertainty that affects the decision in the deck itself.
 
 For an investment decision, name the work to fund, the first deliverable, and what would justify continuing or stopping. Weigh impact and cost as well as frequency. Describe a benefit in another setting as a possibility, not a promise. Missing evidence means the result is unknown, not that nobody tested it.
 
 Separate elapsed time, paid work and spending. For labor savings, check volume, paid time per unit, rates and which expenses would fall. If costs are missing, name the items included in the subtotal on the slide and in the summary. Do not label it net savings. State the assumptions behind payback estimates and what would need to change to break even.
+
+Compare scenarios over the same period. Count only the people or sites whose timing differs. For a delay, multiply that count by the change per unit per period and the number of periods delayed. Show the inputs, convert time units consistently and round only the result. Check that the decision accounts for upfront costs as well as operating costs.
 
 ## Make the presentation
 
@@ -86,8 +91,8 @@ Separate elapsed time, paid work and spending. For labor savings, check volume, 
 
 Open the copy directly in a browser. The template validates the plan on opening. If it reports an error, correct the named field in the copy and reload. Shorten labels without changing meaning or units. Long passages continue on another slide.
 
-1. Compare the deck with the brief. Remove sample content, repeated claims and unsupported conclusions. Check that the summary and appendix use the same decision criteria. Check arrow directions and use **Data** to verify chart readings and gaps.
-2. Select the slide counter, then **Check fit**. Even in a side panel, this measures desktop artwork and a phone layout for every slide. On flagged slides, cut repetition or split the material. Keep citations and caveats visible. Reload and recheck after edits.
+1. Count rendered slides, including continuations. Recalculate derived claims from the brief and reconcile the summary, charts and appendix. Check arrow directions and use **Data** to verify readings and gaps.
+2. Open **Check fit** from the slide counter. Fix overflow and split words. For phone reading, aim to fit each slide above the controls. Shorten flagged slides before splitting them. Keep citations and caveats visible. Reload and recheck. Report any slides that still need scrolling.
 3. Desktop previews show one 16:9 slide at a time. Narrow touchscreens start in reading view. Use **Read** and **Present** to inspect both layouts on the same slide. Resizing alone does not switch views.
 4. When viewport controls are available, inspect every slide at 1440 × 900 in presentation view and 390 × 844 in reading view, in light and dark. Check the bottom of each slide against the navigation bar, diagram reading order, fonts, icons and console errors. Select a thumbnail and verify the progress bar and continuation order.
 5. Report only the views you inspected. If limited to a panel, distinguish the size check from a visual review. If you cannot open the file, say so. Do not build a test runner.

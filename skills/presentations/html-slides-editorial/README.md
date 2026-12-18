@@ -25,7 +25,7 @@ Open with a scene from the park and finish with a question for the group.
 
 For a [red-to-green trend](references/input.md#progress-colors), specify whether to color the endpoints or all visible values. See the [layout guide](references/layouts.md) for other chart and diagram options.
 
-Under the slide counter, **Check fit** flags overflow and lists slides that need scrolling on a 390 × 844 phone. **Data** shows every reading on a trend chart, including gaps.
+**Check fit** flags overflow, split words and slides that need scrolling on a 390 × 844 phone. **Data** shows every reading on a trend chart, including gaps.
 
 ## Standalone template
 

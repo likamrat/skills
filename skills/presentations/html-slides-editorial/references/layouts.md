@@ -10,7 +10,7 @@ For a choice, use `points` to show what each option means. Keep labels parallel 
 
 For a funding request, distinguish the proposed commitment from the next decision. Describe what the investment buys and which result would change the choice. A count alone does not establish the cost of each case, its consequences, or how much an intervention would prevent. If the alternatives cannot be ranked yet, specify the comparison to run and what should wait.
 
-If a short talk spills onto a continuation slide, look for repetition first. Preserve qualifications and citations. Reading view stacks columns, so each label should make sense without phrases like "on the left."
+If a short talk spills onto a continuation slide, cut repetition first. Preserve qualifications and citations. Reading view stacks columns, so each label should make sense without phrases like "on the left."
 
 ## Figures and charts
 
@@ -56,4 +56,6 @@ For a short talk with supporting detail, end the main sequence with the decision
 
 ## Check the fit
 
-In the slide picker, select **Check fit**. The result lists slides whose desktop artwork extends outside its frame, whose phone layout is too wide, or whose last block needs scrolling at 390 × 844. The phone measurement uses the deck's own styles and reserves room for the controls. It cannot judge the wording, detect every overlap or replace a visual review on the target screen.
+**Check fit** measures desktop edges, phone width, split words and scrolling at 390 × 844. Check flagged slides in reading view. A long metric value moves below its label and note when they cannot fit side by side.
+
+Prefer a short value with the baseline in its note. Cut text that repeats a chart, shorten step descriptions and move supporting detail to the appendix. If the evidence still needs more space, keep it readable and report the scroll. Recount the main slides after any split.
