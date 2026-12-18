@@ -28,6 +28,8 @@ I built that design into a reusable template with light and dark themes. The ski
 npx skills@latest add likamrat/skills --skill html-slides-editorial
 ```
 
+In the **GitHub Copilot app**, open **Customize** and use the marketplace settings next to the marketplace list. Add `likamrat/skills`, then find `html-slides-editorial` and select **Install**. Choose either the app or the command above, not both.
+
 ## Use
 
 ```text
