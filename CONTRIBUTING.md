@@ -63,7 +63,8 @@ A draft can move under `skills/` after its trigger cases, behavior evals, packag
 
 ## Authoring contract
 
-- Encode procedures, defaults, gates, and stop conditions.
+- Encode procedures, defaults, gates, and stop conditions. Validate each deterministic output and decision rule.
+- Test when the skill should activate, when a similar request should use another skill, and what the result must contain.
 - Do not restate general knowledge the model already has.
 - Do not invent commands, APIs, domain facts, customer evidence, or metrics.
 - Keep examples synthetic or cite their public source.
@@ -74,6 +75,7 @@ A draft can move under `skills/` after its trigger cases, behavior evals, packag
 - Describe what exists and what it does. Do not position a skill as the first, new, or part of a promised catalog.
 - Replace branding metaphors with the actor, evidence, action, control, or consequence they stand for.
 - Keep human-facing documentation direct and free of stock AI language.
+- Expand domain-specific acronyms on first use. Use periods, commas, colons or parentheses instead of em dashes.
 
 ## Release checklist
 

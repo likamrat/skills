@@ -2,7 +2,7 @@
 
 Create evidence-bound customer, technical-handoff, and leadership readouts as interactive HTML, editable PowerPoint, or both.
 
-The skill uses one validated `ReadoutPlan` for content, evidence, slide structure, speaker notes, brand, and delivery requirements. HTML and PPTX render the same narrative from one plan.
+One validated `ReadoutPlan` keeps the figures, recommendations and speaker notes consistent across HTML and PowerPoint. It also defines the evidence, slide structure, branding and delivery requirements. Review each format separately for layout and file integrity.
 
 The plan may use approved branding or an explicitly authorized unbranded neutral original design. Unbranded readouts keep an empty wordmark and do not fabricate a logo, pseudo-brand, or reusable identity.
 
