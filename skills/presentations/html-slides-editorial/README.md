@@ -30,6 +30,4 @@ To start in dark mode, append `dark` to the command. Choose an unused output fil
 
 ## License
 
-The renderer adapts [WIRE's HTML slide renderer](https://github.com/likamrat/wire/tree/main/plugin/skills/wire-findings-deck) under the [MIT license](LICENSE).
-
-See [third-party notices](THIRD_PARTY_NOTICES.md) for the font and icons.
+The renderer uses the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for the font and icons.

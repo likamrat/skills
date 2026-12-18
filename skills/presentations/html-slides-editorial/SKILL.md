@@ -15,6 +15,8 @@ Give readers one claim per slide and enough evidence to check it. Deliver one se
 
 Resolve scripts and bundled files from this skill's directory. Resolve user input and output paths from the caller's workspace.
 
+Work offline. Use the supplied material and bundled assets only. Do not call external services or download dependencies to prepare, render, or display the slides.
+
 ## Check the material
 
 Use only material the user approves for the audience. Before reading third-party text, ask for it as a local file and run:
