@@ -9,6 +9,8 @@ const root = process.argv[2] ?? fileURLToPath(new URL("../skills/presentations/h
 const read = async path => (await readFile(join(root, path), "utf8")).replaceAll("\r\n", "\n");
 const template = await read("assets/template.html");
 const checker = await read("assets/check-sources.html");
+const { evals } = JSON.parse(await read("evals/evals.json"));
+assert.equal(new Set(evals.map(entry => entry.id)).size, evals.length, "Duplicate behavior case");
 
 function script(html, id) {
   const source = html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`))?.[1];
@@ -99,6 +101,30 @@ const crossing = { groups: [architecture.groups[0], architecture.groups[2]], lin
   { from: "Desk", to: "Printer" }, { from: "Shop", to: "Stock" },
 ] };
 assert.throws(() => single({ ...plain, architecture: crossing }), /cross/i);
+
+const extended = {
+  groups: [...architecture.groups, { label: "Delivery", components: [{ label: "Courier" }] }],
+  links: [...architecture.links, { from: "Printer", to: "Courier" }],
+  shared: [{ label: "Audit log", text: "Tracks changes" }, { label: "Reports & alerts" }],
+};
+const [, extendedPage] = single({ ...plain, architecture: extended });
+const [diagram, transcript] = extendedPage.split('<div class="reading">');
+for (const view of [diagram, transcript]) {
+  assert.match(view, /Courier/);
+  assert.match(view, /Audit log/);
+  assert.match(view, /Tracks changes/);
+  assert.match(view, /Reports &amp; alerts/);
+}
+assert.equal((diagram.match(/class="connector"/g) ?? []).length, extended.links.length);
+assert.match(transcript, /Printer<\/strong>.*To: Courier/);
+assert.doesNotMatch(transcript, /To: Audit log/);
+for (const [change, reason] of [
+  [{ shared: [{ label: "Queue" }] }, /duplicate/i],
+  [{ shared: [{ label: "Backup" }, { label: "Backup" }] }, /duplicate/i],
+  [{ links: [{ from: "Queue", to: "Audit log" }] }, /links/],
+  [{ groups: [...extended.groups, { label: "End", components: [{ label: "Depot" }] }] }, /groups/],
+  [{ shared: [{ label: "Status", text: "Too much detail. ".repeat(30) }] }, /shared/],
+]) assert.throws(() => single({ ...plain, architecture: { ...extended, ...change } }), reason);
 
 const [cover, body] = single(plain);
 assert.doesNotMatch(cover, /A &lt; B/);

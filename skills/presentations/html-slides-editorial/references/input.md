@@ -40,11 +40,12 @@ For an architecture diagram, use these fields:
 
 | Field | What to supply |
 |---|---|
-| `architecture.groups` | Two or three groups in display order. Each has a `label` and a `components` array. |
+| `architecture.groups` | Two to four groups in display order. Each has a `label` and a `components` array. |
 | `components` | One to three entries per group. Each has a unique `label` and optional `text` describing its role. Keep names to one line and descriptions to two. |
 | `architecture.links` | One to twelve objects with `from` and `to` matching component labels exactly. Each arrow points from the first to the second. |
+| `architecture.shared` | Optional list of one to three supporting services. Give each a unique `label` and optional one-line `text`. They appear below the main path without arrows. |
 
-Links can run in either direction between adjacent groups. If links would cross, reorder the components within their groups or split the map. Do not change the relationships to make the drawing fit. See the final two slides of the [sample plan](../assets/example.json) for complete examples.
+Use at most nine components in total, including shared services. Links can run in either direction between adjacent groups. If links would cross, reorder the components within their groups or split the map. Do not change the relationships to make the drawing fit. See the final two slides of the [sample plan](../assets/example.json) for complete examples.
 
 ## Chart values
 

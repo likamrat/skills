@@ -106,26 +106,34 @@
     {
       "section": "Loan records",
       "headline": "One loan record feeds two destinations",
-      "content": "The catalog needs the book number and its status. The receipt also needs the due date.",
+      "content": "The arrows follow the loan data. The printer gets a due date, while the catalog gets the book's status.",
       "architecture": {
         "groups": [
           { "label": "At the cart", "components": [
-            { "label": "Card reader", "text": "Member number" },
-            { "label": "Book scanner", "text": "Book number" }
+            { "label": "Card reader" },
+            { "label": "Book scanner" }
+          ] },
+          { "label": "Checkout", "components": [
+            { "label": "Tablet", "text": "Pairs book and reader" }
           ] },
           { "label": "Library desk", "components": [
-            { "label": "Loan register", "text": "Records the loan and due date" }
+            { "label": "Loan register", "text": "Sets the due date" }
           ] },
           { "label": "Destinations", "components": [
-            { "label": "Catalog", "text": "Marks the book on loan" },
-            { "label": "Receipt printer", "text": "Prints the return deadline" }
+            { "label": "Catalog" },
+            { "label": "Receipt printer" }
           ] }
         ],
         "links": [
-          { "from": "Card reader", "to": "Loan register" },
-          { "from": "Book scanner", "to": "Loan register" },
+          { "from": "Card reader", "to": "Tablet" },
+          { "from": "Book scanner", "to": "Tablet" },
+          { "from": "Tablet", "to": "Loan register" },
           { "from": "Loan register", "to": "Catalog" },
           { "from": "Loan register", "to": "Receipt printer" }
+        ],
+        "shared": [
+          { "label": "Staff sign-in", "text": "Checks access" },
+          { "label": "Backup", "text": "Keeps a recovery copy" }
         ]
       }
     }

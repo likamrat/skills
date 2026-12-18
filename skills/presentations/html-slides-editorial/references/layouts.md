@@ -8,6 +8,8 @@ Short text sits beside the headline on a wide screen. Use this for a scene, a tr
 
 For a choice, use `points` to show what each option means. Keep labels parallel and use the same basis for comparison. State what remains unknown if it affects the choice. The body can explain the deciding factor without repeating the rows.
 
+For a funding request, distinguish the proposed commitment from the next decision. Describe what the investment buys and which result would change the choice. A count alone does not establish the cost of each case, its consequences, or how much an intervention would prevent. If the alternatives cannot be ranked yet, specify the comparison to run and what should wait.
+
 If a short talk spills onto a continuation slide, look for repetition first. Preserve qualifications and citations. The template stacks columns on narrow screens, so each label should make sense without phrases like "on the left."
 
 ## Figures and charts
@@ -38,10 +40,16 @@ Use `flow` when the audience needs to follow a sequence. Start each label with a
 
 Use `architecture` when the audience needs to see which components connect. Group them by location, responsibility or layer. State what the arrows mean in `content`. If arrows show where records travel, do not also use them to show who owns a component. On a phone, each component lists its destinations.
 
-Keep the main diagram small enough to explain aloud. Split a complex system at a named boundary and repeat the shared component on both slides so the audience can follow the connection.
+Follow the main path through its destination. A fourth group can separate the final handoff from the system that initiates it. If a service supports the process as a whole, use `shared` for its role without implying a direct link. When a particular connection matters and is known, put the component in a group and draw the arrow instead.
+
+Keep the main diagram small enough to explain aloud. Split a complex system at a named boundary and repeat the component at that boundary on both slides so the audience can follow the connection.
 
 ## Read the sequence
 
 Read the headlines without the body text. They should carry the argument or the story. Then read just the body text and takeaways. Cut repeated totals, generic advice and commentary about the slides. If a claim depends on a guess, remove it or identify the open question before the audience reaches the decision.
 
 For a short talk with supporting detail, end the main sequence with the decision or question. Use `divider` for the transition into optional material. Use `section` for a label above an ordinary slide. Keep essential limits next to the claim, even if the method gets a separate slide.
+
+## Check the fit
+
+In the slide picker, select **Check fit**. The result lists slides whose desktop artwork extends outside its frame, whose phone layout is too wide, or whose last block needs scrolling at 390 × 844. The phone measurement uses the deck's own styles and reserves room for the controls. It cannot judge the wording, detect every overlap or replace a visual review on the target screen.

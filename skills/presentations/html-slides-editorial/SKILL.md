@@ -59,15 +59,17 @@ Match the visual to the comparison. Read [the layout guide](references/layouts.m
 
 Review adjacent slides together. If several repeat the same cards, combine related measures, use a chart for a direct comparison, or drop the visual. Keep a repeated layout only when it helps the audience compare like with like.
 
-For a trend that needs explanation, place two or three short `points` beside the chart. Use `content` for a qualification that affects interpretation, such as a change in measurement. Keep missing intervals as `null`. Move supporting detail to an appendix only when the main talk stands on its own.
+For a trend, use `points` only for insights the headline and plot do not already show. Prefer two short notes. Use `content` for a qualification that affects interpretation. Keep missing intervals as `null`. Move supporting detail to an appendix only when the main talk stands on its own.
 
-Use arrows only for a known sequence or relationship. Never invent connections to complete a diagram. If a map is crowded, separate the overview from the detail rather than shrinking the labels.
+Trace the main path through its destination. Show known supporting systems in `architecture.shared` when the brief describes their role but not specific connections. Never invent arrows. Split a crowded map at a named boundary.
 
 ## Check what the material supports
 
 - Trace each factual statement to supplied material or a calculation. Keep units, denominators and citations with the relevant claim. Distinguish a percentage change from a percentage-point difference. Never invent a baseline, quote, measurement or citation.
 - Separate observations from explanations. A change does not establish its cause, impact on an unmeasured outcome, or whether a remedy will work. Leave out unsupported explanations. If the user asks for hypotheses, label them on the slide and say how to check them.
 - State recommendations as proposals. Without a supplied target or benchmark, give the size of a change without calling it large, small, acceptable or easy to fix. Keep any uncertainty that affects the decision in the deck itself.
+
+For an investment decision, name the work to fund, the first deliverable, and what would justify continuing or stopping. Weigh impact and cost as well as frequency. If the figures cannot establish the return, say which inputs are missing and propose a bounded way to collect them. Do not convert an operational change into savings without a basis for the conversion.
 
 ## Make the presentation
 
@@ -79,8 +81,9 @@ Use arrows only for a known sequence or relationship. Never invent connections t
 
 Open the copy directly in a browser. The template validates the plan on opening. If it reports an error, correct the named field in the copy and reload. Shorten labels without changing meaning or units. Long passages continue on another slide.
 
-Compare the deck with the original brief. Remove sample content, repeated claims and unsupported conclusions. Check both color modes at desktop and phone widths, including continuation slides, navigation, text fit, icons, font loading and console errors. If browser tools are unavailable, deliver the copy and say which checks remain undone. Do not build a test runner.
-
-Use the slide counter to open the thumbnail grid. Check that selecting a slide updates the progress bar and that continuation pages appear in order. Verify each diagram's connections against the brief, including the phone reading order. On trend slides, use **Data** to check the exact values, interval order and gaps.
+1. Compare the deck with the brief. Remove sample content, repeated claims and unsupported conclusions. Check arrow directions and use **Data** to verify chart readings and gaps.
+2. Select the slide counter, then **Check fit**. Even in a side panel, this measures desktop artwork and a phone layout for every slide. On flagged slides, cut repetition or split the material. Keep citations and caveats visible. Reload and recheck after edits.
+3. Use the browser's viewport controls when available. Inspect every slide at 1440 × 900 and 390 × 844 in light and dark. Check the bottom of each slide against the navigation bar, diagram reading order, fonts, icons and console errors. Select a thumbnail and verify the progress bar and continuation order.
+4. Report only the views you inspected. If limited to a panel, distinguish the size check from a visual review. If you cannot open the file, say so. Do not build a test runner.
 
 Return the full path to the HTML file. Do not publish or send the deck on the user's behalf without a separate request.

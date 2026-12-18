@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-nRr9mPf+WplxEXy6lBW4t8Hmb/ePsc4bcdiYosuErIc=' 'sha256-nlLLpkH2xdo22HrRc5G/8zejn0zV3oBZG7ySPddP/QI='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-3Gb3h+Umu/l/sd0NlgWTQZvPcwgVVa3PwP0fM9jqYM0=' 'sha256-mEop2lvfLVPZeHPY+J4hxfEJb8nquj3sZZjbqMdDQgY='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -115,26 +115,34 @@
     {
       "section": "Loan records",
       "headline": "One loan record feeds two destinations",
-      "content": "The catalog needs the book number and its status. The receipt also needs the due date.",
+      "content": "The arrows follow the loan data. The printer gets a due date, while the catalog gets the book's status.",
       "architecture": {
         "groups": [
           { "label": "At the cart", "components": [
-            { "label": "Card reader", "text": "Member number" },
-            { "label": "Book scanner", "text": "Book number" }
+            { "label": "Card reader" },
+            { "label": "Book scanner" }
+          ] },
+          { "label": "Checkout", "components": [
+            { "label": "Tablet", "text": "Pairs book and reader" }
           ] },
           { "label": "Library desk", "components": [
-            { "label": "Loan register", "text": "Records the loan and due date" }
+            { "label": "Loan register", "text": "Sets the due date" }
           ] },
           { "label": "Destinations", "components": [
-            { "label": "Catalog", "text": "Marks the book on loan" },
-            { "label": "Receipt printer", "text": "Prints the return deadline" }
+            { "label": "Catalog" },
+            { "label": "Receipt printer" }
           ] }
         ],
         "links": [
-          { "from": "Card reader", "to": "Loan register" },
-          { "from": "Book scanner", "to": "Loan register" },
+          { "from": "Card reader", "to": "Tablet" },
+          { "from": "Book scanner", "to": "Tablet" },
+          { "from": "Tablet", "to": "Loan register" },
           { "from": "Loan register", "to": "Catalog" },
           { "from": "Loan register", "to": "Receipt printer" }
+        ],
+        "shared": [
+          { "label": "Staff sign-in", "text": "Checks access" },
+          { "label": "Backup", "text": "Keeps a recovery copy" }
         ]
       }
     }
@@ -175,8 +183,12 @@ dialog{width:min(92vw,640px);max-height:86vh;padding:20px;border:1px solid var(-
 dialog::backdrop{background:rgb(0 0 0 / .55)}
 dialog button{display:block;margin:0 0 12px auto;padding-inline:14px}
 #overview[open]{display:flex;flex-direction:column;width:min(94vw,980px);overflow:hidden}
-#overview header{display:flex;align-items:baseline;font-weight:650;font-size:20px}
-#overview header button{font-size:16px}
+#overview header{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;font-weight:650;font-size:20px;margin-bottom:12px}
+#overview header button{font-size:16px;margin:0 0 0 auto}
+#overview #close-overview{margin-left:0}
+#fit-status{flex:none;margin:0;line-height:1.45;max-height:22vh;overflow:auto;overflow-wrap:anywhere}
+#fit-status:not(:empty){margin-bottom:14px}
+.phone-check{position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;width:366px;container:reader / inline-size;--phone-height:844px}
 #overview>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));grid-auto-rows:max-content;gap:20px 14px;overflow:auto;padding:5px;scroll-padding:5px}
 #overview .thumb{width:100%;height:auto;display:flex;flex-direction:column;margin:0;text-align:left}
 #overview .thumb svg{width:100%;height:auto;aspect-ratio:16/9;flex:none}
@@ -188,12 +200,18 @@ th:first-child{text-align:left}
 .point-label text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
 @media screen and (max-width:1100px),screen and (max-height:730px){
   main{padding:12px 12px calc(92px + env(safe-area-inset-bottom));gap:24px;grid-template-columns:minmax(0,1fr)}
-  .frame{width:min(100%,760px);min-height:calc(100svh - 92px - env(safe-area-inset-bottom));aspect-ratio:auto;scroll-margin-top:12px}
+  .frame{width:min(100%,760px);min-height:calc(100svh - 92px - env(safe-area-inset-bottom));aspect-ratio:auto;scroll-margin-top:12px;container:reader / inline-size}
   /* The preview grid still needs the gradients defined in each slide. */
   .slide{position:absolute;width:0;height:0;overflow:hidden}
-  .reading{position:static;clip-path:none;width:auto;height:auto;overflow:visible;overflow-wrap:anywhere;padding:clamp(20px,4vw,40px);line-height:1.45}
-  .cover{min-height:calc(100svh - 180px);display:grid;align-content:center;text-align:center;justify-items:center}
-  h1,h2{font-size:clamp(26px,5vw,40px);line-height:1.14;margin:20px 0 24px;text-wrap:balance}
+  nav{display:flex;justify-content:center;gap:10px;padding-inline:6px}
+  #thumbs{display:none}
+  #overview>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* The fit check and the phone use the same layout, even in a narrow preview panel. */
+@container reader (min-width:0px){
+  .reading{position:static;clip-path:none;width:auto;height:auto;overflow:visible;overflow-wrap:anywhere;padding:clamp(20px,4cqi,40px);line-height:1.45}
+  .cover{min-height:calc(var(--phone-height,100svh) - 180px);display:grid;align-content:center;text-align:center;justify-items:center}
+  h1,h2{font-size:clamp(26px,5cqi,40px);line-height:1.14;margin:20px 0 24px;text-wrap:balance}
   h1:after{display:block;content:"";width:42px;height:2px;margin:24px auto 0;background:var(--accent)}
   .kicker,h3{display:flex;gap:10px;align-items:center;text-transform:uppercase;font-size:13px;letter-spacing:.11em;margin:0}
   p,figure,ul{margin:0;padding:0}
@@ -202,7 +220,7 @@ th:first-child{text-align:left}
   .metrics .card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:12px 16px}
   .metrics b{grid-column:2;grid-row:1/3}
   .focus{padding:20px 0;border-block:1px solid var(--rule)}
-  .focus b{font-size:clamp(46px,12vw,70px);color:var(--bar);line-height:1.2;margin:8px 0}
+  .focus b{font-size:clamp(46px,12cqi,70px);color:var(--bar);line-height:1.2;margin:8px 0}
   .focus span{color:var(--muted)}
   .points{margin:20px 0}
   .points dt{border-top:1px solid var(--rule);padding-top:14px;font-weight:650;color:var(--bar)}
@@ -224,9 +242,9 @@ th:first-child{text-align:left}
   .detail h3{border-top:1px solid var(--rule);padding-top:18px}
   .detail h3+p{font-weight:650}
   footer{border-top:1px solid var(--rule);padding-top:14px;font-size:15px}
-  .divider{min-height:calc(100svh - 180px);display:grid;align-content:center;text-align:center;justify-items:center}
+  .divider{min-height:calc(var(--phone-height,100svh) - 180px);display:grid;align-content:center;text-align:center;justify-items:center}
   .divider:before{content:"";height:3px;width:48px;background:var(--accent)}
-  .divider h2{font-size:clamp(36px,6vw,56px)}
+  .divider h2{font-size:clamp(36px,6cqi,56px)}
   .divider p{color:var(--muted)}
   .flow{list-style:none;padding:0;counter-reset:stage}
   .flow li{grid-template-columns:36px 1fr;gap:2px 10px;margin:0;padding:12px;position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
@@ -234,12 +252,23 @@ th:first-child{text-align:left}
   .flow li+li{margin-top:30px}
   .flow li+li:after{content:"↓";position:absolute;top:-32px;left:20px;font-size:20px;color:var(--muted)}
   .flow span{grid-column:2;color:var(--muted)}
-  .architecture h3{color:var(--bar);margin-top:16px}
-  .architecture li{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--rule);margin-top:7px;padding-top:7px}
-  .architecture .targets{color:var(--muted);font-size:15px}
-  nav{display:flex;justify-content:center;gap:10px;padding-inline:6px}
-  #thumbs{display:none}
-  #overview>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .architecture h3{color:var(--bar);margin-top:12px}
+  .architecture li{display:block;border-top:1px solid var(--rule);margin-top:5px;padding-top:5px}
+  .architecture>ul strong+span:not(.targets):before{content:": "}
+  .architecture .targets{display:block;color:var(--muted);font-size:15px}
+  .architecture strong+.targets{display:inline;margin-left:10px}
+  .architecture .shared{margin-top:14px;padding:12px;background:var(--paper);border-radius:10px}
+  .architecture .shared h3{margin:0;color:var(--accent)}
+  .architecture .shared span{color:var(--muted)}
+}
+@container reader (max-width:500px){
+  .reading:has(.trend,.flow,.architecture){padding:16px}
+  .reading:has(.trend,.flow,.architecture) h2{margin:10px 0 14px;text-wrap:pretty}
+  .trend+.points{display:grid;grid-template-columns:31% 1fr;margin:12px 0;line-height:1.35}
+  .trend+.points :is(dt,dd){margin:0;padding:8px 0;border-top:1px solid var(--rule)}
+  .trend+.points dt{padding-right:10px}
+  .reading:has(.trend,.flow,.architecture) :is(.detail,footer){margin-top:12px}
+  .reading:has(.trend,.flow,.architecture) footer{padding-top:8px}
 }
 @media screen and (max-width:380px){nav,.controls,#browse{gap:4px;font-size:14px}#theme,#data,#browse{padding:0 6px}dialog{padding:12px;font-size:14px}}
 @media print{
@@ -272,7 +301,11 @@ th:first-child{text-align:left}
   </div>
 </nav>
 <dialog id="values" aria-label="Chart values"><button id="close-data">Close</button><div></div></dialog>
-<dialog id="overview" aria-label="Browse slides"><header>Slides<button id="close-overview">Close</button></header><div></div></dialog>
+<dialog id="overview" aria-label="Browse slides">
+  <header>Slides<button id="check-fit">Check fit</button><button id="close-overview">Close</button></header>
+  <p id="fit-status" role="status"></p>
+  <div></div>
+</dialog>
 <script id="editorial">
 "use strict";
 const glyphs = {
@@ -381,9 +414,9 @@ function diagramItems(value, path, limit) {
 }
 
 function validateArchitecture(value, path) {
-  fields(value, path, ["groups", "links"]);
+  fields(value, path, ["groups", "links", "shared"]);
   const nodes = new Map();
-  const groups = list(value.groups, `${path}.groups`, 3).map((group, column) => {
+  const groups = list(value.groups, `${path}.groups`, 4).map((group, column) => {
     const at = `${path}.groups[${column}]`;
     fields(group, at, ["label", "components"]);
     const components = diagramItems(group.components, `${at}.components`, 3);
@@ -393,7 +426,14 @@ function validateArchitecture(value, path) {
     });
     return { label: text(group.label, `${at}.label`), components };
   });
-  if (groups.length < 2) throw new Error(`${path}.groups needs two or three groups.`);
+  if (groups.length < 2) throw new Error(`${path}.groups needs two to four groups.`);
+  const shared = "shared" in value ? diagramItems(value.shared, `${path}.shared`, 3) : [];
+  const names = new Set(nodes.keys());
+  for (const { label } of shared) {
+    if (names.has(label)) throw new Error(`${path}.shared: duplicate component label "${label}".`);
+    names.add(label);
+  }
+  if (names.size > 9) throw new Error(`${path}: split more than nine components across slides.`);
   const links = [];
   for (const [i, link] of list(value.links, `${path}.links`, 12).entries()) {
     const at = `${path}.links[${i}]`;
@@ -410,7 +450,7 @@ function validateArchitecture(value, path) {
     }
     links.push({ from, to, left, right, reverse: a === right });
   }
-  return { groups, links };
+  return { groups, links, shared };
 }
 
 function validateSlides(input) {
@@ -586,11 +626,14 @@ function processFlow(steps, k, path) {
   return { svg: [...lines, ...boxes].join(""), reading: `<ol class="flow">${reading.join("")}</ol>` };
 }
 
-function architectureMap({ groups, links }, k, path) {
-  const gap = 128, width = (R - L + gap) / groups.length - gap;
+function architectureMap({ groups, links, shared }, k, path) {
+  const gap = groups.length === 4 ? 96 : 128;
+  const width = (R - L + gap) / groups.length - gap;
   const boxes = [], lines = [], reading = [];
   const x = column => L + column * (width + gap);
-  const center = ({ column, row }) => 484 + (row - (groups[column].components.length - 1) / 2) * 124;
+  const height = shared.length ? 92 : 108;
+  const center = ({ column, row }) => (shared.length ? 444 : 484)
+    + (row - (groups[column].components.length - 1) / 2) * (height + 16);
   for (let column = 0; column < groups.length - 1; column++) {
     const edges = links.filter(edge => edge.left.column === column)
       .sort((a, b) => a.left.row - b.left.row || a.right.row - b.right.row);
@@ -614,10 +657,11 @@ function architectureMap({ groups, links }, k, path) {
       `<path d="M${left} 286h${width}" stroke="var(--rule)" stroke-width="2"/>`);
     const components = group.components.map((node, row) => {
       const field = `${at}.components[${row}]`, y = center({ column, row });
-      bounded(node.label, width - 44, 23, 650, 1, `${field}.label`);
+      const labelSize = textWidth(node.label, 23, 650) > width - 44 ? 21 : 23;
+      bounded(node.label, width - 44, labelSize, 650, 1, `${field}.label`);
       const details = bounded(node.text, width - 44, 20, 400, 2, `${field}.text`);
       const first = y + 8 - details.length * 14;
-      boxes.push(k.panel(left, y - 54, width, 108), k.t(left + 22, first, node.label, 23, 650));
+      boxes.push(k.panel(left, y - height / 2, width, height), k.t(left + 22, first, node.label, labelSize, 650));
       details.forEach((line, i) => boxes.push(k.t(left + 22, first + 30 + 24 * i, line, 20, 400, "start", "muted")));
       const targets = links.filter(edge => edge.from === node.label).map(edge => esc(edge.to));
       return `<li><strong>${esc(node.label)}</strong>${node.text ? `<span>${esc(node.text)}</span>` : ""}`
@@ -625,7 +669,22 @@ function architectureMap({ groups, links }, k, path) {
     });
     reading.push(`<h3>${esc(group.label)}</h3><ul>${components.join("")}</ul>`);
   });
-  return { svg: [...lines, ...boxes].join(""), reading: `<div class="architecture">${reading.join("")}</div>`, textY: 714 };
+  if (shared.length) {
+    // Shared responsibilities do not imply a particular connection to the main path.
+    boxes.push(`<path d="M${L} 614H${R}" stroke="var(--rule)" stroke-width="2"/>`,
+      k.t(L, 651, "Shared services", 23, 650, "start", "accent"));
+    const slot = (R - L - 216) / shared.length;
+    const items = shared.map(({ label, text }, i) => {
+      const field = `${path}.architecture.shared[${i}]`, left = L + 216 + slot * i;
+      bounded(label, slot - 24, 23, 650, 1, `${field}.label`);
+      bounded(text, slot - 24, 20, 400, 1, `${field}.text`);
+      boxes.push(k.t(left, 651, label, 23, 650));
+      if (text) boxes.push(k.t(left, 679, text, 20, 400, "start", "muted"));
+      return `<li><strong>${esc(label)}</strong>${text ? `<span>: ${esc(text)}</span>` : ""}</li>`;
+    });
+    reading.push(`<div class="shared"><h3>Shared services</h3><ul>${items.join("")}</ul></div>`);
+  }
+  return { svg: [...lines, ...boxes].join(""), reading: `<div class="architecture">${reading.join("")}</div>`, textY: shared.length ? 746 : 714 };
 }
 
 function metricCards(metrics, k, path) {
@@ -994,6 +1053,50 @@ function renderSlides(input, theme) {
 </script>
 <script id="playback">
 "use strict";
+async function checkFit(frames, status) {
+  status.textContent = "Checking slide sizes...";
+  if (!CSS.supports("container-type: inline-size")) {
+    status.textContent = "Phone sizing is unavailable in this browser. Check a phone directly.";
+    return;
+  }
+  const probe = document.createElement("div");
+  probe.className = "phone-check";
+  probe.setAttribute("aria-hidden", "true");
+  const copies = frames.map(frame => {
+    const copy = frame.querySelector(".reading").cloneNode(true);
+    copy.querySelectorAll("defs").forEach(def => def.remove());
+    return copy;
+  });
+  probe.append(...copies);
+  document.body.append(probe);
+  try {
+    await document.fonts.ready;
+    const desktop = [], phone = [], scroll = [];
+    frames.forEach((frame, i) => {
+      const box = frame.querySelector(".slide > g").getBBox();
+      if (!box.width || box.x < 0 || box.y < 0 || box.x + box.width > W || box.y + box.height > H) {
+        desktop.push(i + 1);
+      }
+      const copy = copies[i];
+      if (copy.scrollWidth > copy.clientWidth) phone.push(i + 1);
+      // The phone frame starts 12px down and the fixed control bar occupies 61px.
+      if (copy.lastElementChild.getBoundingClientRect().bottom - copy.getBoundingClientRect().top > 844 - 12 - 61) {
+        scroll.push(i + 1);
+      }
+    });
+    status.textContent = [
+      `Checked ${frames.length} slides.`,
+      desktop.length ? `Check desktop edges: ${desktop.join(", ")}.` : "Desktop artwork fits.",
+      phone.length ? `Check phone width: ${phone.join(", ")}.` : "Phone width fits.",
+      scroll.length ? `Scroll on a 390 × 844 phone: ${scroll.join(", ")}.` : "No scrolling needed at 390 × 844.",
+    ].join(" ");
+  } catch (error) {
+    status.textContent = `Could not measure slide sizes: ${error.message}`;
+  } finally {
+    probe.remove();
+  }
+}
+
 function startNavigation() {
   const frames = [...document.querySelectorAll(".frame")];
   const count = document.querySelector("#count");
@@ -1029,6 +1132,7 @@ function startNavigation() {
     overview.showModal();
     thumbnails[at].tile.focus();
   };
+  document.querySelector("#check-fit").onclick = () => checkFit(frames, document.querySelector("#fit-status"));
   document.querySelector("#close-overview").onclick = () => overview.close();
   const dataTables = frames.map(frame => frame.querySelector("table"));
   dataButton.onclick = () => {

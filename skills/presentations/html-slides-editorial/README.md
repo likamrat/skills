@@ -43,6 +43,8 @@ Select any thumbnail to see it at full size. All examples use the same template 
 | [![A progress bar above the slide and a thumbnail strip below it show the current position.](../../../docs/images/html-slides-editorial/navigation.png)](../../../docs/images/html-slides-editorial/navigation.png) | [![The slide counter opens a grid of titled previews for jumping between sections.](../../../docs/images/html-slides-editorial/overview.png)](../../../docs/images/html-slides-editorial/overview.png) |
 | **Phone layouts** | **Print layout** |
 | [![On a phone, chart notes move below the plot, steps stack vertically, and components list their destinations.](../../../docs/images/html-slides-editorial/mobile.png)](../../../docs/images/html-slides-editorial/mobile.png) | [![Four printed pages show a cover, chart, process, and architecture diagram without the navigation controls.](../../../docs/images/html-slides-editorial/print.png)](../../../docs/images/html-slides-editorial/print.png) |
+| **Shared services** | **Check fit** |
+| [![Four stages of checkout with staff sign-in and backup below the main path.](../../../docs/images/html-slides-editorial/shared.png)](../../../docs/images/html-slides-editorial/shared.png) | [![Slide picker showing the desktop and phone sizing report.](../../../docs/images/html-slides-editorial/fit.png)](../../../docs/images/html-slides-editorial/fit.png) |
 
 ## Install
 
@@ -64,6 +66,8 @@ Open [template.html](assets/template.html) to see the fictional book cart worksh
 To make a deck by hand, save a copy and open it in a text editor. Replace the JSON inside the `slide-plan` block near the top. Keep the surrounding tags and escape literal `<` characters in the JSON as `\u003c`. Save and refresh the browser. To start in dark mode, set `data-theme="dark"` on the opening `<html>` tag.
 
 Use the arrows, Page Up and Page Down, or scroll. Select the slide counter to jump to a slide. Switch between light and dark with the bottom control. Select **Data** on a trend slide to read every value, including gaps. Print uses one widescreen slide per page without the controls.
+
+Before sharing, select the slide counter and **Check fit**. It checks desktop slide boundaries and tells you which slides need scrolling on a 390 × 844 phone, even when you only have a narrow preview panel. Open the flagged slides to decide what to shorten or split.
 
 The [local source checker](assets/check-sources.html) is only for inspecting third-party material before the agent reads it. It does not send files anywhere and is not part of the presentation.
 

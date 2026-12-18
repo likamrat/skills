@@ -94,6 +94,26 @@
         "The diagram shows the three stated connections in the right direction, without an invented link between the inputs.",
         "The slide picker opens the diagram on a phone, and the progress indicator matches the selected slide."
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Explain our exhibit guide in an offline slide deck. A visitor scans a code. The kiosk sends the exhibit number to the catalog, which supplies a caption to the audio player. A separate accessibility service supports the exhibit, but we have not mapped its connections. Show the full path and that service.",
+      "expected_output": "The diagram follows the known path and names the supporting service without inventing a link.",
+      "assertions": [
+        "The visitor, kiosk, catalog and player appear in order with the correct directions.",
+        "The accessibility service appears separately without a speculative arrow.",
+        "The phone reading order preserves each destination and the shared role."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Make a short funding deck for a rental shop. Last month 30 jackets needed seam repairs and 6 needed new zippers. I have no repair costs or downtime figures. Which equipment should we buy first? My preview only opens in a narrow panel.",
+      "expected_output": "A concrete proposal explains what to measure before buying equipment and distinguishes sizing checks from visual review.",
+      "assertions": [
+        "It does not infer which repair causes the greatest loss from counts alone.",
+        "It specifies an initial deliverable, missing inputs and a decision condition without inventing costs.",
+        "It uses Check fit if available and does not claim to have inspected screen sizes it did not open."
+      ]
     }
   ]
 }
