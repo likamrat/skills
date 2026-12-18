@@ -32,8 +32,16 @@ Use a full-width chart when the shape carries the argument. If the audience need
 
 The first and last measured values get solid markers. Color separates series and does not imply improvement. The template thins labels when space is tight. Use **Data** for exact readings. Never drop inconvenient intervals or invent equally spaced observations. For irregular times, use labeled bars or a list instead.
 
+## Processes and architecture
+
+Use `flow` when the audience needs to follow a sequence. Start each label with a verb and describe the handoff in `text`. The steps run across the slide on desktop and down the page on a phone. Use `points` instead if the items have no required order.
+
+Use `architecture` when the audience needs to see which components connect. Group them by location, responsibility or layer. State what the arrows mean in `content`. If arrows show where records travel, do not also use them to show who owns a component. On a phone, each component lists its destinations.
+
+Keep the main diagram small enough to explain aloud. Split a complex system at a named boundary and repeat the shared component on both slides so the audience can follow the connection.
+
 ## Read the sequence
 
 Read the headlines without the body text. They should carry the argument or the story. Then read just the body text and takeaways. Cut repeated totals, generic advice and commentary about the slides. If a claim depends on a guess, remove it or identify the open question before the audience reaches the decision.
 
-For a short talk with supporting detail, end the main sequence with the decision or question. Group optional detail under an `Appendix` section. Keep essential limits next to the claim, even if the method gets a separate slide.
+For a short talk with supporting detail, end the main sequence with the decision or question. Use `divider` for the transition into optional material. Use `section` for a label above an ordinary slide. Keep essential limits next to the claim, even if the method gets a separate slide.

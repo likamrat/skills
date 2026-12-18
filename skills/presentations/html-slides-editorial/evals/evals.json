@@ -84,6 +84,16 @@
         "The third reading for the north shop is zero. The second for the south shop is a gap, with no connecting line.",
         "The Data table preserves both series in order on desktop and phone."
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Turn this print shop walkthrough into offline slides. First show how to submit, proof and print a poster. Then add a separate technical appendix. The counter and website both send jobs to the queue. The queue sends jobs to the printer. I need to jump straight to the diagram on my phone.",
+      "expected_output": "A process, a chapter divider and a grouped diagram keep the steps distinct from the connections.",
+      "assertions": [
+        "The process connects the three steps in order and the appendix begins with a divider.",
+        "The diagram shows the three stated connections in the right direction, without an invented link between the inputs.",
+        "The slide picker opens the diagram on a phone, and the progress indicator matches the selected slide."
+      ]
     }
   ]
 }

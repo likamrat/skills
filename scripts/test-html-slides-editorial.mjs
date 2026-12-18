@@ -50,7 +50,7 @@ for (const theme of ["light", "dark"]) {
   assert.ok(pages[0].includes(example.subtitle));
   for (const [i, item] of example.slides.entries()) {
     const slide = pages[i + 1];
-    for (const text of [item.headline, item.content, item.section, item.takeaway, ...(item.citations ?? [])].filter(Boolean)) {
+    for (const text of [item.headline, item.content, item.section, item.takeaway, item.divider, item.subtitle, ...(item.citations ?? [])].filter(Boolean)) {
       assert.ok(slide.includes(text));
     }
     for (const row of item.metrics ?? item.chart?.data ?? []) {
@@ -61,6 +61,45 @@ for (const theme of ["light", "dark"]) {
 
 const plain = { headline: "A < B & C", content: "The tag </script> is text." };
 const single = slide => render({ title: "Workshop", slides: [slide] }).pages;
+const divider = single({ divider: "Part <2>", subtitle: "Setup & delivery" });
+assert.equal(divider.length, 2);
+assert.match(divider[1], /<h2>Part &lt;2&gt;<\/h2>/);
+assert.match(divider[1], /Setup &amp; delivery/);
+assert.throws(() => single({ divider: " " }), /divider/);
+assert.throws(() => single({ ...plain, divider: "Mixed" }), /Unexpected field/);
+
+const flow = [{ label: "Order" }, { label: "Pack", text: "Wrap & label" }, { label: "Ship" }];
+const flowPage = single({ ...plain, flow })[1];
+assert.equal((flowPage.match(/class="connector"/g) ?? []).length, 2);
+assert.match(flowPage, /<ol class="flow">.*Order.*Pack.*Wrap &amp; label.*Ship.*<\/ol>/s);
+assert.throws(() => single({ ...plain, flow: flow.slice(0, 1) }), /flow/);
+assert.throws(() => single({ ...plain, flow: [...flow, ...flow] }), /flow/);
+assert.throws(() => single({ ...plain, flow, metrics: [] }), /flow/);
+
+const architecture = {
+  groups: [
+    { label: "Intake", components: [{ label: "Desk" }, { label: "Shop" }] },
+    { label: "Routing", components: [{ label: "Queue", text: "Checks stock" }] },
+    { label: "Warehouse", components: [{ label: "Stock" }, { label: "Printer" }] },
+  ],
+  links: [
+    { from: "Desk", to: "Queue" }, { from: "Shop", to: "Queue" },
+    { from: "Stock", to: "Queue" }, { from: "Queue", to: "Printer" },
+  ],
+};
+const map = single({ ...plain, architecture })[1];
+assert.equal((map.match(/class="connector"/g) ?? []).length, 4);
+assert.match(map, /Stock<\/strong>.*To: Queue/);
+assert.match(map, /Queue<\/strong>.*Checks stock.*To: Printer/);
+assert.throws(() => single({ ...plain, flow, architecture }), /flow/);
+assert.throws(() => single({ ...plain, architecture: { ...architecture, links: [{ from: "Desk", to: "Missing" }] } }), /links/);
+assert.throws(() => single({ ...plain, architecture: { ...architecture, links: [{ from: "Desk", to: "Stock" }] } }), /adjacent/);
+assert.throws(() => single({ ...plain, architecture: { ...architecture, groups: architecture.groups.slice(0, 2).fill(architecture.groups[0]) } }), /duplicate/i);
+const crossing = { groups: [architecture.groups[0], architecture.groups[2]], links: [
+  { from: "Desk", to: "Printer" }, { from: "Shop", to: "Stock" },
+] };
+assert.throws(() => single({ ...plain, architecture: crossing }), /cross/i);
+
 const [cover, body] = single(plain);
 assert.doesNotMatch(cover, /A &lt; B/);
 assert.match(body, /<h2>A &lt; B &amp; C<\/h2>/);

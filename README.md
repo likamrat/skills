@@ -84,7 +84,7 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 |---|---|
 | [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn an outline, lesson, story, or report into an offline HTML presentation in the Editorial theme |
 
-**HTML Slides: Editorial** puts the slides, charts, fonts, and controls in one file. Open it in a browser with JavaScript enabled. You can present offline, switch between light and dark, or read the same deck on a phone. On trend slides, select **Data** to check the exact values and see which readings are missing.
+**HTML Slides: Editorial** puts the slides, charts, diagrams, fonts, and controls in one file. Open it in a browser with JavaScript enabled. You can present offline, switch between light and dark, or read the same deck on a phone. Select the slide counter to browse thumbnails or **Data** to inspect the values behind a trend.
 
 ![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)
 
@@ -97,7 +97,7 @@ Show the trend and end by asking how many seats to set up next time.
 Save it as one HTML file I can open offline.
 ```
 
-To try it without installing the skill, download [the standalone template](skills/presentations/html-slides-editorial/assets/template.html) and open it locally. It includes a fictional book cart workshop. The [layout guide](skills/presentations/html-slides-editorial/references/layouts.md) explains when to use a single number, a comparison, or a trend.
+To try it without installing the skill, download [the standalone template](skills/presentations/html-slides-editorial/assets/template.html) and open it locally. The fictional book cart workshop includes a section divider, a checkout process, and an architecture diagram showing where a loan record goes. See the [layout guide](skills/presentations/html-slides-editorial/references/layouts.md) to choose a format for your own slides.
 
 ## How skills are tested
 

@@ -10,14 +10,16 @@ Use valid JSON with double quotes and no comments. Encode every literal `<` as `
 | `subtitle` | Optional text below the cover title. |
 | `slides` | A nonempty array in presentation order. The renderer adds the cover separately. |
 
-Each slide requires two fields:
+A chapter divider takes only `divider` (a short title) and an optional `subtitle`. For example, `{"divider":"Behind the cart"}` starts a section without a body paragraph.
+
+Every other slide requires two fields:
 
 | Field | What to supply |
 |---|---|
 | `headline` | A heading, up to two lines. |
 | `content` | The body text. Long passages continue on another slide with the same headline. |
 
-The remaining slide fields are optional. Choose one of `metrics`, `chart` and `points`, or leave them out. A `line`, `area` or `step` chart may also have `points` beside it. The [layout guide](layouts.md) explains which to use.
+The remaining slide fields are optional. Choose one of `metrics`, `chart`, `points`, `flow` or `architecture`, or leave them out. A `line`, `area` or `step` chart may also have `points` beside it. The [layout guide](layouts.md) explains which to use.
 
 | Field | Shape |
 |---|---|
@@ -27,6 +29,22 @@ The remaining slide fields are optional. Choose one of `metrics`, `chart` and `p
 | `metrics` | One to three objects with a short `label`, a `value` (number or formatted text), and an optional `note` for the unit, denominator or comparison. A single short value can sit beside the body text. |
 | `points` | Two or three objects with `label` and `text`. Each field fits two lines in the full-width layout. Beside a trend, use a one-line label and one short sentence. |
 | `chart` | An object with `type`, `label` and the values below. Put the unit and interval in `label`. |
+| `flow` | Two to five steps in order. Each step has a short `label` and optional `text`. The template adds the numbers and arrows. |
+| `architecture` | An object with `groups` and `links`. The template places the components and routes the arrows. |
+
+## Diagrams
+
+For a process, write each step as an action. A label can span two lines and its description can span four. Use `content` for the condition or exception that matters.
+
+For an architecture diagram, use these fields:
+
+| Field | What to supply |
+|---|---|
+| `architecture.groups` | Two or three groups in display order. Each has a `label` and a `components` array. |
+| `components` | One to three entries per group. Each has a unique `label` and optional `text` describing its role. Keep names to one line and descriptions to two. |
+| `architecture.links` | One to twelve objects with `from` and `to` matching component labels exactly. Each arrow points from the first to the second. |
+
+Links can run in either direction between adjacent groups. If links would cross, reorder the components within their groups or split the map. Do not change the relationships to make the drawing fit. See the final two slides of the [sample plan](../assets/example.json) for complete examples.
 
 ## Chart values
 

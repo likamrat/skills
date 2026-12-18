@@ -17,13 +17,17 @@ The agent copies the template and fills in the [slide plan](references/input.md)
 
 For trends, choose a line, a shaded area or a stepped line. Compare up to three series on the same scale. Select **Data** on a trend slide to read every value, including gaps. The chart stays visible on phones even when there is only room to label some of the points.
 
+Use connected steps to explain a process or a grouped architecture diagram to show which components exchange information. A section divider separates the main talk from optional detail.
+
 ## Example
 
 Open [template.html](assets/template.html) to see the fictional book cart workshop. Slide 3 pairs a shaded line with two observations and a note on the limits of the count. The file includes the [sample plan](assets/example.json), font, icons, layout rules, controls and license notices. Move or share the HTML file alone.
 
 To make a deck by hand, save a copy and open it in a text editor. Replace the JSON inside the `slide-plan` block near the top. Keep the surrounding tags and escape literal `<` characters in the JSON as `\u003c`. Save and refresh the browser. To start in dark mode, set `data-theme="dark"` on the opening `<html>` tag.
 
-Use the arrows, Page Up and Page Down, or scroll. Switch between light and dark with the bottom control. On a phone the text reflows and columns become horizontal bars. Print uses one widescreen slide per page.
+Select a thumbnail on desktop or open the slide counter for a grid of titled previews on any screen. The top bar tracks your position. Use the arrows, Page Up and Page Down, or scroll. Switch between light and dark with the bottom control.
+
+On a phone, text reflows, columns become horizontal bars, steps stack vertically and each component lists its connections. Print uses one widescreen slide per page without the controls.
 
 The [local source checker](assets/check-sources.html) is only for inspecting third-party material before the agent reads it. It does not send files anywhere and is not part of the presentation.
 

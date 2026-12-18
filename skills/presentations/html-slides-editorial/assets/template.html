@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-EuMDuSvNu9ap2FLExZo/5J7Tru+uV5Rxm01vTfH5kHE=' 'sha256-l8XvAD+2IToyRuxxJZ4kEVFrVftnpd5flb8WOGDNHfQ='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-nRr9mPf+WplxEXy6lBW4t8Hmb/ePsc4bcdiYosuErIc=' 'sha256-nlLLpkH2xdo22HrRc5G/8zejn0zV3oBZG7ySPddP/QI='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -96,6 +96,47 @@
       "headline": "What would you put on the cart?",
       "content": "Choose one book for a reader you might meet in the park. Tell the group who would pick it up and what would catch their eye.",
       "takeaway": "Keep the list to 60 books. Which title would you trade for yours?"
+    },
+    {
+      "divider": "Behind the cart",
+      "subtitle": "How a book gets from the shelf to a reader"
+    },
+    {
+      "section": "Checkout",
+      "headline": "A reader borrows a book in four steps",
+      "content": "Hand over the book once the desk confirms the loan. If the scan fails, enter the book number by hand.",
+      "flow": [
+        { "label": "Choose", "text": "The reader picks a book." },
+        { "label": "Identify", "text": "The librarian checks the library card." },
+        { "label": "Scan", "text": "The librarian scans the book." },
+        { "label": "Confirm", "text": "The reader gets the due date." }
+      ]
+    },
+    {
+      "section": "Loan records",
+      "headline": "One loan record feeds two destinations",
+      "content": "The catalog needs the book number and its status. The receipt also needs the due date.",
+      "architecture": {
+        "groups": [
+          { "label": "At the cart", "components": [
+            { "label": "Card reader", "text": "Member number" },
+            { "label": "Book scanner", "text": "Book number" }
+          ] },
+          { "label": "Library desk", "components": [
+            { "label": "Loan register", "text": "Records the loan and due date" }
+          ] },
+          { "label": "Destinations", "components": [
+            { "label": "Catalog", "text": "Marks the book on loan" },
+            { "label": "Receipt printer", "text": "Prints the return deadline" }
+          ] }
+        ],
+        "links": [
+          { "from": "Card reader", "to": "Loan register" },
+          { "from": "Book scanner", "to": "Loan register" },
+          { "from": "Loan register", "to": "Catalog" },
+          { "from": "Loan register", "to": "Receipt printer" }
+        ]
+      }
     }
   ]
 }
@@ -113,23 +154,43 @@ main{display:grid;gap:36px;justify-items:center;padding:28px 0 96px}
 .frame{width:min(96vw,calc((100vh - 124px) * 16 / 9));aspect-ratio:16/9;border-radius:14px;background:var(--page);box-shadow:0 0 0 1px var(--rule);scroll-margin-top:28px}
 .slide{display:block;width:100%;height:100%}
 .reading{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;gap:14px;align-items:center;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--rule);font-size:16px}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:8px 20px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--rule);font-size:16px}
+.controls{display:flex;align-items:center;gap:8px}
+.controls:last-child{justify-self:end}
+#progress{position:fixed;inset:0 0 auto;height:4px;background:var(--canvas)}
+#progress span{display:block;height:100%;background:var(--bar)}
 button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:7px;min-width:44px;min-height:44px;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
 #prev,#next{font-size:24px}
+#browse{display:flex;align-items:center;gap:8px;padding:0 10px;white-space:nowrap}
+#thumbs{display:flex;max-width:calc(100vw - 490px);overflow-x:auto;gap:6px;padding:4px;scrollbar-width:thin}
+.thumb{background:var(--page);position:relative;flex:none;width:80px;height:46px;padding:0;overflow:hidden}
+.thumb svg{display:block;width:100%;height:100%}
+.thumb span{position:absolute;bottom:0;left:0;padding:1px 4px;background:var(--paper);font-size:12px;font-weight:650;border-radius:0 4px 0 0}
+.thumb[aria-current],.thumb:hover{border-color:var(--bar);box-shadow:0 0 0 1px var(--bar)}
+.thumb[aria-current] span{color:var(--paper);background:var(--bar)}
 #theme,#data{padding:0 12px}
 dialog{width:min(92vw,640px);max-height:86vh;padding:20px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0 / .55)}
 dialog button{display:block;margin:0 0 12px auto;padding-inline:14px}
+#overview[open]{display:flex;flex-direction:column;width:min(94vw,980px);overflow:hidden}
+#overview header{display:flex;align-items:baseline;font-weight:650;font-size:20px}
+#overview header button{font-size:16px}
+#overview>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));grid-auto-rows:max-content;gap:20px 14px;overflow:auto;padding:5px;scroll-padding:5px}
+#overview .thumb{width:100%;height:auto;display:flex;flex-direction:column;margin:0;text-align:left}
+#overview .thumb svg{width:100%;height:auto;aspect-ratio:16/9;flex:none}
+#overview .thumb span{position:static;padding:8px;width:100%;font-size:14px;overflow-wrap:anywhere;flex:1 0 auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;table-layout:fixed}
 caption{font-weight:650;text-align:left;font-size:20px;margin-bottom:16px}
 th,td{border-top:1px solid var(--rule);text-align:right;padding:10px 4px}
 th:first-child{text-align:left}
 .point-label text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
 @media screen and (max-width:1100px),screen and (max-height:730px){
-  main{padding:12px 12px calc(92px + env(safe-area-inset-bottom));gap:16px;grid-template-columns:minmax(0,1fr)}
+  main{padding:12px 12px calc(92px + env(safe-area-inset-bottom));gap:24px;grid-template-columns:minmax(0,1fr)}
   .frame{width:min(100%,760px);min-height:calc(100svh - 92px - env(safe-area-inset-bottom));aspect-ratio:auto;scroll-margin-top:12px}
-  .slide{display:none}
+  /* The preview grid still needs the gradients defined in each slide. */
+  .slide{position:absolute;width:0;height:0;overflow:hidden}
   .reading{position:static;clip-path:none;width:auto;height:auto;overflow:visible;overflow-wrap:anywhere;padding:clamp(20px,4vw,40px);line-height:1.45}
   .cover{min-height:calc(100svh - 180px);display:grid;align-content:center;text-align:center;justify-items:center}
   h1,h2{font-size:clamp(26px,5vw,40px);line-height:1.14;margin:20px 0 24px;text-wrap:balance}
@@ -163,23 +224,55 @@ th:first-child{text-align:left}
   .detail h3{border-top:1px solid var(--rule);padding-top:18px}
   .detail h3+p{font-weight:650}
   footer{border-top:1px solid var(--rule);padding-top:14px;font-size:15px}
-  nav{gap:10px}
+  .divider{min-height:calc(100svh - 180px);display:grid;align-content:center;text-align:center;justify-items:center}
+  .divider:before{content:"";height:3px;width:48px;background:var(--accent)}
+  .divider h2{font-size:clamp(36px,6vw,56px)}
+  .divider p{color:var(--muted)}
+  .flow{list-style:none;padding:0;counter-reset:stage}
+  .flow li{grid-template-columns:36px 1fr;gap:2px 10px;margin:0;padding:12px;position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+  .flow li:before{counter-increment:stage;content:counter(stage,decimal-leading-zero);color:var(--bar);font-weight:650;grid-row:1/3}
+  .flow li+li{margin-top:30px}
+  .flow li+li:after{content:"↓";position:absolute;top:-32px;left:20px;font-size:20px;color:var(--muted)}
+  .flow span{grid-column:2;color:var(--muted)}
+  .architecture h3{color:var(--bar);margin-top:16px}
+  .architecture li{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--rule);margin-top:7px;padding-top:7px}
+  .architecture .targets{color:var(--muted);font-size:15px}
+  nav{display:flex;justify-content:center;gap:10px;padding-inline:6px}
+  #thumbs{display:none}
+  #overview>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media screen and (max-width:380px){nav{gap:5px;font-size:14px}#theme,#data{padding:0 7px}dialog{padding:12px;font-size:14px}}
-@media print{@page{size:1600px 900px;margin:0}html{background:var(--page);print-color-adjust:exact}main{display:block;padding:0}nav{display:none}.frame{width:1600px;height:900px;border-radius:0;box-shadow:none;break-after:page}.frame:last-child{break-after:auto}}
+@media screen and (max-width:380px){nav,.controls,#browse{gap:4px;font-size:14px}#theme,#data,#browse{padding:0 6px}dialog{padding:12px;font-size:14px}}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html{background:var(--page);print-color-adjust:exact}
+  main{display:block;padding:0}
+  nav,dialog,#overview[open],dialog::backdrop,.reading{display:none}
+  .frame{width:1600px;height:900px;border-radius:0;box-shadow:none;break-after:page}
+  .frame:last-child{break-after:auto}
+}
 </style>
 </head>
 <body>
 <noscript>Open this file in a browser with JavaScript enabled to view the slides.</noscript>
 <main></main>
 <nav aria-label="Slides" hidden>
-  <button id="prev" aria-label="Previous slide">‹</button>
-  <span id="count" aria-live="polite"></span>
-  <button id="next" aria-label="Next slide">›</button>
-  <button id="theme" title="Switch theme"></button>
-  <button id="data" aria-haspopup="dialog" hidden>Data</button>
+  <div id="progress" role="progressbar" aria-label="Slide progress" aria-valuemin="0"><span></span></div>
+  <div class="controls">
+    <button id="prev" aria-label="Previous slide">‹</button>
+    <button id="browse" aria-haspopup="dialog" aria-controls="overview" title="Browse slides">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>
+      <span id="count" aria-live="polite"></span>
+    </button>
+    <button id="next" aria-label="Next slide">›</button>
+  </div>
+  <div id="thumbs" role="group" aria-label="Slide previews"></div>
+  <div class="controls">
+    <button id="theme" title="Switch theme"></button>
+    <button id="data" aria-haspopup="dialog" hidden>Data</button>
+  </div>
 </nav>
-<dialog aria-label="Chart values"><button id="close-data">Close</button><div></div></dialog>
+<dialog id="values" aria-label="Chart values"><button id="close-data">Close</button><div></div></dialog>
+<dialog id="overview" aria-label="Browse slides"><header>Slides<button id="close-overview">Close</button></header><div></div></dialog>
 <script id="editorial">
 "use strict";
 const glyphs = {
@@ -279,13 +372,58 @@ function validateChart(value, path) {
   return { type: value.type, label, data, max };
 }
 
+function diagramItems(value, path, limit) {
+  return list(value, path, limit).map((item, i) => {
+    const at = `${path}[${i}]`;
+    fields(item, at, ["label", "text"]);
+    return { label: text(item.label, `${at}.label`), text: "text" in item ? text(item.text, `${at}.text`) : "" };
+  });
+}
+
+function validateArchitecture(value, path) {
+  fields(value, path, ["groups", "links"]);
+  const nodes = new Map();
+  const groups = list(value.groups, `${path}.groups`, 3).map((group, column) => {
+    const at = `${path}.groups[${column}]`;
+    fields(group, at, ["label", "components"]);
+    const components = diagramItems(group.components, `${at}.components`, 3);
+    components.forEach(({ label }, row) => {
+      if (nodes.has(label)) throw new Error(`${at}: duplicate component label "${label}".`);
+      nodes.set(label, { column, row });
+    });
+    return { label: text(group.label, `${at}.label`), components };
+  });
+  if (groups.length < 2) throw new Error(`${path}.groups needs two or three groups.`);
+  const links = [];
+  for (const [i, link] of list(value.links, `${path}.links`, 12).entries()) {
+    const at = `${path}.links[${i}]`;
+    fields(link, at, ["from", "to"]);
+    const from = text(link.from, `${at}.from`), to = text(link.to, `${at}.to`);
+    const a = nodes.get(from), b = nodes.get(to);
+    if (!a || !b) throw new Error(`${at} must name existing components.`);
+    if (Math.abs(a.column - b.column) !== 1) throw new Error(`${at} must connect adjacent groups.`);
+    if (links.some(edge => edge.from === from && edge.to === to)) throw new Error(`${at} repeats a connection.`);
+    const [left, right] = a.column < b.column ? [a, b] : [b, a];
+    if (links.some(edge => edge.left.column === left.column &&
+      (edge.left.row - left.row) * (edge.right.row - right.row) < 0)) {
+      throw new Error(`${at} crosses another link. Reorder components or split the diagram.`);
+    }
+    links.push({ from, to, left, right, reverse: a === right });
+  }
+  return { groups, links };
+}
+
 function validateSlides(input) {
   fields(input, "deck", ["title", "subtitle", "slides"]);
   const title = text(input.title, "title");
   const subtitle = "subtitle" in input ? text(input.subtitle, "subtitle") : "";
   const slides = list(input.slides, "slides").map((item, i) => {
     const at = `slides[${i}]`;
-    fields(item, at, ["section", "headline", "content", "citations", "metrics", "chart", "points", "takeaway"]);
+    if (item && Object.hasOwn(item, "divider")) {
+      fields(item, at, ["divider", "subtitle"]);
+      return { divider: text(item.divider, `${at}.divider`), subtitle: "subtitle" in item ? text(item.subtitle, `${at}.subtitle`) : "" };
+    }
+    fields(item, at, ["section", "headline", "content", "citations", "metrics", "chart", "points", "takeaway", "flow", "architecture"]);
     const headline = text(item.headline, `${at}.headline`);
     const content = text(item.content, `${at}.content`);
     const citations = "citations" in item
@@ -298,6 +436,17 @@ function validateSlides(input) {
       throw new Error(`${at}: only line, area and step charts can sit beside points.`);
     }
     const result = { headline, content, citations };
+    if ("flow" in item || "architecture" in item) {
+      if (["metrics", "points", "chart", "flow", "architecture"].filter(key => key in item).length > 1) {
+        throw new Error(`${at}: a flow or architecture diagram needs its own slide.`);
+      }
+      if ("flow" in item) {
+        result.flow = diagramItems(item.flow, `${at}.flow`, 5);
+        if (result.flow.length < 2) throw new Error(`${at}.flow needs at least two steps.`);
+      } else {
+        result.architecture = validateArchitecture(item.architecture, `${at}.architecture`);
+      }
+    }
     if ("section" in item) result.section = text(item.section, `${at}.section`);
     if ("metrics" in item) {
       result.metrics = list(item.metrics, `${at}.metrics`, 3).map((metric, j) => {
@@ -398,6 +547,85 @@ function cover(deck, k) {
     svg: svg.join(""),
     reading: `<div class="cover">${k.icon("book-open", 48)}<h1>${esc(deck.title)}</h1>${deck.subtitle ? `<p>${esc(deck.subtitle)}</p>` : ""}</div>`,
   };
+}
+
+function dividerPage(item, k, path) {
+  const title = bounded(item.divider, R - L, 92, 650, 2, `${path}.divider`);
+  const subtitle = bounded(item.subtitle, R - L, 32, 400, 2, `${path}.subtitle`);
+  const top = H / 2 - (title.length * 108 + subtitle.length * 44) / 2;
+  const svg = [`<path d="M${W / 2 - 36} ${top - 32}h72" stroke="var(--accent)" stroke-width="4"/>`];
+  title.forEach((line, i) => svg.push(k.t(W / 2, top + 84 + i * 108, line, 92, 650, "middle")));
+  subtitle.forEach((line, i) => svg.push(k.t(W / 2, top + title.length * 108 + 42 + i * 44, line, 32, 400, "middle", "muted")));
+  return {
+    svg: svg.join(""),
+    reading: `<div class="divider"><h2>${esc(item.divider)}</h2>${item.subtitle ? `<p>${esc(item.subtitle)}</p>` : ""}</div>`,
+  };
+}
+
+function connector(x1, y1, x2, y2, bend) {
+  const direction = Math.sign(x2 - x1), vertical = Math.sign(y2 - y1);
+  const r = Math.min(8, Math.abs(y2 - y1) / 2);
+  const elbow = !vertical ? "" : `H${bend - direction * r}Q${bend} ${y1} ${bend} ${y1 + vertical * r}`
+    + `V${y2 - vertical * r}Q${bend} ${y2} ${bend + direction * r} ${y2}`;
+  return `<path class="connector" d="M${x1} ${y1}${elbow}H${x2}m${-direction * 10} -7l${direction * 10} 7l${-direction * 10} 7" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+}
+
+function processFlow(steps, k, path) {
+  const gap = 60, width = (R - L + gap) / steps.length - gap;
+  const lines = [], boxes = [], reading = [];
+  steps.forEach((step, i) => {
+    const x = L + i * (width + gap), at = `${path}.flow[${i}]`;
+    const labels = bounded(step.label, width - 36, 26, 650, 2, `${at}.label`);
+    const details = bounded(step.text, width - 36, 21, 400, 4, `${at}.text`);
+    if (i) lines.push(connector(x - gap, 414, x - 4, 414));
+    boxes.push(k.panel(x, 268, width, 292), k.t(x + 20, 322, String(i + 1).padStart(2, "0"), 32, 650, "start", "bar"));
+    labels.forEach((line, n) => boxes.push(k.t(x + 20, 380 + n * 32, line, 26, 650)));
+    details.forEach((line, n) => boxes.push(k.t(x + 20, 455 + n * 26, line, 21, 400, "start", "muted")));
+    reading.push(`<li><strong>${esc(step.label)}</strong>${step.text ? `<span>${esc(step.text)}</span>` : ""}</li>`);
+  });
+  return { svg: [...lines, ...boxes].join(""), reading: `<ol class="flow">${reading.join("")}</ol>` };
+}
+
+function architectureMap({ groups, links }, k, path) {
+  const gap = 128, width = (R - L + gap) / groups.length - gap;
+  const boxes = [], lines = [], reading = [];
+  const x = column => L + column * (width + gap);
+  const center = ({ column, row }) => 484 + (row - (groups[column].components.length - 1) / 2) * 124;
+  for (let column = 0; column < groups.length - 1; column++) {
+    const edges = links.filter(edge => edge.left.column === column)
+      .sort((a, b) => a.left.row - b.left.row || a.right.row - b.right.row);
+    // Use distinct ports on each side. Nest bends in row order so branches never share a stroke.
+    const port = (edge, side) => {
+      const peers = edges.filter(other => other[side] === edge[side]);
+      return center(edge[side]) + (peers.indexOf(edge) - (peers.length - 1) / 2) * 16;
+    };
+    edges.forEach((edge, i) => {
+      const a = x(column) + width, b = x(column + 1);
+      const y1 = port(edge, "left"), y2 = port(edge, "right");
+      const offset = (i + 1) * gap / (edges.length + 1);
+      const bend = y2 > y1 ? b - offset : a + offset;
+      lines.push(edge.reverse ? connector(b, y2, a + 4, y1, bend) : connector(a, y1, b - 4, y2, bend));
+    });
+  }
+  groups.forEach((group, column) => {
+    const at = `${path}.architecture.groups[${column}]`, left = x(column);
+    bounded(group.label, width - 12, 24, 650, 1, `${at}.label`);
+    boxes.push(k.t(left, 268, group.label, 24, 650, "start", "bar"),
+      `<path d="M${left} 286h${width}" stroke="var(--rule)" stroke-width="2"/>`);
+    const components = group.components.map((node, row) => {
+      const field = `${at}.components[${row}]`, y = center({ column, row });
+      bounded(node.label, width - 44, 23, 650, 1, `${field}.label`);
+      const details = bounded(node.text, width - 44, 20, 400, 2, `${field}.text`);
+      const first = y + 8 - details.length * 14;
+      boxes.push(k.panel(left, y - 54, width, 108), k.t(left + 22, first, node.label, 23, 650));
+      details.forEach((line, i) => boxes.push(k.t(left + 22, first + 30 + 24 * i, line, 20, 400, "start", "muted")));
+      const targets = links.filter(edge => edge.from === node.label).map(edge => esc(edge.to));
+      return `<li><strong>${esc(node.label)}</strong>${node.text ? `<span>${esc(node.text)}</span>` : ""}`
+        + (targets.length ? `<span class="targets">To: ${targets.join(", ")}</span>` : "") + "</li>";
+    });
+    reading.push(`<h3>${esc(group.label)}</h3><ul>${components.join("")}</ul>`);
+  });
+  return { svg: [...lines, ...boxes].join(""), reading: `<div class="architecture">${reading.join("")}</div>`, textY: 714 };
 }
 
 function metricCards(metrics, k, path) {
@@ -629,7 +857,7 @@ function chart({ type, label, data, max }, k, path) {
 // Longer passages use the full-width pagination below, never smaller type.
 function spread(item, k, bottom) {
   const metric = item.metrics?.[0];
-  if (item.chart || item.points || item.metrics?.length > 1 || (metric && item.takeaway)) return null;
+  if (item.chart || item.points || item.flow || item.architecture || item.metrics?.length > 1 || (metric && item.takeaway)) return null;
   const x = item.takeaway ? R - 634 : L + 634, right = x + 66;
   const svg = [];
   const lineBlock = (lines, left, y, px, gap, weight = 400, color = "ink") =>
@@ -671,6 +899,7 @@ function spread(item, k, bottom) {
 
 function slidePages(item, index, k) {
   const path = `slides[${index}]`;
+  if (item.divider) return [dividerPage(item, k, path)];
   const hero = bounded(item.headline, R - L, 54, 650, 2, `${path}.headline`);
   const pages = [];
   const citations = item.citations.join(" · ");
@@ -678,6 +907,8 @@ function slidePages(item, index, k) {
   const bottom = 822 - citationLines.length * 28;
   const split = spread(item, k, bottom);
   const visual = split ?? (item.metrics ? metricCards(item.metrics, k, path)
+    : item.flow ? processFlow(item.flow, k, path)
+    : item.architecture ? architectureMap(item.architecture, k, path)
     : item.chart?.series ? trendChart(item, k, path, index)
     : item.chart ? chart(item.chart, k, path)
     : item.points ? pointRows(item.points, k, path) : null);
@@ -756,7 +987,7 @@ function renderSlides(input, theme) {
   const k = kit();
   const slides = [cover(deck, k), ...deck.slides.flatMap((item, i) => slidePages(item, i, k))];
   const pages = slides.map(({ svg, reading }, i) => `<section class="frame" id="slide-${i + 1}" aria-label="Slide ${i + 1} of ${slides.length}">
-<svg class="slide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>
+<svg class="slide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g id="art-${i + 1}">${svg}</g></svg>
 <div class="reading">${reading}</div></section>`);
   return { title: deck.title, pages };
 }
@@ -766,8 +997,39 @@ function renderSlides(input, theme) {
 function startNavigation() {
   const frames = [...document.querySelectorAll(".frame")];
   const count = document.querySelector("#count");
+  const progress = document.querySelector("#progress");
+  const browse = document.querySelector("#browse");
+  const overview = document.querySelector("#overview");
+  const strip = document.querySelector("#thumbs");
+  const previous = document.querySelector("#prev"), next = document.querySelector("#next");
   const dataButton = document.querySelector("#data");
-  const dialog = document.querySelector("dialog");
+  const dialog = document.querySelector("#values");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let at = -1;
+  progress.setAttribute("aria-valuemax", frames.length);
+  const thumbnails = frames.map((frame, i) => {
+    const heading = frame.querySelector("h1,h2").textContent;
+    const button = document.createElement("button");
+    button.className = "thumb";
+    button.title = `${i + 1}. ${heading}`;
+    button.setAttribute("aria-label", `Go to slide ${i + 1}: ${heading}`);
+    button.setAttribute("aria-controls", frame.id);
+    // Reuse the slide artwork without duplicating gradient IDs or the accessible reading order.
+    button.innerHTML = `<svg viewBox="0 0 1600 900" aria-hidden="true"><use href="#art-${i + 1}"/></svg><span>${i + 1}</span>`;
+    const tile = button.cloneNode(true);
+    tile.querySelector("span").textContent = button.title;
+    button.tabIndex = -1;
+    button.onclick = () => go(i);
+    tile.onclick = () => { overview.close(); go(i); };
+    strip.append(button);
+    overview.querySelector("div").append(tile);
+    return { button, tile };
+  });
+  browse.onclick = () => {
+    overview.showModal();
+    thumbnails[at].tile.focus();
+  };
+  document.querySelector("#close-overview").onclick = () => overview.close();
   const dataTables = frames.map(frame => frame.querySelector("table"));
   dataButton.onclick = () => {
     const table = dataTables[at].cloneNode(true);
@@ -776,17 +1038,40 @@ function startNavigation() {
     dialog.showModal();
   };
   document.querySelector("#close-data").onclick = () => dialog.close();
-  let at = 0;
+  function revealThumbnail() {
+    if (!strip.clientWidth) return;
+    const button = thumbnails[at].button;
+    const offset = button.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    if (offset < 4 || offset + button.offsetWidth > strip.clientWidth - 4) {
+      strip.scrollLeft += offset + (button.offsetWidth - strip.clientWidth) / 2;
+    }
+  }
   function show(i) {
+    if (i === at) return;
+    if (at >= 0) {
+      thumbnails[at].button.tabIndex = -1;
+      thumbnails[at].button.removeAttribute("aria-current");
+      thumbnails[at].tile.removeAttribute("aria-current");
+    }
     at = i;
+    const { button, tile } = thumbnails[i];
+    button.tabIndex = 0;
+    button.setAttribute("aria-current", "page");
+    tile.setAttribute("aria-current", "page");
+    revealThumbnail();
+    previous.disabled = i === 0;
+    next.disabled = i === frames.length - 1;
     dataButton.hidden = !dataTables[i];
-    const label = `${at + 1} / ${frames.length}`;
-    if (count.textContent !== label) count.textContent = label;
+    count.textContent = `${i + 1} / ${frames.length}`;
+    browse.setAttribute("aria-label", `Browse slides, ${i + 1} of ${frames.length}`);
+    progress.setAttribute("aria-valuenow", i + 1);
+    progress.firstElementChild.style.width = `${100 * (i + 1) / frames.length}%`;
   }
   function go(i) {
+    const jump = Math.abs(i - at) > 1 || reduced.matches;
     show(Math.max(0, Math.min(frames.length - 1, i)));
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    frames[at].scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+    if (strip.contains(document.activeElement)) thumbnails[at].button.focus({ preventScroll: true });
+    frames[at].scrollIntoView({ behavior: jump ? "instant" : "smooth" });
   }
   function sync() {
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
@@ -794,9 +1079,9 @@ function startNavigation() {
     show(bottom ? frames.length - 1 : Math.max(0, index));
   }
   addEventListener("scroll", sync, { passive: true });
-  addEventListener("resize", sync);
-  document.querySelector("#prev").onclick = () => go(at - 1);
-  document.querySelector("#next").onclick = () => go(at + 1);
+  addEventListener("resize", () => { sync(); revealThumbnail(); });
+  previous.onclick = () => go(at - 1);
+  next.onclick = () => go(at + 1);
   const switcher = document.querySelector("#theme");
   const root = document.documentElement;
   function updateThemeLabel() {
@@ -807,7 +1092,7 @@ function startNavigation() {
     updateThemeLabel();
   };
   addEventListener("keydown", e => {
-    if (dialog.open || e.altKey || e.ctrlKey || e.metaKey || (e.key === " " && e.target.closest("button"))) return;
+    if (dialog.open || overview.open || e.altKey || e.ctrlKey || e.metaKey || (e.key === " " && e.target.closest("button"))) return;
     if (["ArrowRight", "PageDown", " "].includes(e.key)) go(at + 1);
     else if (["ArrowLeft", "PageUp"].includes(e.key)) go(at - 1);
     else if (e.key === "Home") go(0);
@@ -816,8 +1101,8 @@ function startNavigation() {
     e.preventDefault();
   });
   updateThemeLabel();
-  show(0);
   document.querySelector("nav").hidden = false;
+  sync();
 }
 
 const main = document.querySelector("main");
