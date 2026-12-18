@@ -86,7 +86,9 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 
 **HTML Slides: Editorial** puts the slides, charts, diagrams, fonts, and controls in one file. Open it in a browser with JavaScript enabled. You can present offline, switch between light and dark, or read the same deck on a phone. Select the slide counter to browse thumbnails or **Data** to inspect the values behind a trend.
 
-![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)
+[![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)](skills/presentations/html-slides-editorial/README.md#gallery)
+
+[Browse the Editorial gallery](skills/presentations/html-slides-editorial/README.md#gallery) for architecture diagrams, process flows, chart styles, and slide layouts.
 
 Try this after [installing the skill](#installation-30-second-setup):
 
