@@ -28,6 +28,8 @@
 | [![The shaded line moves from red through amber to green. Only the first and last numbers use color.](images/html-slides-editorial/progress.png)](images/html-slides-editorial/progress.png?raw=true) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](images/html-slides-editorial/progress-labels.png)](images/html-slides-editorial/progress-labels.png?raw=true) |
 | **Horizontal bars** | **Columns** |
 | [![Book counts by category, ordered from largest to smallest.](images/html-slides-editorial/bars.png)](images/html-slides-editorial/bars.png?raw=true) | [![Four columns show how long the cart stays at each stop.](images/html-slides-editorial/columns.png)](images/html-slides-editorial/columns.png?raw=true) |
+| **Pie chart** | **Donut chart** |
+| [![Four slices show the share of each book category, with picture books making up a third.](images/html-slides-editorial/pie.png)](images/html-slides-editorial/pie.png?raw=true) | [![The same book mix with the total of 60 in the center.](images/html-slides-editorial/donut.png)](images/html-slides-editorial/donut.png?raw=true) |
 | **Two-value comparison** | **Exact chart data** |
 | [![Morning and evening attendance compared on the same percentage scale.](images/html-slides-editorial/paired.png)](images/html-slides-editorial/paired.png?raw=true) | [![The Data table lists every trip and marks the missing count as not recorded.](images/html-slides-editorial/data.png)](images/html-slides-editorial/data.png?raw=true) |
 | **Single figure** | **Metric cards** |

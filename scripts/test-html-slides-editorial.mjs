@@ -185,6 +185,48 @@ for (const type of ["bars", "columns"]) {
 assert.throws(() => single({ ...plain, chart: { ...paired, prefix: 1 } }), /prefix/);
 assert.match(single({ ...plain, chart: { ...paired, prefix: "<" } })[1], /<strong>&lt;30<\/strong>/);
 
+const parts = {
+  type: "pie", label: "Loans by shelf",
+  data: [{ label: "Maps & guides", value: 3 }, { label: "Stories", value: 9 }, { label: "Other", value: 0 }],
+};
+for (const type of ["pie", "donut"]) {
+  const [slide, reader] = single({ ...plain, chart: { ...parts, type } })[1].split('<div class="reading">');
+  for (const view of [slide, reader]) {
+    assert.match(view, /Maps &amp; guides/);
+    assert.equal((view.match(/class="slice"/g) ?? []).length, 2, "Zero has a row but no arc.");
+    assert.match(view, />25%<\/text>/);
+    assert.match(view, />75%<\/text>/);
+    assert.equal(view.includes(">12</text>"), type === "donut");
+  }
+  assert.match(reader, /<table\b.*Maps &amp; guides<\/th><td>3<\/td><td>25%<\/td>/s);
+  assert.match(reader, /<caption>Loans by shelf · Total: 12<\/caption>/);
+  assert.match(reader, /Other<\/th><td>0<\/td><td>0%<\/td>/);
+  const full = single({ ...plain, chart: { ...parts, type, suffix: "%",
+    data: [{ label: "Here", value: 100 }, { label: "Away", value: 0 }] } })[1];
+  assert.match(full, /<circle class="slice"/);
+  assert.doesNotMatch(full, /NaN|Infinity/);
+}
+const smallPart = single({ ...plain, chart: { type: "donut", label: "Expenses", prefix: "$",
+  data: [{ label: "Rent", value: 9999 }, { label: "Postage", value: 1 }],
+} })[1];
+assert.match(smallPart, />\$10,000<\/text>/);
+assert.match(smallPart, /<td>\$1<\/td><td>&lt;0.1%<\/td>/);
+assert.match(smallPart, /<td>\$9,999<\/td><td>&gt;99.9%<\/td>/);
+const split = single({ ...plain, chart: { type: "donut", label: "Requests", suffix: "%",
+  data: [{ label: "Fast", value: 90 }, { label: "Slow", value: 10 }],
+} })[1];
+assert.match(split.split('<div class="reading">')[1], />10%<\/text>/);
+assert.match(split, /Slow<\/th><td>10%<\/td><\/tr>/);
+for (const [change, error] of [
+  [{ data: parts.data.slice(0, 1) }, /data/],
+  [{ data: [...parts.data, ...parts.data] }, /data/],
+  [{ data: [parts.data[0], parts.data[0]] }, /distinct/],
+  [{ data: parts.data.map(row => ({ ...row, value: 0 })) }, /total/],
+  [{ data: parts.data.map(row => ({ ...row, value: -1 })) }, /value/],
+  [{ data: parts.data.map(row => ({ ...row, value: Number.MAX_VALUE })) }, /total/],
+  [{ suffix: "%" }, /100/], [{ max: 100 }, /max/],
+]) assert.throws(() => single({ ...plain, chart: { ...parts, ...change } }), error);
+
 const points = [
   { label: "Keep", text: "Leave space for returns." },
   { label: "Test", text: "Try a lower shelf for maps & guides." },

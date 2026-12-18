@@ -185,6 +185,16 @@
         "Headlines, metric labels and the reply describe the $1,200 monthly difference as printing and software only, before training.",
         "The six ratings and all three connections remain readable at 390 × 844 without scrolling past the controls."
       ]
+    },
+    {
+      "id": 19,
+      "prompt": "Make offline slides for our library. Of 60 loans, 30 were fiction, 18 were comics and 12 were reference books. Show that mix as a pie, then as a donut with the total in the middle. Separately, 80% of readers liked the hours and 70% liked the location. Compare those ratings too.",
+      "expected_output": "Both circular charts show the same loan mix. The independent ratings use a separate comparison.",
+      "assertions": [
+        "The pie and donut show 50%, 30% and 20% in the same order. The donut center shows 60.",
+        "Readers can identify each category, value and share without relying on color in either view.",
+        "The two ratings are not treated as parts of a single total."
+      ]
     }
   ]
 }

@@ -50,6 +50,7 @@ Match the visual to the comparison. Read [the layout guide](references/layouts.m
 | A scene, explanation or question | `headline` and `content` alone |
 | One defining value | One entry in `metrics` for a large figure beside the text |
 | A change between two readings of one measure | Two `bars` in one `chart`, with a common scale and unit |
+| How one total divides among categories | `pie` for the shares or `donut` to put the total in the center |
 | A trend across regular intervals | `line` for readings, `area` for volume above zero, `step` for levels held until a change |
 | Trends across groups | Two or three named series in one `line` or `step` chart on a shared scale |
 | Different measures or signed changes without comparable levels | Two or three `metrics` with explicit units |

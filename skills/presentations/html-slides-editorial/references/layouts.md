@@ -19,6 +19,7 @@ If a short talk spills onto a continuation slide, cut repetition first. Preserve
 | How much? | One metric | Put the unit with the value and scope in the note. |
 | How did the same measure change? | Two horizontal bars | Label the two readings. Use the headline or body for the difference, not a third bar. |
 | Which category is larger? | Horizontal bars | Keep a meaningful order or rank by value. |
+| What makes up the total? | Pie or donut | Use two to five non-overlapping parts of one whole. A donut puts the total in the center. |
 | How did values vary in sequence? | Columns | Preserve the order and interval. |
 | What changed over time? | Line | Use equal intervals and keep missing readings visible as gaps. |
 | How much was there at each interval? | Shaded area | Use a meaningful zero and a single nonnegative series. |
@@ -26,7 +27,9 @@ If a short talk spills onto a continuation slide, cut repetition first. Preserve
 | How do trends compare? | Two or three lines | Use the same intervals, units and scale. Distinguish series by name, stroke and marker. |
 | How did different measures move? | Metric cards | Give each value its own label and unit. Do not put unlike quantities on a shared scale. |
 
-Keep zero as the baseline for bars, columns and areas. For shares of a whole, set `chart.max` to `100`. This does not apply to growth rates. A missing observation is not zero. Never derive absolute values from a change alone.
+For a [pie or donut](input.md#pie-and-donut-charts), check that every item belongs to exactly one category and the categories cover the whole. Use bars for independent ratings, close comparisons or incomplete totals. Never invent an "Other" category to fill a gap.
+
+Keep zero as the baseline for bars, columns and areas. For shares of a whole on an axis, set `chart.max` to `100`. This does not apply to growth rates. A missing observation is not zero. Never derive absolute values from a change alone.
 
 For lines and steps, start with a scale that includes zero. If the readings crowd together, choose round [bounds](input.md#chart-scale) that leave space around the data. Use the same range across comparable charts. Keep the full scale when the audience needs to judge how much of the whole each value represents.
 

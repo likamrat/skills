@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-m3oDr9WBtbh+CA42yePbvBwVKGhw66ZuCTjQaYqA3xQ=' 'sha256-uRE+Ulzkri7ZaIXbkOydaRV3r7/lpt0Q2k60GmWiDTg='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-lC5x4/c5PHxXd7ZrukxEV1HY+jxxH1jYr/2tZo5NfEQ=' 'sha256-uRE+Ulzkri7ZaIXbkOydaRV3r7/lpt0Q2k60GmWiDTg='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -156,10 +156,10 @@
 [hidden]{display:none!important}
 main[role=alert],noscript{display:block;max-width:42rem;margin:10vh auto;padding:2rem;line-height:1.5;overflow-wrap:anywhere}
 html{--page:#f4f5f9;--paper:#fff;--canvas:#eceef5;--ink:#222635;--muted:#515767;--rule:#cdd2df;--accent:#8f2966;--bar:#086d7c;--column:#a14d16;
-  --start:#bd2f32;--warm:#b24a08;--middle:#926100;--finish:#247534;
+  --start:#bd2f32;--warm:#b24a08;--middle:#926100;--finish:#247534;--violet:#6346a5;
   background:var(--canvas);color:var(--ink);color-scheme:light;font-family:"Asta Sans",system-ui,sans-serif}
 html[data-theme=dark]{--page:#111215;--paper:#16171b;--canvas:#24262c;--ink:#f2f3f5;--muted:#a2a7b2;--rule:#3b3c40;--accent:#d97cb4;--bar:#48bfd2;--column:#f2a262;
-  --start:#ff605c;--warm:#ff973b;--middle:#e8b431;--finish:#60c65b;color-scheme:dark}
+  --start:#ff605c;--warm:#ff973b;--middle:#e8b431;--finish:#60c65b;--violet:#b7a1ff;color-scheme:dark}
 body{margin:0}
 main{display:grid;justify-items:center}
 .frame{border-radius:14px;background:var(--page);box-shadow:0 0 0 1px var(--rule)}
@@ -200,6 +200,9 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;over
 caption{font-weight:650;text-align:left;font-size:20px;margin-bottom:16px}
 th,td{border-top:1px solid var(--rule);text-align:right;padding:10px 4px}
 th:first-child{text-align:left}
+.shares{table-layout:auto}
+.shares th[scope=row]{font-weight:400}
+.shares th[scope=row]::before{content:"";display:inline-block;width:.72em;height:.72em;margin-right:.5em;border-radius:2px;background:var(--slice)}
 .point-label text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
 @media screen {
   [data-view="slides"] body{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
@@ -240,6 +243,10 @@ th:first-child{text-align:left}
   .paired li{align-items:baseline}
   .paired strong{font-size:24px}
   .trend svg{display:block;width:100%;max-width:480px;margin:8px auto 0}
+  .parts>svg{display:block;width:min(100%,240px);margin:8px auto}
+  .parts .shares{color:var(--ink)}
+  .parts :is(td,th){padding:5px 2px}
+  .parts caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
   .legend{display:flex;gap:5px 16px;flex-wrap:wrap;padding-top:8px;color:var(--ink)}
   .legend span{display:flex;align-items:center;gap:6px}
   .legend svg{width:34px;flex:none;margin:0}
@@ -274,15 +281,15 @@ th:first-child{text-align:left}
   .architecture .shared span{color:var(--muted)}
 }
 @container reader (max-width:500px){
-  .reading:has(.trend,.flow,.architecture){padding:16px}
+  .reading:has(.trend,.parts,.flow,.architecture){padding:16px}
   .trend:has(.scale){padding-block:10px}
   .trend:has(.scale)>svg{margin-top:0}
-  .reading:has(.trend,.flow,.architecture) h2{margin:10px 0 14px;text-wrap:pretty}
+  .reading:has(.trend,.parts,.flow,.architecture) h2{margin:10px 0 14px;text-wrap:pretty}
   .trend+.points{display:grid;grid-template-columns:31% 1fr;margin:12px 0;line-height:1.35}
   .trend+.points :is(dt,dd){margin:0;padding:8px 0;border-top:1px solid var(--rule)}
   .trend+.points dt{padding-right:10px}
-  .reading:has(.trend,.flow,.architecture) :is(.detail,footer){margin-top:12px}
-  .reading:has(.trend,.flow,.architecture) footer{padding-top:8px}
+  .reading:has(.trend,.parts,.flow,.architecture) :is(.detail,footer){margin-top:12px}
+  .reading:has(.trend,.parts,.flow,.architecture) footer{padding-top:8px}
 }
 @media screen and (max-width:460px){
   nav,.controls,#browse{gap:4px;font-size:14px}
@@ -427,12 +434,14 @@ function validateTrend(chart, path) {
 
 function validateChart(value, path) {
   if (trendTypes.includes(value?.type)) return validateTrend(value, path);
-  fields(value, path, ["type", "label", "data", "max", "prefix", "suffix"]);
-  if (!["bars", "columns"].includes(value.type)) {
-    throw new Error(`${path}.type must be bars, columns, line, area or step.`);
+  const parts = value?.type === "pie" || value?.type === "donut";
+  fields(value, path, ["type", "label", "data", "prefix", "suffix", ...(parts ? [] : ["max"])]);
+  if (!parts && !["bars", "columns"].includes(value.type)) {
+    throw new Error(`${path}.type must be bars, columns, pie, donut, line, area or step.`);
   }
   const label = text(value.label, `${path}.label`);
-  const data = list(value.data, `${path}.data`, value.type === "bars" ? 6 : 8).map((row, i) => {
+  const limit = parts ? 5 : value.type === "bars" ? 6 : 8;
+  const data = list(value.data, `${path}.data`, limit).map((row, i) => {
     const at = `${path}.data[${i}]`;
     fields(row, at, ["label", "value"]);
     if (!Number.isFinite(row.value) || row.value < 0) {
@@ -440,13 +449,24 @@ function validateChart(value, path) {
     }
     return { label: text(row.label, `${at}.label`), value: row.value };
   });
+  const prefix = "prefix" in value ? text(value.prefix, `${path}.prefix`) : "";
+  const suffix = "suffix" in value ? text(value.suffix, `${path}.suffix`) : "";
+  if (parts) {
+    if (data.length < 2 || new Set(data.map(row => row.label)).size !== data.length) {
+      throw new Error(`${path}.data needs two to five distinct category labels.`);
+    }
+    const total = data.reduce((sum, row) => sum + row.value, 0);
+    if (!Number.isFinite(total) || total <= 0) throw new Error(`${path}.data needs a positive, finite total.`);
+    if (suffix === "%" && Math.abs(total - 100) > 1e-9) {
+      throw new Error(`${path}.data percentages must total 100. Use source counts for rounded shares.`);
+    }
+    return { type: value.type, label, data, total, prefix, suffix };
+  }
   const largest = Math.max(...data.map(row => row.value));
   const max = "max" in value ? value.max : largest || 1;
   if (!Number.isFinite(max) || max <= 0 || max < largest) {
     throw new Error(`${path}.max must be positive and cover every value.`);
   }
-  const prefix = "prefix" in value ? text(value.prefix, `${path}.prefix`) : "";
-  const suffix = "suffix" in value ? text(value.suffix, `${path}.suffix`) : "";
   return { type: value.type, label, data, max, prefix, suffix };
 }
 
@@ -949,6 +969,74 @@ function trendChart(item, k, path, index) {
   return { svg: svg.join(""), reading, textY: 721 };
 }
 
+function chartValue(value, prefix, suffix) {
+  const number = prefix ? value.toLocaleString("en-US", { maximumSignificantDigits: 17 }) : String(value);
+  return `${prefix}${number}${suffix}`;
+}
+
+function partsChart({ type, label, data, total, prefix, suffix }, k, path) {
+  const donut = type === "donut", percentages = suffix === "%";
+  const colors = ["bar", "column", "accent", "violet", "finish"];
+  const totalText = chartValue(Number(total.toPrecision(15)), prefix, suffix);
+  const slices = [], rows = [];
+  const left = L + 538, right = R - 60;
+  const step = Math.min(80, 284 / data.length);
+  const radius = donut ? 126 : 98;
+  bounded(label, right - left, 28, 650, 1, `${path}.chart.label`);
+  const svg = [k.panel(L, 246, R - L, 424), k.t(left, 312, label, 28, 650)];
+  const point = (fraction, radius) => {
+    const angle = fraction * 2 * Math.PI;
+    return [radius * Math.sin(angle), -radius * Math.cos(angle)];
+  };
+  let sum = 0;
+  data.forEach((row, i) => {
+    const start = sum / total;
+    sum += row.value;
+    const end = sum / total, ratio = row.value / total;
+    const color = `var(--${colors[i]})`;
+    const value = chartValue(row.value, prefix, suffix);
+    const percent = Math.round(ratio * 1000) / 10;
+    let share = `${percent}%`;
+    if (percentages) share = value;
+    else if (percent === 0 && row.value > 0) share = "<0.1%";
+    else if (percent === 100 && row.value < total) share = ">99.9%";
+    const at = `${path}.chart.data[${i}]`;
+    bounded(row.label, percentages ? 600 : 400, 24, 400, 1, `${at}.label`);
+    bounded(value, 204, 24, 650, 1, `${at}.value`);
+    if (row.value > 0) {
+      // A complete circle has coincident endpoints, so a single SVG arc would disappear.
+      if (ratio === 1) slices.push(`<circle class="slice" r="166" fill="${color}"/>`);
+      else slices.push(`<path class="slice" d="M0 0L${point(start, 166)}A166 166 0 ${ratio > .5 ? 1 : 0} 1 ${point(end, 166)}Z" fill="${color}" stroke="var(--paper)" stroke-width="2"/>`);
+      const [x, y] = point((start + end) / 2, radius);
+      // Keep the label inside the slice, away from the outer edge and donut hole.
+      const clearance = Math.min(166 - radius, radius * Math.sin(Math.min(ratio, .5) * Math.PI));
+      if (Math.hypot(textWidth(share, 21, 650) / 2, 12) + 3 <= clearance) {
+        slices.push(k.t(x, y + 7, share, 21, 650, "middle", "paper"));
+      }
+    }
+    const y = 478 + (i - (data.length - 1) / 2) * step;
+    if (i) svg.push(`<path d="M${left} ${y - step / 2}H${right}" stroke="var(--rule)"/>`);
+    svg.push(`<rect x="${left}" y="${y - 9}" width="18" height="18" rx="3" fill="${color}"/>`,
+      k.t(left + 36, y + 8, row.label, 24),
+      k.t(right, y + 8, share, 24, 650, "end"));
+    if (!percentages) svg.push(k.t(right - 142, y + 8, value, 24, 650, "end", "muted"));
+    rows.push(`<tr><th scope="row" style="--slice:${color}">${esc(row.label)}</th>${percentages ? "" : `<td>${esc(value)}</td>`}<td>${esc(share)}</td></tr>`);
+  });
+  if (donut) {
+    const size = Math.min(48, Math.floor(144 / textWidth(totalText, 1, 650)));
+    if (size < 18) throw new Error(`Shorten ${path}.chart units or use a pie to fit the total.`);
+    slices.push(`<circle r="84" fill="var(--paper)"/>`, k.t(0, 5, totalText, size, 650, "middle"),
+      k.t(0, 36, "Total", 20, 400, "middle", "muted"));
+  }
+  const plot = slices.join("");
+  svg.push(`<g transform="translate(${L + 267} 458)">${plot}</g>`);
+  const table = `<table class="shares"><caption>${esc(label)} · Total: ${esc(totalText)}</caption>`
+    + `<thead><tr><th scope="col">Category</th>${percentages ? "" : '<th scope="col">Value</th>'}<th scope="col">Share</th></tr></thead>`
+    + `<tbody>${rows.join("")}</tbody></table>`;
+  const reading = `<figure class="card parts"><figcaption>${esc(label)}</figcaption><svg viewBox="-174 -174 348 348" aria-hidden="true">${plot}</svg>${table}</figure>`;
+  return { svg: svg.join(""), reading, textY: 721 };
+}
+
 function chart({ type, label, data, max, prefix, suffix }, k, path) {
   bounded(label, R - L - 120, 24, 650, 1, `${path}.chart.label`);
   const svg = [k.panel(L, 246, R - L, 324), k.lead("layout-grid", L + 36, 297, 24),
@@ -962,8 +1050,7 @@ function chart({ type, label, data, max, prefix, suffix }, k, path) {
   data.forEach((row, i) => {
     const at = `${path}.chart.data[${i}]`;
     const ratio = row.value / max;
-    const number = prefix ? row.value.toLocaleString("en-US", { maximumSignificantDigits: 17 }) : String(row.value);
-    const value = `${prefix}${number}${suffix}`;
+    const value = chartValue(row.value, prefix, suffix);
     bounded(value, columns ? step - 12 : 164, 23, 650, 1, `${at}.value`);
     if (columns) {
       const x = L + 48 + (i + 0.5) * step, h = ratio * 128, bw = Math.min(64, step * 0.5);
@@ -1047,6 +1134,7 @@ function slidePages(item, index, k) {
     : item.flow ? processFlow(item.flow, k, path)
     : item.architecture ? architectureMap(item.architecture, k, path)
     : item.chart?.series ? trendChart(item, k, path, index)
+    : item.chart?.total ? partsChart(item.chart, k, path)
     : item.chart ? chart(item.chart, k, path)
     : item.points ? pointRows(item.points, k, path) : null);
   let page, y;

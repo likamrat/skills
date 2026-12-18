@@ -56,6 +56,7 @@ For one series, `chart.data` is an array of objects with a text `label` and a nu
 |---|---|
 | `bars` | One to six nonnegative values |
 | `columns` | One to eight nonnegative values in order |
+| `pie`, `donut` | Two to five parts of one total |
 | `line` | Two to twelve readings at regular intervals, including signed values |
 | `area` | One shaded line with two to twelve nonnegative readings |
 | `step` | Two to twelve levels, each held until the next reading |
@@ -78,9 +79,28 @@ For two or three lines, replace `data` with `labels` and `series` on a `line` or
 
 Use `null` on a trend to keep an unmeasured interval in place. The line breaks there. Each series needs at least two measured values. An optional `suffix` on the chart appends a unit such as `%` to each reading without converting it.
 
+### Pie and donut charts
+
+Use the same data for both. A donut shows the total in the center. **Data** lists the original values and each category's share.
+
+```json
+{
+  "type": "donut",
+  "label": "Books to pack",
+  "data": [
+    { "label": "Picture books", "value": 20 },
+    { "label": "Short stories", "value": 16 },
+    { "label": "Comics", "value": 14 },
+    { "label": "Field guides", "value": 10 }
+  ]
+}
+```
+
+Use distinct labels and nonnegative amounts in one unit. The total must be positive. A zero stays in the list without a slice. Use `prefix` for currency. With `"suffix": "%"`, values must sum to 100. If rounded percentages do not add up, use counts or switch to bars. Omit `min` and `max`.
+
 ### Chart scale
 
-The default scale includes zero and every reading. Use `max` to set the upper bound. For percentages of a whole, enter values from 0 to 100 and set `max` to `100`.
+For charts with axes, the default scale includes zero and every reading. Use `max` to set the upper bound. For percentages of a whole, enter values from 0 to 100 and set `max` to `100`.
 
 On `line` and `step` charts, `min` sets the lower bound. For example, `"min": 80, "max": 100, "suffix": "%"` shows the range from 80% to 100%. Both bounds must cover every series. The template labels any scale that excludes zero in both views. **Data** shows the original readings.
 

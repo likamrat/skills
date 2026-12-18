@@ -1,8 +1,17 @@
 # HTML Slides: Editorial
 
-Turn your notes into a single HTML presentation that works offline. Present in widescreen or scroll through the same deck on your phone.
+I wanted a consistent look for my presentations, from a quick overview with a few charts to an architecture deep dive with detailed diagrams. GitHub's clean, minimal interface and color palette inspired the design.
+
+I built that design into a reusable template with light and dark themes. The skill turns your notes into one HTML file you can present in widescreen or read on your phone, even offline.
 
 ## Featured examples
+
+- Map system components and shared services in an architecture diagram.
+- Walk through a process with numbered steps and arrows.
+- Show trends with line, area or step charts.
+- Compare values with bars, columns or side-by-side metrics.
+- Show how a total breaks down with a pie or donut chart.
+- Weigh options and trade-offs, with sources on the slide.
 
 | Architecture diagram | Shaded line with notes |
 |:---:|:---:|
@@ -10,7 +19,7 @@ Turn your notes into a single HTML presentation that works offline. Present in w
 | **Connected steps** | **Progress with colored numbers** |
 | [![Four steps take a book from selection to checkout.](../../../docs/images/html-slides-editorial/flow.png)](../../../docs/images/html-slides-editorial/flow.png?raw=true) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png?raw=true) |
 
-[All 30 examples](../../../docs/html-slides-editorial-gallery.md)
+[All 32 examples](../../../docs/html-slides-editorial-gallery.md)
 
 ## Install
 
@@ -25,7 +34,7 @@ Open with a scene from the park and finish with a question for the group.
 
 The cover can use a [bundled icon](references/input.md) or just the title and subtitle. For a [red-to-green trend](references/input.md#progress-colors), specify whether to color the endpoints or all visible values. See the [layout guide](references/layouts.md) for other chart and diagram options.
 
-**Check fit** flags overflow, split words and slides that need scrolling on a 390 × 844 phone. **Data** shows every reading on a trend chart, including gaps.
+**Check fit** flags overflow, split words and slides that need scrolling on a 390 × 844 phone. **Data** shows exact trend readings or the values and shares behind a pie or donut.
 
 ## Standalone template
 
