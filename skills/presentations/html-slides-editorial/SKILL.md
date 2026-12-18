@@ -39,6 +39,8 @@ Start with what the audience needs to understand or decide. Give the cover a tit
 
 Count the cover and continuation pages toward the requested length unless the brief excludes them. Count a separate appendix only when the limit covers the whole deck. For a short decision talk, lead with the recommendation, show the strongest counterargument and close with the decision and its conditions.
 
+For a quiz, mystery or live reveal, set `hideUpcomingPreviews` to `true`. Put the question before the answer. Use `takeawayLabel` to name a callout in the audience's language, such as "Your turn" or "Clue". Check the slide picker from the question slide before presenting.
+
 Let the `headline` state the point. Use `content` for a consequence, qualification or question. Cut recaps and move supporting calculations to the appendix.
 
 ## Choose a layout

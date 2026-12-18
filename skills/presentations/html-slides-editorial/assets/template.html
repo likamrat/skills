@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-lC5x4/c5PHxXd7ZrukxEV1HY+jxxH1jYr/2tZo5NfEQ=' 'sha256-uRE+Ulzkri7ZaIXbkOydaRV3r7/lpt0Q2k60GmWiDTg='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-MzjZc0o0K00o5TDb6nG53DRpdPQpvfDPh3GDVAZNJ9E=' 'sha256-QcvNaX7b/+DLQ7zjNOvIkSI9MpxflKNIvHyb+asin1Y='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -188,7 +188,16 @@ dialog button{display:block;margin:0 0 12px auto;padding-inline:14px}
 #overview[open]{display:flex;flex-direction:column;width:min(94vw,980px);overflow:hidden}
 #overview header{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;font-weight:650;font-size:20px;margin-bottom:12px}
 #overview header button{font-size:16px;margin:0 0 0 auto}
-#overview #close-overview{margin-left:0}
+#overview #check-fit,#overview #close-overview{margin-left:0}
+.thumb.concealed{background:var(--canvas);color:var(--muted)}
+.thumb.concealed span{position:static;background:none;font:inherit}
+#overview .thumb.concealed{min-height:88px;justify-content:center;align-items:center}
+#overview .thumb.concealed span{flex:none;text-align:center;font-size:20px}
+@media screen and (max-width:600px){
+  #overview header{align-items:center}
+  #overview #check-fit{margin-left:auto}
+  #overview #previews{order:1;width:100%}
+}
 #fit-status{flex:none;margin:0;line-height:1.45;max-height:22vh;overflow:auto;overflow-wrap:anywhere}
 #fit-status:not(:empty){margin-bottom:14px}
 .phone-check{position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;width:366px;container:reader / inline-size;--phone-height:844px}
@@ -333,7 +342,7 @@ th:first-child{text-align:left}
 </nav>
 <dialog id="values" aria-label="Chart values"><button id="close-data">Close</button><div></div></dialog>
 <dialog id="overview" aria-label="Browse slides">
-  <header>Slides<button id="check-fit">Check fit</button><button id="close-overview">Close</button></header>
+  <header>Slides<button id="previews" aria-keyshortcuts="Alt+P"></button><button id="check-fit">Check fit</button><button id="close-overview">Close</button></header>
   <p id="fit-status" role="status"></p>
   <div></div>
 </dialog>
@@ -519,7 +528,10 @@ function validateArchitecture(value, path) {
 }
 
 function validateSlides(input) {
-  fields(input, "deck", ["title", "subtitle", "coverIcon", "slides"]);
+  fields(input, "deck", ["title", "subtitle", "coverIcon", "hideUpcomingPreviews", "slides"]);
+  if ("hideUpcomingPreviews" in input && typeof input.hideUpcomingPreviews !== "boolean") {
+    throw new Error("hideUpcomingPreviews must be true or false.");
+  }
   const title = text(input.title, "title");
   const subtitle = "subtitle" in input ? text(input.subtitle, "subtitle") : "";
   const coverIcon = "coverIcon" in input ? text(input.coverIcon, "coverIcon") : "none";
@@ -532,7 +544,7 @@ function validateSlides(input) {
       fields(item, at, ["divider", "subtitle"]);
       return { divider: text(item.divider, `${at}.divider`), subtitle: "subtitle" in item ? text(item.subtitle, `${at}.subtitle`) : "" };
     }
-    fields(item, at, ["section", "headline", "content", "citations", "metrics", "chart", "points", "takeaway", "flow", "architecture"]);
+    fields(item, at, ["section", "headline", "content", "citations", "metrics", "chart", "points", "takeaway", "takeawayLabel", "flow", "architecture"]);
     const headline = text(item.headline, `${at}.headline`);
     const content = text(item.content, `${at}.content`);
     const citations = "citations" in item
@@ -578,10 +590,20 @@ function validateSlides(input) {
         return { label: text(point.label, `${path}.label`), text: text(point.text, `${path}.text`) };
       });
     }
-    if ("takeaway" in item) result.takeaway = text(item.takeaway, `${at}.takeaway`);
+    if ("takeawayLabel" in item && !("takeaway" in item)) {
+      throw new Error(`${at}.takeawayLabel requires takeaway.`);
+    }
+    if ("takeaway" in item) {
+      result.takeaway = text(item.takeaway, `${at}.takeaway`);
+      result.takeawayLabel = "takeawayLabel" in item ? text(item.takeawayLabel, `${at}.takeawayLabel`) : "Takeaway";
+      const caps = result.takeawayLabel.toUpperCase();
+      if (textWidth(caps, 17, 650) + caps.length * 2.3 > 528) {
+        throw new Error(`Shorten ${at}.takeawayLabel to fit one line.`);
+      }
+    }
     return result;
   });
-  return { title, subtitle, coverIcon, slides };
+  return { title, subtitle, coverIcon, hideUpcomingPreviews: input.hideUpcomingPreviews ?? false, slides };
 }
 
 const W = 1600, H = 900, L = 88, R = W - L;
@@ -645,8 +667,24 @@ function kit() {
   return { icon, t, panel, caps, lead };
 }
 
+function coverTitle(value) {
+  const lines = bounded(value, R - L, 68, 650, 2, "title");
+  if (lines.length === 1) return lines;
+  // Use the narrowest two-line fit without breaking a word or changing the type size.
+  let best = lines, width = R - L;
+  for (const { index } of value.matchAll(/ /g)) {
+    const pair = [value.slice(0, index), value.slice(index + 1)];
+    const widest = Math.max(...pair.map(line => textWidth(line, 68, 650)));
+    if (widest <= width) {
+      best = pair;
+      width = widest;
+    }
+  }
+  return best;
+}
+
 function cover(deck, k) {
-  const title = bounded(deck.title, R - L, 68, 650, 2, "title");
+  const title = coverTitle(deck.title);
   const lines = bounded(deck.subtitle, R - L, 32, 400, 3, "subtitle");
   const showIcon = deck.coverIcon !== "none";
   const svg = showIcon ? [k.icon(deck.coverIcon, 74, W / 2 - 37, 217)] : [];
@@ -1106,9 +1144,9 @@ function spread(item, k, bottom) {
     const takeaway = wrap(item.takeaway, 568, 40, 650);
     if (takeaway.length > 7) return null;
     const y = center - (takeaway.length - 1) * 25;
-    svg.push(k.lead("list-todo", right, y - 28, 17), k.caps(right + 40, y - 28, "Takeaway"));
+    svg.push(k.lead("list-todo", right, y - 28, 17), k.caps(right + 40, y - 28, item.takeawayLabel));
     lineBlock(takeaway, right, y + 30, 40, 50, 650);
-    reading += `<div class="detail"><h3>${k.icon("list-todo")}Takeaway</h3><p>${esc(item.takeaway)}</p></div>`;
+    reading += `<div class="detail"><h3>${k.icon("list-todo")}${esc(item.takeawayLabel)}</h3><p>${esc(item.takeaway)}</p></div>`;
   } else {
     const heading = wrap(item.headline, 568, 58, 650);
     if (heading.length > 6) return null;
@@ -1166,7 +1204,7 @@ function slidePages(item, index, k) {
     }
   }
   startPage();
-  const details = split ? [] : [["", item.content], ["Takeaway", item.takeaway]];
+  const details = split ? [] : [["", item.content], [item.takeawayLabel, item.takeaway]];
   for (const [label, text] of details) {
     if (!text) continue;
     const px = visual ? 26 : 34;
@@ -1190,7 +1228,7 @@ function slidePages(item, index, k) {
         offset += line.length;
         if (text[offset] === " ") offset++;
       }
-      const heading = label ? `<h3>${k.icon("list-todo")}${label}</h3>` : "";
+      const heading = label ? `<h3>${k.icon("list-todo")}${esc(label)}</h3>` : "";
       page.reading += `<div class="detail">${heading}<p>${esc(text.slice(from, offset).trim())}</p></div>`;
       y += 45 + part.length * lineHeight;
       at += part.length;
@@ -1214,7 +1252,7 @@ function renderSlides(input, theme) {
   const pages = slides.map(({ svg, reading }, i) => `<section class="frame" id="slide-${i + 1}" aria-label="Slide ${i + 1} of ${slides.length}">
 <svg class="slide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g id="art-${i + 1}">${svg}</g></svg>
 <div class="reading">${reading}</div></section>`);
-  return { title: deck.title, pages };
+  return { title: deck.title, pages, hideUpcomingPreviews: deck.hideUpcomingPreviews };
 }
 </script>
 <script id="playback">
@@ -1281,7 +1319,7 @@ async function checkFit(frames, status) {
   }
 }
 
-function startNavigation() {
+function startNavigation(hideUpcoming) {
   const root = document.documentElement;
   const mode = document.querySelector("#mode");
   const frames = [...document.querySelectorAll(".frame")];
@@ -1289,6 +1327,7 @@ function startNavigation() {
   const progress = document.querySelector("#progress");
   const browse = document.querySelector("#browse");
   const overview = document.querySelector("#overview");
+  const previews = document.querySelector("#previews");
   const strip = document.querySelector("#thumbs");
   const previous = document.querySelector("#prev"), next = document.querySelector("#next");
   const dataButton = document.querySelector("#data");
@@ -1300,20 +1339,37 @@ function startNavigation() {
     const heading = frame.querySelector("h1,h2").textContent;
     const button = document.createElement("button");
     button.className = "thumb";
-    button.title = `${i + 1}. ${heading}`;
-    button.setAttribute("aria-label", `Go to slide ${i + 1}: ${heading}`);
     button.setAttribute("aria-controls", frame.id);
-    // Reuse the slide artwork without duplicating gradient IDs or the accessible reading order.
-    button.innerHTML = `<svg viewBox="0 0 1600 900" aria-hidden="true"><use href="#art-${i + 1}"/></svg><span>${i + 1}</span>`;
     const tile = button.cloneNode(true);
-    tile.querySelector("span").textContent = button.title;
     button.tabIndex = -1;
     button.onclick = () => go(i);
     tile.onclick = () => { overview.close(); go(i); };
     strip.append(button);
     overview.querySelector("div").append(tile);
-    return { button, tile };
+    return { button, tile, heading };
   });
+  function updatePreviews() {
+    previews.textContent = hideUpcoming ? "Show upcoming previews" : "Hide upcoming previews";
+    thumbnails.forEach((preview, i) => {
+      const concealed = hideUpcoming && i > at;
+      if (preview.concealed === concealed) return;
+      preview.concealed = concealed;
+      const number = i + 1;
+      for (const target of [preview.button, preview.tile]) {
+        target.classList.toggle("concealed", concealed);
+        target.title = concealed ? `Slide ${number}` : `${number}. ${preview.heading}`;
+        target.setAttribute("aria-label", `Go to slide ${number}${concealed ? "" : `: ${preview.heading}`}`);
+        // A hidden preview must not expose artwork, title text or a tooltip with the answer.
+        target.innerHTML = concealed ? "<span></span>"
+          : `<svg viewBox="0 0 1600 900" aria-hidden="true"><use href="#art-${number}"/></svg><span></span>`;
+        target.querySelector("span").textContent = target === preview.tile && !concealed ? target.title : number;
+      }
+    });
+  }
+  previews.onclick = () => {
+    hideUpcoming = !hideUpcoming;
+    updatePreviews();
+  };
   browse.onclick = () => {
     overview.showModal();
     thumbnails[at].tile.focus();
@@ -1346,6 +1402,7 @@ function startNavigation() {
     }
     at = i;
     frames[i].classList.add("current");
+    updatePreviews();
     const { button, tile } = thumbnails[i];
     button.tabIndex = 0;
     button.setAttribute("aria-current", "page");
@@ -1392,7 +1449,13 @@ function startNavigation() {
     updateThemeLabel();
   };
   addEventListener("keydown", e => {
-    if (dialog.open || overview.open || e.altKey || e.ctrlKey || e.metaKey || (e.key === " " && e.target.closest("button"))) return;
+    if (dialog.open || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.altKey && e.code === "KeyP") {
+      if (!e.repeat) previews.click();
+      e.preventDefault();
+      return;
+    }
+    if (overview.open || e.altKey || (e.key === " " && e.target.closest("button"))) return;
     const presenting = root.dataset.view === "slides";
     if (["ArrowRight", "PageDown", " "].includes(e.key) || (presenting && e.key === "ArrowDown")) go(at + 1);
     else if (["ArrowLeft", "PageUp"].includes(e.key) || (presenting && e.key === "ArrowUp")) go(at - 1);
@@ -1410,10 +1473,10 @@ function startNavigation() {
 const main = document.querySelector("main");
 try {
   const input = JSON.parse(document.getElementById("slide-plan").textContent);
-  const { title, pages } = renderSlides(input, document.documentElement.dataset.theme);
+  const { title, pages, hideUpcomingPreviews } = renderSlides(input, document.documentElement.dataset.theme);
   document.title = title;
   main.innerHTML = pages.join("\n");
-  startNavigation();
+  startNavigation(hideUpcomingPreviews);
 } catch (error) {
   main.setAttribute("role", "alert");
   main.textContent = `Cannot display slides. ${error.message}`;

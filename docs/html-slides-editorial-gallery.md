@@ -42,6 +42,8 @@
 | [![A library on wheels, with a subtitle introducing the workshop.](images/html-slides-editorial/cover.png)](images/html-slides-editorial/cover.png?raw=true) | [![Behind the cart marks the start of the technical appendix.](images/html-slides-editorial/divider.png)](images/html-slides-editorial/divider.png?raw=true) |
 | **Cover with a chart icon** | **Cover without an icon** |
 | [![A chart icon above the title of a report on library visits.](images/html-slides-editorial/cover-chart.png)](images/html-slides-editorial/cover-chart.png?raw=true) | [![The library visits report with just a title and subtitle.](images/html-slides-editorial/cover-plain.png)](images/html-slides-editorial/cover-plain.png?raw=true) |
+| **Balanced cover title** | **Custom callout label** |
+| [![A long library workshop title split into two lines of similar width.](images/html-slides-editorial/cover-balanced.png)](images/html-slides-editorial/cover-balanced.png?raw=true) | [![A question for the audience under the label Your turn.](images/html-slides-editorial/callout.png)](images/html-slides-editorial/callout.png?raw=true) |
 | **Headline and text** | **Options and trade-offs** |
 | [![A scene at the park sits beside a short headline.](images/html-slides-editorial/text.png)](images/html-slides-editorial/text.png?raw=true) | [![Two shelter options are compared in labeled rows.](images/html-slides-editorial/points.png)](images/html-slides-editorial/points.png?raw=true) |
 | **Closing takeaway** | **Continuation with citation** |
@@ -52,6 +54,8 @@
 | Presentation view and progress | Slide picker |
 |:---:|:---:|
 | [![A progress bar above the slide and a thumbnail strip below it show the current position.](images/html-slides-editorial/navigation.png)](images/html-slides-editorial/navigation.png?raw=true) | [![The slide counter opens a grid of titled previews for jumping between sections.](images/html-slides-editorial/overview.png)](images/html-slides-editorial/overview.png?raw=true) |
+| **Upcoming previews hidden** | **Numbered slide picker** |
+| [![The strip shows only slide numbers after the current slide.](images/html-slides-editorial/previews-hidden.png)](images/html-slides-editorial/previews-hidden.png?raw=true) | [![The picker shows the current and earlier slides, with numbered spaces for the rest.](images/html-slides-editorial/picker-hidden.png)](images/html-slides-editorial/picker-hidden.png?raw=true) |
 | **Check fit** | **Print layout** |
 | [![Slide picker showing the desktop and phone sizing report.](images/html-slides-editorial/fit.png)](images/html-slides-editorial/fit.png?raw=true) | [![Four printed pages show a cover, chart, process and architecture diagram without the navigation controls.](images/html-slides-editorial/print.png)](images/html-slides-editorial/print.png?raw=true) |
 

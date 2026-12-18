@@ -195,6 +195,17 @@
         "Readers can identify each category, value and share without relying on color in either view.",
         "The two ratings are not treated as parts of a single total."
       ]
+    },
+    {
+      "id": 20,
+      "prompt": "Make five offline slides for a quiz titled 'How the Neighborhood Library Found Its Way Back'. Ask the audience which stop had the most visitors, then reveal that the square had 30, the park 18 and the hall 12. Label the question 'Your guess' and the answer 'The reveal'. Don't let previews give it away.",
+      "expected_output": "A balanced cover, custom callout labels and a reveal that stays out of future previews.",
+      "assertions": [
+        "The complete title spans two balanced lines on the widescreen cover without a single trailing word.",
+        "The question precedes the answer. Both callouts use the requested labels in presentation and reading views.",
+        "Before the reveal, the strip and slide picker show only numbers for upcoming slides, including their tooltips and accessible names.",
+        "Advancing reveals the current preview. Going back hides it again. Showing all previews restores titles and artwork without moving slides."
+      ]
     }
   ]
 }

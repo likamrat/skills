@@ -6,9 +6,10 @@ Use valid JSON with double quotes and no comments. Encode every literal `<` as `
 
 | Field | What to supply |
 |---|---|
-| `title` | The cover title, up to two lines. |
+| `title` | The cover title, up to two lines. The template balances the lines at word boundaries. |
 | `subtitle` | Optional text below the cover title. |
 | `coverIcon` | Optional name: `plane`, `chart`, `network`, `briefcase`, `book-open`, `notebook`, `list-todo`, `layout-grid` or `grid-2x2`. Omit it or use `none` for a plain cover. |
+| `hideUpcomingPreviews` | Optional boolean. Set to `true` to show only numbers for future slides in the strip and picker. Defaults to `false`. |
 | `slides` | A nonempty array in presentation order. The renderer adds the cover separately. |
 
 A chapter divider takes only `divider` (a short title) and an optional `subtitle`. For example, `{"divider":"Behind the cart"}` starts a section without a body paragraph.
@@ -25,7 +26,8 @@ The remaining slide fields are optional. Choose one of `metrics`, `chart`, `poin
 | Field | Shape |
 |---|---|
 | `section` | A short label above the headline, such as the name of a chapter. |
-| `takeaway` | A separate closing point below the body text. |
+| `takeaway` | A callout beside or below the body text. |
+| `takeawayLabel` | Optional short heading for `takeaway`, such as `"Your turn"`. Requires `takeaway` and defaults to `"Takeaway"`. |
 | `citations` | A nonempty array of short source descriptions. They appear in the footer and repeat on continuation slides. |
 | `metrics` | One to three objects with a short `label`, a `value` (number or formatted text), and an optional `note` for the unit, denominator or comparison. A single short value can sit beside the body text. |
 | `points` | Two or three objects with `label` and `text`. Each field fits two lines in the full-width layout. Beside a trend, use a one-line label and one short sentence. |

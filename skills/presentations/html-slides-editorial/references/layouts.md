@@ -6,6 +6,8 @@ Choose the question a slide answers before choosing its fields. The template han
 
 Short text sits beside the headline on a wide screen. Use this for a scene, a transition or a question. A separate `takeaway` moves the headline above the text and gives the closing thought its own column. Use that space for a decision or a condition, not a second copy of the headline.
 
+For an audience pause, put the clue in `content` and the question in `takeaway` with `"takeawayLabel": "Your turn"`. Save the answer for a later slide. With `"hideUpcomingPreviews": true`, going back to the question hides the answer preview again. Reading view and print still contain the full deck.
+
 For a choice, use `points` to show what each option means. Keep labels parallel and use the same basis for comparison. State what remains unknown if it affects the choice. The body can explain the deciding factor without repeating the rows.
 
 For a funding request, distinguish the proposed commitment from the next decision. Describe what the investment buys and which result would change the choice. A count alone does not establish the cost of each case, its consequences, or how much an intervention would prevent. If the alternatives cannot be ranked yet, specify the comparison to run and what should wait.

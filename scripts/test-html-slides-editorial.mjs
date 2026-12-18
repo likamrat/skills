@@ -127,6 +127,14 @@ for (const [change, reason] of [
 ]) assert.throws(() => single({ ...plain, architecture: { ...extended, ...change } }), reason);
 
 const [cover, body] = single(plain);
+const longTitle = "How the Neighborhood Library Found Its Way Back";
+const balanced = render({ title: longTitle, slides: [plain] }).pages[0];
+const titleLines = [...balanced.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(match => match[1]);
+assert.equal(titleLines.join(" "), longTitle);
+assert.equal(titleLines.length, 2);
+assert.ok(titleLines.every(line => line.split(" ").length >= 3), `Unbalanced title: ${titleLines.join(" / ")}`);
+assert.ok(balanced.includes(`<h1>${longTitle}</h1>`));
+assert.throws(() => render({ title: "Quiz", hideUpcomingPreviews: "true", slides: [plain] }), /hideUpcomingPreviews/);
 assert.doesNotMatch(cover, /A &lt; B/);
 assert.doesNotMatch(cover, /<svg x=/, "A deck without a cover icon must not inherit the sample artwork.");
 assert.equal(render({ title: "Workshop", coverIcon: "none", slides: [plain] }).pages[0], cover);
@@ -342,6 +350,18 @@ assert.match(focus, /<strong>Minutes<\/strong><b>15<\/b><span>Per stop<\/span>/)
 const closing = single({ ...plain, takeaway: "Pack light." });
 assert.equal(closing.length, 2);
 assert.match(closing[1], /<p>Pack light\.<\/p>/);
+assert.match(closing[1], />TAKEAWAY<\/text>/);
+const custom = { ...plain, takeaway: "Which book would you trade?", takeawayLabel: "Ask & discuss" };
+for (const slide of [custom, { ...custom, chart: paired }, { ...custom, takeaway: "More detail. ".repeat(300) }]) {
+  const pages = single(slide).slice(1);
+  assert.match(pages.at(-1), />ASK &amp; DISCUSS<\/text>/);
+  assert.match(pages.at(-1), /Ask &amp; discuss<\/h3>/);
+  assert.doesNotMatch(pages.join(""), /takeaway/i);
+}
+assert.throws(() => single({ ...plain, takeawayLabel: "Question" }), /takeawayLabel/);
+for (const takeawayLabel of [" ", 3, "Long label ".repeat(10)]) {
+  assert.throws(() => single({ ...custom, takeawayLabel }), /takeawayLabel/);
+}
 const longClosing = single({ ...plain, takeaway: "Keep this. ".repeat(300) + "Last instruction." });
 assert.ok(longClosing.length > 2);
 assert.ok(longClosing.at(-1).includes("Last instruction."));

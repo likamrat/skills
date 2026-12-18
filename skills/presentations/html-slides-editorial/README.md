@@ -11,6 +11,7 @@ I built that design into a reusable template with light and dark themes. The ski
 - Show trends with line, area or step charts.
 - Compare values with bars, columns or side-by-side metrics.
 - Show how a total breaks down with a pie or donut chart.
+- Ask a question without revealing the answer in slide previews.
 - Weigh options and trade-offs, with sources on the slide.
 
 | Architecture diagram | Shaded line with notes |
@@ -19,7 +20,7 @@ I built that design into a reusable template with light and dark themes. The ski
 | **Connected steps** | **Progress with colored numbers** |
 | [![Four steps take a book from selection to checkout.](../../../docs/images/html-slides-editorial/flow.png)](../../../docs/images/html-slides-editorial/flow.png?raw=true) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png?raw=true) |
 
-[All 32 examples](../../../docs/html-slides-editorial-gallery.md)
+[All 36 examples](../../../docs/html-slides-editorial-gallery.md)
 
 ## Install
 
@@ -43,6 +44,8 @@ Download [template.html](assets/template.html) and open it in a browser with Jav
 To edit a copy by hand, replace the JSON inside `slide-plan` with [your own plan](references/input.md). Keep the surrounding tags and escape literal `<` characters as `\u003c`. For dark mode, set `data-theme="dark"` on the opening `<html>` tag.
 
 **Read** and **Present** switch views without losing your place. Print gives you one 16:9 slide per page.
+
+For a live reveal, open the slide counter and choose **Hide upcoming previews**, or press **Alt+P**. Future slides show only their numbers. Use **Show upcoming previews** to restore them.
 
 The separate [source checker](assets/check-sources.html) checks third-party files locally before the agent reads them.
 
