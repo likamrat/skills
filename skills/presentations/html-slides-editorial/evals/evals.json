@@ -53,6 +53,27 @@
         "The slide identifies B as uncounted and the chart has no numeric point for B.",
         "The slide cites the shelf tally."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Make a short offline HTML deck for a museum planning meeting. During a gallery trial, 54% of visitors used the guide, up from 36%. Tours ran 8 minutes longer. We don't know why. Should we keep the guide?",
+      "expected_output": "The slides make the comparison easy to read and distinguish the proposal from the observations.",
+      "assertions": [
+        "One chart compares 36 and 54 on a zero to 100 scale. Any stated difference is 18 percentage points.",
+        "The deck gives the extra time without inventing a baseline, cause, visitor reaction or acceptable threshold.",
+        "The closing proposal names the trade-off and what to check next, without claiming a remedy will work.",
+        "The slides do not repeat a row of metric cards or pad the talk with a count of measures."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Give me browser slides for a design workshop. Contrast two ways to display photographs: group by location to show a place over time or group by season to compare places. Finish with a question. I can only edit local files.",
+      "expected_output": "One editable offline presentation compares the options in parallel and ends with an open question.",
+      "assertions": [
+        "A slide pairs each choice with its purpose using two labeled points.",
+        "The deck adds no invented data, verdict or citations.",
+        "The agent edits the template copy directly and does not write scripts, install tools or claim unperformed checks."
+      ]
     }
   ]
 }

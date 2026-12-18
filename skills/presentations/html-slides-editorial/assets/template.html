@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-CM9BGz0AKUjgFTJobOsVRxtJDLjHzCOhiLWx+syvcqg=' 'sha256-W9aK1hoUcUPzSn9bS8NPGttc47/b+QKS7EfLWRK7XIc='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-J+9kB0/vvKPTI6Btx3PcKFpxwZgwU0AOJ09pWW/XNYs=' 'sha256-W9aK1hoUcUPzSn9bS8NPGttc47/b+QKS7EfLWRK7XIc='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -59,10 +59,19 @@
       "citations": ["Route plan, stop times"]
     },
     {
+      "section": "A rainy afternoon",
+      "headline": "Where can the cart stop in the rain?",
+      "content": "Walk the route with the cart before choosing a shelter. Check the width of each entrance with the shelves folded.",
+      "points": [
+        { "label": "Gatehouse", "text": "The covered entrance is close to the start, but the cart must leave room for people to pass." },
+        { "label": "Garden pavilion", "text": "There is space for the reading circle. Moving it here would add a walk from the fountain." }
+      ]
+    },
+    {
       "section": "Discussion",
       "headline": "What would you put on the cart?",
-      "content": "Choose one book for a reader you might meet in the park. Tell the group who would pick it up and which title you would swap out to make room.",
-      "takeaway": "Every book needs a reader and a place on the shelf."
+      "content": "Choose one book for a reader you might meet in the park. Tell the group who would pick it up and what would catch their eye.",
+      "takeaway": "Keep the list to 60 books. Which title would you trade for yours?"
     }
   ]
 }
@@ -99,6 +108,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .metrics{display:grid;gap:10px}
   .metrics .card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:12px 16px}
   .metrics b{grid-column:2;grid-row:1/3}
+  .focus{padding:20px 0;border-block:1px solid var(--rule)}
+  .focus b{font-size:clamp(46px,12vw,70px);color:var(--bar);line-height:1.2;margin:8px 0}
+  .focus span{color:var(--muted)}
+  .points{margin:20px 0}
+  .points dt{border-top:1px solid var(--rule);padding-top:14px;font-weight:650;color:var(--bar)}
+  .points dd{margin:4px 0 16px}
+  .paired li{align-items:baseline}
+  .paired strong{font-size:24px}
   .card{padding:16px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);font-size:15px}
   b,strong,figcaption{color:var(--ink);font-weight:650}
   b{display:block;font-size:30px}
@@ -107,6 +124,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .columns i{background:var(--column)}
   .detail,footer{margin-top:24px}
   .detail p{margin-top:10px;font-size:18px}
+  .detail h3{border-top:1px solid var(--rule);padding-top:18px}
+  .detail h3+p{font-weight:650}
   footer{border-top:1px solid var(--rule);padding-top:14px;font-size:15px}
   nav{gap:10px}
 }
@@ -156,7 +175,7 @@ function list(value, path, max = Infinity) {
 }
 
 function validateChart(value, path) {
-  fields(value, path, ["type", "label", "data"]);
+  fields(value, path, ["type", "label", "data", "max"]);
   if (!["bars", "columns"].includes(value.type)) {
     throw new Error(`${path}.type must be bars or columns.`);
   }
@@ -169,7 +188,12 @@ function validateChart(value, path) {
     }
     return { label: text(row.label, `${at}.label`), value: row.value };
   });
-  return { type: value.type, label, data };
+  const largest = Math.max(...data.map(row => row.value));
+  const max = "max" in value ? value.max : largest || 1;
+  if (!Number.isFinite(max) || max <= 0 || max < largest) {
+    throw new Error(`${path}.max must be positive and cover every value.`);
+  }
+  return { type: value.type, label, data, max };
 }
 
 function validateSlides(input) {
@@ -178,14 +202,14 @@ function validateSlides(input) {
   const subtitle = "subtitle" in input ? text(input.subtitle, "subtitle") : "";
   const slides = list(input.slides, "slides").map((item, i) => {
     const at = `slides[${i}]`;
-    fields(item, at, ["section", "headline", "content", "citations", "metrics", "chart", "takeaway"]);
+    fields(item, at, ["section", "headline", "content", "citations", "metrics", "chart", "points", "takeaway"]);
     const headline = text(item.headline, `${at}.headline`);
     const content = text(item.content, `${at}.content`);
     const citations = "citations" in item
       ? list(item.citations, `${at}.citations`).map((citation, j) => text(citation, `${at}.citations[${j}]`))
       : [];
-    if ("metrics" in item && "chart" in item) {
-      throw new Error(`${at}: choose metrics or a chart per slide.`);
+    if (["metrics", "chart", "points"].filter(key => key in item).length > 1) {
+      throw new Error(`${at}: choose only one of metrics, chart or points.`);
     }
     const result = { headline, content, citations };
     if ("section" in item) result.section = text(item.section, `${at}.section`);
@@ -200,6 +224,16 @@ function validateSlides(input) {
       });
     }
     if ("chart" in item) result.chart = validateChart(item.chart, `${at}.chart`);
+    if ("points" in item) {
+      if (!Array.isArray(item.points) || item.points.length < 2 || item.points.length > 3) {
+        throw new Error(`${at}.points needs two or three items.`);
+      }
+      result.points = item.points.map((point, j) => {
+        const path = `${at}.points[${j}]`;
+        fields(point, path, ["label", "text"]);
+        return { label: text(point.label, `${path}.label`), text: text(point.text, `${path}.text`) };
+      });
+    }
     if ("takeaway" in item) result.takeaway = text(item.takeaway, `${at}.takeaway`);
     return result;
   });
@@ -299,19 +333,37 @@ function metricCards(metrics, k, path) {
   return { svg: svg.join(""), reading: `<div class="metrics">${reading.join("")}</div>` };
 }
 
-function chart({ type, label, data }, k, path) {
+function pointRows(points, k, path) {
+  const svg = [], reading = [];
+  const step = 324 / points.length;
+  points.forEach(({ label, text }, i) => {
+    const y = 246 + i * step;
+    svg.push(`<path d="M${L} ${y}H${R}" stroke="var(--rule)" stroke-width="1.5"/>`);
+    const at = `${path}.points[${i}]`;
+    const labels = bounded(label, 388, 28, 650, 2, `${at}.label`);
+    const lines = bounded(text, R - L - 436, 28, 400, 2, `${at}.text`);
+    const baseline = y + step / 2 + 10 - (Math.max(labels.length, lines.length) - 1) * 18;
+    labels.forEach((line, n) => svg.push(k.t(L, baseline + 36 * n, line, 28, 650, "start", "bar")));
+    lines.forEach((line, n) => svg.push(k.t(L + 436, baseline + 36 * n, line, 28)));
+    reading.push(`<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`);
+  });
+  svg.push(`<path d="M${L} 570H${R}" stroke="var(--rule)" stroke-width="1.5"/>`);
+  return { svg: svg.join(""), reading: `<dl class="points">${reading.join("")}</dl>` };
+}
+
+function chart({ type, label, data, max }, k, path) {
   bounded(label, R - L - 120, 24, 650, 1, `${path}.chart.label`);
   const svg = [k.panel(L, 246, R - L, 324), k.lead("layout-grid", L + 36, 297, 24),
     k.t(L + 76, 297, label, 24, 650)];
   const reading = [];
-  const most = Math.max(...data.map(row => row.value)) || 1;
   const columns = type === "columns";
+  const paired = !columns && data.length === 2;
   const step = columns ? (R - L - 96) / data.length : 226 / data.length;
   const baseline = 488;
   if (columns) svg.push(`<rect x="${L + 48}" y="${baseline}" width="${R - L - 96}" height="1.25" fill="var(--rule)"/>`);
   data.forEach((row, i) => {
     const at = `${path}.chart.data[${i}]`;
-    const ratio = row.value / most;
+    const ratio = row.value / max;
     const value = String(row.value);
     bounded(value, columns ? step - 12 : 164, 23, 650, 1, `${at}.value`);
     if (columns) {
@@ -323,27 +375,77 @@ function chart({ type, label, data }, k, path) {
     } else {
       const y = 318 + (i + 0.5) * step;
       bounded(row.label, 398, 23, 400, 1, `${at}.label`);
-      svg.push(k.t(L + 36, y + 8, row.label, 23),
-        `<rect x="${L + 460}" y="${y - 7}" width="732" height="14" rx="7" fill="var(--canvas)"/>`,
-        `<rect x="${L + 460}" y="${y - 7}" width="${732 * ratio}" height="14" rx="7" fill="var(--bar)"/>`,
-        k.t(R - 36, y + 8, value, 23, 650, "end"));
+      const labelPx = paired && textWidth(row.label, 30) <= 398 ? 30 : 23;
+      const valuePx = paired && textWidth(value, 46, 650) <= 188 ? 46 : 23;
+      const h = paired ? 26 : 14;
+      svg.push(k.t(L + 36, y + labelPx * .35, row.label, labelPx),
+        `<rect x="${L + 460}" y="${y - h / 2}" width="732" height="${h}" rx="${h / 2}" fill="var(--canvas)"/>`,
+        `<rect x="${L + 460}" y="${y - h / 2}" width="${732 * ratio}" height="${h}" rx="${h / 2}" fill="var(--bar)"/>`,
+        k.t(R - 36, y + valuePx * .35, value, valuePx, 650, "end"));
     }
     reading.push(`<li><span>${esc(row.label)}</span><strong>${value}</strong><i style="width:${ratio * 100}%"></i></li>`);
   });
   return {
     svg: svg.join(""),
-    reading: `<figure class="card ${type}"><figcaption>${esc(label)}</figcaption><ul>${reading.join("")}</ul></figure>`,
+    reading: `<figure class="card ${type}${paired ? " paired" : ""}"><figcaption>${esc(label)}</figcaption><ul>${reading.join("")}</ul></figure>`,
   };
+}
+
+// A short passage can sit beside a headline, a single figure or a closing thought.
+// Longer passages use the full-width pagination below, never smaller type.
+function spread(item, k, bottom) {
+  const metric = item.metrics?.[0];
+  if (item.chart || item.points || item.metrics?.length > 1 || (metric && item.takeaway)) return null;
+  const x = item.takeaway ? R - 634 : L + 634, right = x + 66;
+  const svg = [];
+  const lineBlock = (lines, left, y, px, gap, weight = 400, color = "ink") =>
+    lines.forEach((line, i) => svg.push(k.t(left, y + i * gap, line, px, weight, "start", color)));
+  const header = metric || item.takeaway;
+  const top = header ? 260 : 154;
+  const center = (top + bottom) / 2;
+  const copy = wrap(item.content, item.takeaway ? x - L - 66 : R - right, 32);
+  if (copy.length * 44 > bottom - top - 48) return null;
+  const detail = `<div class="detail"><p>${esc(item.content)}</p></div>`;
+  let reading = detail;
+  if (metric) {
+    const { label, value, note } = metric;
+    const size = Math.min(154, Math.floor(568 / textWidth(value, 1, 650)));
+    const labels = wrap(label, 568, 30, 650), notes = wrap(note, 568, 24);
+    if (size < 72 || labels.length > 2 || notes.length > 3) return null;
+    lineBlock(labels, L, center - 120 - (labels.length - 1) * 37, 30, 37, 650);
+    svg.push(k.t(L, center + size * .35, value, size, 650, "start", "bar"));
+    lineBlock(notes, L, center + 126, 24, 32, 400, "muted");
+    reading = `<div class="focus"><strong>${esc(label)}</strong><b>${esc(value)}</b><span>${esc(note)}</span></div>${detail}`;
+  } else if (item.takeaway) {
+    const takeaway = wrap(item.takeaway, 568, 40, 650);
+    if (takeaway.length > 7) return null;
+    const y = center - (takeaway.length - 1) * 25;
+    svg.push(k.lead("list-todo", right, y - 28, 17), k.caps(right + 40, y - 28, "Takeaway"));
+    lineBlock(takeaway, right, y + 30, 40, 50, 650);
+    reading += `<div class="detail"><h3>${k.icon("list-todo")}Takeaway</h3><p>${esc(item.takeaway)}</p></div>`;
+  } else {
+    const heading = wrap(item.headline, 568, 58, 650);
+    if (heading.length > 6) return null;
+    lineBlock(heading, L, center + 20 - (heading.length - 1) * 34, 58, 68, 650);
+  }
+  const height = Math.min(bottom - top, Math.max(290, copy.length * 44 + 60));
+  svg.push(`<path d="M${x} ${center - height / 2}v${height}" stroke="var(--rule)" stroke-width="2"/>`,
+    `<path d="M${x} ${center - height / 2}v52" stroke="var(--accent)" stroke-width="4"/>`);
+  lineBlock(copy, item.takeaway ? L : right, center + 11 - (copy.length - 1) * 22, 32, 44);
+  return { svg: svg.join(""), reading, sideHeadline: !header };
 }
 
 function slidePages(item, index, k) {
   const path = `slides[${index}]`;
   const hero = bounded(item.headline, R - L, 54, 650, 2, `${path}.headline`);
-  const visual = item.metrics ? metricCards(item.metrics, k, path) : item.chart ? chart(item.chart, k, path) : null;
   const pages = [];
   const citations = item.citations.join(" · ");
   const citationLines = bounded(citations, R - L - 155, 21, 400, 3, `${path}.citations`);
   const bottom = 822 - citationLines.length * 28;
+  const split = spread(item, k, bottom);
+  const visual = split ?? (item.metrics ? metricCards(item.metrics, k, path)
+    : item.chart ? chart(item.chart, k, path)
+    : item.points ? pointRows(item.points, k, path) : null);
   let page, y;
   function startPage() {
     const first = !pages.length;
@@ -352,26 +454,29 @@ function slidePages(item, index, k) {
     if (textWidth(caps, 17, 650) + caps.length * 2.3 > R - L - 40) {
       throw new Error(`Shorten ${path}.section to fit one line.`);
     }
-    const glyph = visual && first ? "layout-grid" : "notebook";
+    const glyph = visual && !split && first ? "layout-grid" : "notebook";
     page = {
       svg: kicker ? k.lead(glyph, L, 79, 17) + k.caps(L + 40, 79, kicker) : "",
       reading: (kicker ? `<div class="kicker">${k.icon(glyph)}${esc(kicker)}</div>` : "") + `<h2>${esc(item.headline)}</h2>`,
     };
     pages.push(page);
-    hero.forEach((line, i) => {
-      page.svg += k.t(L, (hero.length === 1 ? 184 : 144) + i * 62, line, 54, 650);
-    });
+    if (!split?.sideHeadline) {
+      hero.forEach((line, i) => {
+        page.svg += k.t(L, (hero.length === 1 ? 184 : 144) + i * 62, line, 54, 650);
+      });
+    }
     if (first && visual) {
       page.svg += visual.svg;
       page.reading += visual.reading;
       y = 644;
     } else {
-      page.svg += k.panel(L, 246, R - L, bottom - 246);
+      page.svg += `<path d="M${L} 246h64" stroke="var(--accent)" stroke-width="4"/>`;
       y = 310;
     }
   }
   startPage();
-  for (const [label, text] of [["", item.content], ["Takeaway", item.takeaway]]) {
+  const details = split ? [] : [["", item.content], ["Takeaway", item.takeaway]];
+  for (const [label, text] of details) {
     if (!text) continue;
     const px = visual ? 26 : 34;
     const lineHeight = Math.round(px * 1.35);
@@ -382,7 +487,7 @@ function slidePages(item, index, k) {
       if (bottom - y < headingHeight + 28) startPage();
       const count = 1 + Math.floor((bottom - y - headingHeight - 28) / lineHeight);
       const part = lines.slice(at, at + count);
-      const x = L + (pages.length === 1 && visual ? 0 : 40);
+      const x = L;
       if (label) {
         page.svg += k.lead("list-todo", x, y, 17) + k.caps(x + 40, y, label);
         y += headingHeight;

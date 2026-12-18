@@ -1,0 +1,27 @@
+# Editorial layouts
+
+Choose the question a slide answers before choosing its fields. The template handles layout. Use the [slide plan](input.md) for field names and limits.
+
+## Text and decisions
+
+Short text sits beside the headline on a wide screen. Use this for a scene, a transition or a question. A separate `takeaway` moves the headline above the text and gives the closing thought its own column. Use that space for a decision or a condition, not a second copy of the headline.
+
+For a choice, use `points` to show what each option means. Keep labels parallel and use the same basis for comparison. State what remains unknown if it affects the choice. The body can explain the deciding factor without repeating the rows.
+
+If a short talk spills onto a continuation slide, look for repetition first. Preserve qualifications and citations. The template stacks columns on narrow screens, so each label should make sense without phrases like "on the left."
+
+## Figures and charts
+
+| Reader's question | Layout | What to check |
+|---|---|---|
+| How much? | One metric | Put the unit with the value and scope in the note. |
+| How did the same measure change? | Two horizontal bars | Label the two readings. Use the headline or body for the difference, not a third bar. |
+| Which category is larger? | Horizontal bars | Keep a meaningful order or rank by value. |
+| How did values vary in sequence? | Columns | Preserve the order and interval. |
+| How did different measures move? | Metric cards | Give each value its own label and unit. Do not put unlike quantities on a shared scale. |
+
+Use a zero baseline. For shares of a whole expressed as percentages, set `chart.max` to `100`. This does not apply to growth rates. Use the same upper bound on charts that readers should compare directly. A missing observation is not zero. Never derive absolute values from a change alone.
+
+## Read the sequence
+
+Read the headlines without the body text. They should carry the argument or the story. Then read just the body text and takeaways. Cut repeated totals, generic advice and commentary about the slides. If a claim depends on a guess, remove it or identify the open question before the audience reaches the decision.

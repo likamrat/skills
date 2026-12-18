@@ -1,6 +1,6 @@
 # HTML Slides: Editorial
 
-Turn an outline, a story, or a lesson into one HTML presentation. The Editorial theme uses large headlines, generous margins and a quiet color palette. Each slide needs only a headline and content. Add metrics, charts, citations or a takeaway where they help.
+Turn an outline, a story, or a lesson into one HTML presentation. Each slide needs only a headline and content. The [layout guide](references/layouts.md) shows how to feature a single number, compare two readings, lay out options or give a decision its own space.
 
 ## Install
 

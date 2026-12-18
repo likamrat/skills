@@ -50,10 +50,19 @@
       "citations": ["Route plan, stop times"]
     },
     {
+      "section": "A rainy afternoon",
+      "headline": "Where can the cart stop in the rain?",
+      "content": "Walk the route with the cart before choosing a shelter. Check the width of each entrance with the shelves folded.",
+      "points": [
+        { "label": "Gatehouse", "text": "The covered entrance is close to the start, but the cart must leave room for people to pass." },
+        { "label": "Garden pavilion", "text": "There is space for the reading circle. Moving it here would add a walk from the fountain." }
+      ]
+    },
+    {
       "section": "Discussion",
       "headline": "What would you put on the cart?",
-      "content": "Choose one book for a reader you might meet in the park. Tell the group who would pick it up and which title you would swap out to make room.",
-      "takeaway": "Every book needs a reader and a place on the shelf."
+      "content": "Choose one book for a reader you might meet in the park. Tell the group who would pick it up and what would catch their eye.",
+      "takeaway": "Keep the list to 60 books. Which title would you trade for yours?"
     }
   ]
 }

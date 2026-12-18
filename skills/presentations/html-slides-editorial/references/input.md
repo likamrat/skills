@@ -17,16 +17,17 @@ Each slide requires two fields:
 | `headline` | A heading, up to two lines. |
 | `content` | The body text. Long passages continue on another slide with the same headline. |
 
-The remaining slide fields are optional. Use either `metrics` or `chart` on a slide, or omit both.
+The remaining slide fields are optional. Choose at most one of `metrics`, `chart` and `points` for a slide. The [layout guide](layouts.md) explains which to use.
 
 | Field | Shape |
 |---|---|
 | `section` | A short label above the headline, such as the name of a chapter. |
 | `takeaway` | A separate closing point below the body text. |
 | `citations` | A nonempty array of short source descriptions. They appear in the footer and repeat on continuation slides. |
-| `metrics` | One to three objects with a short `label`, a `value` (number or formatted text), and an optional `note` for the unit, denominator or comparison. |
-| `chart` | An object with `type`, `label` and `data`. Use `bars` for up to six categories or `columns` for up to eight ordered points. Put the unit in `label`. |
+| `metrics` | One to three objects with a short `label`, a `value` (number or formatted text), and an optional `note` for the unit, denominator or comparison. A single short value can sit beside the body text. |
+| `points` | An array of two or three objects. Each has a short `label` and a sentence in `text`. Each field must fit two lines. |
+| `chart` | An object with `type`, `label`, `data` and optional `max`. Use `bars` for up to six categories or `columns` for up to eight ordered points. Put the unit in `label`. |
 
-`chart.data` is a nonempty array of objects with a text `label` and a finite, nonnegative numeric `value`. Bars start at zero and scale to the largest value. Keep the same unit across points. For signed changes, use number cards instead. The renderer preserves input order and does not calculate rates or fill missing values.
+`chart.data` is a nonempty array of objects with a text `label` and a finite, nonnegative numeric `value`. The scale starts at zero and ends at the largest value unless you set `max` to a positive number at least as large as every value. Use `100` for percentages of a whole. For signed changes, use metrics instead. The renderer preserves input order and does not calculate rates or fill missing values.
 
 Omit unused fields. Empty text, unknown fields, unsupported chart types, and labels that do not fit produce an error in the browser. Correct the named field in the copy and refresh.
