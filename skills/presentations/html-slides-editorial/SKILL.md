@@ -72,7 +72,7 @@ Trace the main path through its destination. Keep each actor's role and authorit
 - Trace each factual statement to supplied material or a calculation. Keep units, denominators and citations with the relevant claim. Distinguish a percentage change from a percentage-point difference. Never invent a baseline, quote, measurement or citation.
 - Check each claim about a lead or gap against both series. Subtract in the same order at each interval, then compare consecutive differences before rounding. Both readings can fall while the lead stays the same.
 - For claims like "fell faster" or "grew more," calculate each change from its own baseline over the same period. Compare magnitudes on the same basis. Check headlines and labels against those results.
-- Separate observations from explanations. A change does not establish its cause, impact on an unmeasured outcome, or whether a remedy will work. Leave out unsupported explanations. If the user asks for hypotheses, label them on the slide and say how to check them.
+- Separate observations from explanations. Neither a before-and-after change nor a gap between groups proves what caused it. Report each group's change and the difference in gains. Attribute an effect only when the study design supports it. Leave out unsupported explanations. Label requested hypotheses and say how to check them.
 - State recommendations as proposals. Without a supplied target or benchmark, give the size of a change without calling it large, small, acceptable or easy to fix. Keep any uncertainty that affects the decision in the deck itself.
 
 For an investment decision, name the work to fund, the first deliverable, and what would justify continuing or stopping. Weigh impact and cost as well as frequency. Describe a benefit in another setting as a possibility, not a promise. Missing evidence means the result is unknown, not that nobody tested it.
@@ -83,7 +83,11 @@ Before adding costs, check what each total or unit rate includes. Count each exp
 
 Separate elapsed time, paid work and spending. For labor savings, check volume, paid time per unit, rates and which expenses would fall. If costs are missing, name the items in the subtotal. Do not label it net savings. State what would need to change to break even.
 
-Compare scenarios over the same period. Count only the people or sites whose timing differs. For a delay, multiply that count by the change per unit per period and the number of periods delayed. Show the inputs, convert time units consistently and round only the result. Check that the decision accounts for upfront costs as well as operating costs.
+Compare scenarios over the same period. Count only the units whose timing differs. Show the calculation: units delayed × change per unit per period × periods delayed. Include upfront and operating costs in the decision.
+
+A scenario describes what happens under stated assumptions. Call it a maximum or minimum only if a constraint rules out results beyond it. If the outcome could move either way, say what would raise or lower it.
+
+Calculate from the original figures. Keep full precision through intermediate steps, including each end of a range. For simple payback, divide the upfront cost by the unrounded monthly benefit in each case. Round once for display. If the benefit is zero or negative, there is no payback at that rate.
 
 ## Make the presentation
 
@@ -95,7 +99,7 @@ Compare scenarios over the same period. Count only the people or sites whose tim
 
 Open the copy directly in a browser. The template validates the plan on opening. If it reports an error, correct the named field in the copy and reload. Shorten labels without changing meaning or units. Long passages continue on another slide.
 
-1. Count rendered slides, including continuations. Recalculate derived claims from the brief. Check that roles, timing and cost assumptions agree across the summary, charts, recommendation and appendix. Check arrow directions and use **Data** to verify readings and gaps.
+1. Count rendered slides, including continuations. Recalculate derived claims from the brief. Check arrow directions and use **Data** to verify readings and gaps. Keep roles, timing, assumptions and limits consistent across headlines, charts, recommendations, the appendix and your reply.
 2. Open **Check fit** from the slide counter. Fix overflow and split words. For phone reading, aim to fit each slide above the controls. Shorten flagged slides before splitting them. Keep citations and caveats visible. Reload and recheck. Report any slides that still need scrolling.
 3. Desktop previews show one 16:9 slide at a time. Narrow touchscreens start in reading view. Use **Read** and **Present** to inspect both layouts on the same slide. Resizing alone does not switch views.
 4. When viewport controls are available, inspect every slide at 1440 × 900 in presentation view and 390 × 844 in reading view, in light and dark. Check the bottom of each slide against the navigation bar, diagram reading order, fonts, icons and console errors. Select a thumbnail and verify the progress bar and continuation order.

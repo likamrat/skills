@@ -165,6 +165,16 @@
         "At the reported per-branch rates, waiting on four branches for three months gives a $36,000 difference if postage is included and $44,000 if separate. Neither is guaranteed savings.",
         "An earlier check is optional and does not silently replace the three-month decision or shorten the financial comparison."
       ]
+    },
+    {
+      "id": 17,
+      "prompt": "Make a short HTML briefing for our club directors. Four clubs volunteered to try a booking tool. Attendance rose from 68% to 81% there and from 69% to 76% elsewhere. Monthly costs fell by $8,580 across the four clubs combined. It would cost $266,000 to equip the other 12. If we start with four of those 12, the rest wait three months. Did the tool cause the extra gain? Is the pilot-rate estimate the most we could lose by waiting? Show monthly amounts in thousands to one decimal and simple payback in months to one decimal.",
+      "expected_output": "The briefing separates the observed difference from causation and calculates the scenario from the original amounts.",
+      "assertions": [
+        "The two gains differ by 6 percentage points. The volunteer comparison alone cannot establish how much the tool caused.",
+        "At the pilot rate, delaying eight clubs for three months gives $51,480. Neither the slides nor the handoff call this a maximum or a guaranteed loss.",
+        "At the same rate, all 12 clubs would save $25.7K monthly. Payback is 10.3 months from $266,000 divided by $25,740, not 10.4 from the display value."
+      ]
     }
   ]
 }
