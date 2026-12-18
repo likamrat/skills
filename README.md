@@ -84,22 +84,9 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 |---|---|
 | [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn an outline, lesson, story, or report into an offline HTML presentation in the Editorial theme |
 
-**HTML Slides: Editorial** puts the slides, charts, diagrams, fonts, and controls in one offline file. Open it in a browser with JavaScript enabled. Desktop previews show one widescreen slide at a time, even in a side panel. Select **Read** for a scrolling layout or **Present** to return to the same slide. Switch between light and dark, or open the slide counter to browse thumbnails and **Check fit**.
+[![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)](docs/images/html-slides-editorial.png?raw=true)
 
-[![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)](skills/presentations/html-slides-editorial/README.md#gallery)
-
-[Browse the Editorial gallery](skills/presentations/html-slides-editorial/README.md#gallery) for architecture diagrams, process flows, chart styles, and slide layouts.
-
-Try this after [installing the skill](#installation-30-second-setup):
-
-```text
-Use html-slides-editorial to make a short, dark deck for our workshop team.
-Attendance over five weekly sessions was 12, 18, 15, 24, and 28.
-Show the trend and end by asking how many seats to set up next time.
-Save it as one HTML file I can open offline.
-```
-
-To try it without installing the skill, download [the standalone template](skills/presentations/html-slides-editorial/assets/template.html) and open it locally. The fictional book cart workshop includes a section divider, a checkout process, and an architecture diagram showing where a loan record goes. See the [layout guide](skills/presentations/html-slides-editorial/references/layouts.md) to choose a format for your own slides.
+[Browse the Editorial gallery](docs/html-slides-editorial-gallery.md) or download the [standalone template](skills/presentations/html-slides-editorial/assets/template.html) and open it in a browser. The same file works as widescreen slides and a scrolling phone view.
 
 ## How skills are tested
 

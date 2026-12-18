@@ -6,47 +6,15 @@ Turn an outline, a story, or a lesson into one HTML file that opens offline. Sta
 
 ## Gallery
 
-Select any thumbnail to see it at full size. All examples use the same template in light or dark mode.
+Select a thumbnail to open the full-size image.
 
 | Architecture diagram | Shaded line with notes |
 |:---:|:---:|
-| [![Two scanners feed a loan register, which updates the catalog and sends a receipt to the printer.](../../../docs/images/html-slides-editorial/architecture.png)](../../../docs/images/html-slides-editorial/architecture.png) | [![A shaded line traces foot traffic, with two observations beside the plot and a source below.](../../../docs/images/html-slides-editorial/area.png)](../../../docs/images/html-slides-editorial/area.png) |
-| **Connected steps** | **Multiple lines** |
-| [![Four numbered steps take a book from selection to checkout.](../../../docs/images/html-slides-editorial/flow.png)](../../../docs/images/html-slides-editorial/flow.png) | [![Three lines compare loans by location with different markers and stroke patterns.](../../../docs/images/html-slides-editorial/multi.png)](../../../docs/images/html-slides-editorial/multi.png) |
+| [![A loan register updates the catalog and sends a receipt to the printer.](../../../docs/images/html-slides-editorial/architecture.png)](../../../docs/images/html-slides-editorial/architecture.png?raw=true) | [![Foot traffic peaks at noon, with notes beside the plot and a source below.](../../../docs/images/html-slides-editorial/area.png)](../../../docs/images/html-slides-editorial/area.png?raw=true) |
+| **Connected steps** | **Progress with colored numbers** |
+| [![Four steps take a book from selection to checkout.](../../../docs/images/html-slides-editorial/flow.png)](../../../docs/images/html-slides-editorial/flow.png?raw=true) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png?raw=true) |
 
-### Charts and numbers
-
-| Line with a missing reading | Stepped line |
-|:---:|:---:|
-| [![Seat occupancy over twelve trips, with a gap where nobody recorded attendance.](../../../docs/images/html-slides-editorial/line.png)](../../../docs/images/html-slides-editorial/line.png) | [![Available seats hold steady between hourly updates.](../../../docs/images/html-slides-editorial/step.png)](../../../docs/images/html-slides-editorial/step.png) |
-| **Progress with highlighted endpoints** | **Progress with colored numbers** |
-| [![The shaded line moves from red through amber to green. Only the first and last numbers use color.](../../../docs/images/html-slides-editorial/progress.png)](../../../docs/images/html-slides-editorial/progress.png) | [![The numbers follow the red-to-green gradient along the line, including at a temporary dip.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png) |
-| **Horizontal bars** | **Columns** |
-| [![Book counts by category, ordered from largest to smallest.](../../../docs/images/html-slides-editorial/bars.png)](../../../docs/images/html-slides-editorial/bars.png) | [![Four columns show how long the cart stays at each stop.](../../../docs/images/html-slides-editorial/columns.png)](../../../docs/images/html-slides-editorial/columns.png) |
-| **Two-value comparison** | **Exact chart data** |
-| [![Morning and evening attendance compared on the same percentage scale.](../../../docs/images/html-slides-editorial/paired.png)](../../../docs/images/html-slides-editorial/paired.png) | [![The Data table lists every trip and marks the missing count as not recorded.](../../../docs/images/html-slides-editorial/data.png)](../../../docs/images/html-slides-editorial/data.png) |
-| **Single figure** | **Metric cards** |
-| [![A large waiting list count sits beside the explanation.](../../../docs/images/html-slides-editorial/spotlight.png)](../../../docs/images/html-slides-editorial/spotlight.png) | [![Three cards show shelf count, book capacity, and space for returns.](../../../docs/images/html-slides-editorial/metrics.png)](../../../docs/images/html-slides-editorial/metrics.png) |
-
-### Story and structure
-
-| Cover | Section divider |
-|:---:|:---:|
-| [![A library on wheels, with a subtitle introducing the workshop.](../../../docs/images/html-slides-editorial/cover.png)](../../../docs/images/html-slides-editorial/cover.png) | [![Behind the cart marks the start of the technical appendix.](../../../docs/images/html-slides-editorial/divider.png)](../../../docs/images/html-slides-editorial/divider.png) |
-| **Headline and text** | **Options and trade-offs** |
-| [![A scene at the park sits beside a short headline.](../../../docs/images/html-slides-editorial/text.png)](../../../docs/images/html-slides-editorial/text.png) | [![Two shelter options are compared in labeled rows.](../../../docs/images/html-slides-editorial/points.png)](../../../docs/images/html-slides-editorial/points.png) |
-| **Closing takeaway** | **Continuation with citation** |
-| [![A discussion question and a separate prompt to choose which title to trade.](../../../docs/images/html-slides-editorial/takeaway.png)](../../../docs/images/html-slides-editorial/takeaway.png) | [![A longer slide continues with its headline, a continued label, and the original citation.](../../../docs/images/html-slides-editorial/continued.png)](../../../docs/images/html-slides-editorial/continued.png) |
-
-### Presenting and sharing
-
-| Presentation view and progress | Slide picker |
-|:---:|:---:|
-| [![A progress bar above the slide and a thumbnail strip below it show the current position.](../../../docs/images/html-slides-editorial/navigation.png)](../../../docs/images/html-slides-editorial/navigation.png) | [![The slide counter opens a grid of titled previews for jumping between sections.](../../../docs/images/html-slides-editorial/overview.png)](../../../docs/images/html-slides-editorial/overview.png) |
-| **Reading view on a phone** | **Print layout** |
-| [![On a phone, chart notes move below the plot, steps stack vertically, and components list their destinations.](../../../docs/images/html-slides-editorial/mobile.png)](../../../docs/images/html-slides-editorial/mobile.png) | [![Four printed pages show a cover, chart, process, and architecture diagram without the navigation controls.](../../../docs/images/html-slides-editorial/print.png)](../../../docs/images/html-slides-editorial/print.png) |
-| **Shared services** | **Check fit** |
-| [![Four stages of checkout with staff sign-in and backup below the main path.](../../../docs/images/html-slides-editorial/shared.png)](../../../docs/images/html-slides-editorial/shared.png) | [![Slide picker showing the desktop and phone sizing report.](../../../docs/images/html-slides-editorial/fit.png)](../../../docs/images/html-slides-editorial/fit.png) |
+**[Browse all 26 examples](../../../docs/html-slides-editorial-gallery.md)**, including chart styles, story layouts, phone views and print.
 
 ## Install
 
