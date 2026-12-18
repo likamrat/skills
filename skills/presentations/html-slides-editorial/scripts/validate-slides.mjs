@@ -38,32 +38,36 @@ function chart(value, path) {
   return { type: value.type, label, data };
 }
 
-export function validateFindings(input) {
-  fields(input, "deck", ["title", "findings"]);
+export function validateSlides(input) {
+  fields(input, "deck", ["title", "subtitle", "slides"]);
   const title = text(input.title, "title");
-  const findings = list(input.findings, "findings").map((item, i) => {
-    const at = `findings[${i}]`;
-    fields(item, at, ["finding", "evidence", "sources", "numbers", "chart", "recommendation"]);
-    const finding = text(item.finding, `${at}.finding`);
-    const evidence = text(item.evidence, `${at}.evidence`);
-    const sources = list(item.sources, `${at}.sources`).map((source, j) => text(source, `${at}.sources[${j}]`));
-    if ("numbers" in item && "chart" in item) {
-      throw new Error(`${at}: choose numbers or a chart per finding.`);
+  const subtitle = "subtitle" in input ? text(input.subtitle, "subtitle") : "";
+  const slides = list(input.slides, "slides").map((item, i) => {
+    const at = `slides[${i}]`;
+    fields(item, at, ["section", "headline", "content", "citations", "metrics", "chart", "takeaway"]);
+    const headline = text(item.headline, `${at}.headline`);
+    const content = text(item.content, `${at}.content`);
+    const citations = "citations" in item
+      ? list(item.citations, `${at}.citations`).map((citation, j) => text(citation, `${at}.citations[${j}]`))
+      : [];
+    if ("metrics" in item && "chart" in item) {
+      throw new Error(`${at}: choose metrics or a chart per slide.`);
     }
-    const result = { finding, evidence, sources };
-    if ("numbers" in item) {
-      result.numbers = list(item.numbers, `${at}.numbers`, 3).map((number, j) => {
-        const path = `${at}.numbers[${j}]`;
-        fields(number, path, ["label", "value", "note"]);
-        const label = text(number.label, `${path}.label`);
-        const value = Number.isFinite(number.value) ? String(number.value) : text(number.value, `${path}.value`);
-        const note = "note" in number ? text(number.note, `${path}.note`) : "";
+    const result = { headline, content, citations };
+    if ("section" in item) result.section = text(item.section, `${at}.section`);
+    if ("metrics" in item) {
+      result.metrics = list(item.metrics, `${at}.metrics`, 3).map((metric, j) => {
+        const path = `${at}.metrics[${j}]`;
+        fields(metric, path, ["label", "value", "note"]);
+        const label = text(metric.label, `${path}.label`);
+        const value = Number.isFinite(metric.value) ? String(metric.value) : text(metric.value, `${path}.value`);
+        const note = "note" in metric ? text(metric.note, `${path}.note`) : "";
         return { label, value, note };
       });
     }
     if ("chart" in item) result.chart = chart(item.chart, `${at}.chart`);
-    if ("recommendation" in item) result.recommendation = text(item.recommendation, `${at}.recommendation`);
+    if ("takeaway" in item) result.takeaway = text(item.takeaway, `${at}.takeaway`);
     return result;
   });
-  return { title, findings };
+  return { title, subtitle, slides };
 }

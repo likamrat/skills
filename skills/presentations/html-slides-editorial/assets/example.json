@@ -1,52 +1,59 @@
 {
-  "title": "The library return trial",
-  "findings": [
+  "title": "A library on wheels",
+  "subtitle": "Planning a neighborhood book cart",
+  "slides": [
     {
-      "finding": "Readers returned three in four books on time",
-      "evidence": "Of 120 books due back, 90 arrived by the deadline. Staff counted each book once, even when a reader returned several together.",
-      "numbers": [
-        { "label": "On time", "value": "75%", "note": "90 of 120 books" },
-        { "label": "Late", "value": "20%", "note": "24 of 120 books" },
-        { "label": "Still on loan", "value": "5%", "note": "6 of 120 books" }
-      ],
-      "sources": ["Loan ledger, due and return columns", "Shelf count, outstanding loans"]
+      "section": "The idea",
+      "headline": "Bring the shelves to the park",
+      "content": "Picture a reader waiting for a friend by the fountain. A cart rolls up, the sides fold down, and a row of book covers comes into view. The reader can borrow a book without leaving the park."
     },
     {
-      "finding": "The east entrance took half of all returns",
-      "evidence": "Readers left 57 of the 114 returned books at the east entrance. The count excludes the six books still on loan.",
+      "section": "The cart",
+      "headline": "Pack for a single trip",
+      "content": "Keep the return crate underneath the shelves so readers can browse while the librarian checks books back in.",
+      "metrics": [
+        { "label": "Shelves", "value": 3, "note": "One on each folding panel" },
+        { "label": "Books", "value": 60, "note": "20 per shelf" },
+        { "label": "Return crate", "value": 1, "note": "Room for 15 books" }
+      ]
+    },
+    {
+      "section": "The collection",
+      "headline": "Give picture books a full shelf",
+      "content": "Set the picture books on the lowest panel so children can reach them. Split the other two shelves between stories, comics and field guides.",
       "chart": {
         "type": "bars",
-        "label": "Books by return point",
+        "label": "Books to pack",
         "data": [
-          { "label": "East entrance", "value": 57 },
-          { "label": "Main desk", "value": 32 },
-          { "label": "Garden gate", "value": 18 },
-          { "label": "West entrance", "value": 7 }
+          { "label": "Picture books", "value": 20 },
+          { "label": "Short stories", "value": 16 },
+          { "label": "Comics", "value": 14 },
+          { "label": "Field guides", "value": 10 }
         ]
       },
-      "sources": ["Intake sheets, return point totals"]
+      "citations": ["Packing list, shelf assignments"]
     },
     {
-      "finding": "Returns peaked during the lunch break",
-      "evidence": "Staff logged 48 books between noon and two, twice the count in the preceding two hours. The sheets record drop-offs, not the number of readers.",
+      "section": "The route",
+      "headline": "Leave the longest stop for the fountain",
+      "content": "Allow time for a read-aloud at the fountain. These stops take 90 minutes in total, plus the walk between them.",
       "chart": {
         "type": "columns",
-        "label": "Books per two-hour interval",
+        "label": "Minutes at each stop",
         "data": [
-          { "label": "8 to 10", "value": 12 },
-          { "label": "10 to 12", "value": 24 },
-          { "label": "12 to 2", "value": 48 },
-          { "label": "2 to 4", "value": 21 },
-          { "label": "4 to 6", "value": 9 }
+          { "label": "Gate", "value": 15 },
+          { "label": "Playground", "value": 25 },
+          { "label": "Fountain", "value": 35 },
+          { "label": "Garden", "value": 15 }
         ]
       },
-      "sources": ["Intake sheets, drop-off times"]
+      "citations": ["Route plan, stop times"]
     },
     {
-      "finding": "Staff found the east bin full at noon",
-      "evidence": "The opening checklist marks the bin empty. The next entry records a full bin at noon. Neither entry tells us when the bin filled or whether anyone left without returning a book.",
-      "recommendation": "Check the east bin before lunch and record how much space remains.",
-      "sources": ["East entrance checklist, opening and midday entries"]
+      "section": "Discussion",
+      "headline": "What would you put on the cart?",
+      "content": "Choose one book for a reader you might meet in the park. Tell the group who would pick it up and which title you would swap out to make room.",
+      "takeaway": "Every book needs a reader and a place on the shelf."
     }
   ]
 }

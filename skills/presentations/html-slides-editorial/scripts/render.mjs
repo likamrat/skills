@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { validateFindings } from "./validate-findings.mjs";
+import { validateSlides } from "./validate-slides.mjs";
 
 const W = 1600, H = 900, L = 88, R = W - L;
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -74,27 +74,23 @@ function kit({ glyphs }) {
 
 function cover(deck, k) {
   const title = bounded(deck.title, R - L, 68, 650, 2, "title");
-  const lead = deck.findings[0].finding;
-  const sources = deck.findings[0].sources.join(" · ");
-  const lines = bounded(lead, R - L, 32, 400, 3, "first finding");
+  const lines = bounded(deck.subtitle, R - L, 32, 400, 3, "subtitle");
   const svg = [k.icon("book-open", 74, W / 2 - 37, 217)];
   title.forEach((line, i) => svg.push(k.t(W / 2, 430 - (title.length - i - 1) * 78, line, 68, 650, "middle")));
   svg.push(`<rect x="${W / 2 - 28}" y="476" width="56" height="3" rx="1" fill="var(--accent)"/>`);
   lines.forEach((line, i) => svg.push(k.t(W / 2, 550 + i * 42, line, 32, 400, "middle", "muted")));
-  bounded(sources, R - L - 155, 21, 400, 3, "findings[0].sources").forEach((line, i) =>
-    svg.push(k.t(W / 2, 748 + i * 28, line, 21, 400, "middle", "muted")));
   return {
     svg: svg.join(""),
-    reading: `<div class="cover">${k.icon("book-open", 48)}<h1>${esc(deck.title)}</h1><p>${esc(lead)}</p><footer>${esc(sources)}</footer></div>`,
+    reading: `<div class="cover">${k.icon("book-open", 48)}<h1>${esc(deck.title)}</h1>${deck.subtitle ? `<p>${esc(deck.subtitle)}</p>` : ""}</div>`,
   };
 }
 
-function glance(numbers, k, path) {
-  const gap = 28, w = (R - L - gap * (numbers.length - 1)) / numbers.length;
+function metricCards(metrics, k, path) {
+  const gap = 28, w = (R - L - gap * (metrics.length - 1)) / metrics.length;
   const svg = [], reading = [];
-  numbers.forEach(({ label, value, note }, i) => {
+  metrics.forEach(({ label, value, note }, i) => {
     const x = L + i * (w + gap), left = x + 36, inner = w - 72;
-    const at = `${path}.numbers[${i}]`;
+    const at = `${path}.metrics[${i}]`;
     const labels = bounded(label, inner - 40, 24, 650, 2, `${at}.label`);
     const size = Math.min(84, Math.floor(inner / textWidth(value, 1, 650)));
     if (size < 44) throw new Error(`Shorten ${at}.value or move units into the label.`);
@@ -145,23 +141,26 @@ function chart({ type, label, data }, k, path) {
   };
 }
 
-function findingPages(item, index, k) {
-  const path = `findings[${index}]`;
-  const hero = bounded(item.finding, R - L, 54, 650, 2, `${path}.finding`);
-  const visual = item.numbers ? glance(item.numbers, k, path) : item.chart ? chart(item.chart, k, path) : null;
+function slidePages(item, index, k) {
+  const path = `slides[${index}]`;
+  const hero = bounded(item.headline, R - L, 54, 650, 2, `${path}.headline`);
+  const visual = item.metrics ? metricCards(item.metrics, k, path) : item.chart ? chart(item.chart, k, path) : null;
   const pages = [];
-  const sources = item.sources.join(" · ");
-  const sourceLines = bounded(sources, R - L - 155, 21, 400, 3, `${path}.sources`);
-  const bottom = 822 - sourceLines.length * 28;
+  const citations = item.citations.join(" · ");
+  const citationLines = bounded(citations, R - L - 155, 21, 400, 3, `${path}.citations`);
+  const bottom = 822 - citationLines.length * 28;
   let page, y;
   function startPage() {
     const first = !pages.length;
-    const heading = index === 0 ? "At a glance" : `Finding ${index + 1}`;
-    const kicker = first ? heading : `${heading}, continued`;
-    const glyph = first && index === 0 ? "layout-grid" : "search";
+    const kicker = [item.section, !first && "Continued"].filter(Boolean).join(" · ");
+    const caps = kicker.toUpperCase();
+    if (textWidth(caps, 17, 650) + caps.length * 2.3 > R - L - 40) {
+      throw new Error(`Shorten ${path}.section to fit one line.`);
+    }
+    const glyph = visual && first ? "layout-grid" : "notebook";
     page = {
-      svg: k.lead(glyph, L, 79, 17) + k.caps(L + 40, 79, kicker),
-      reading: `<div class="kicker">${k.icon(glyph)}${esc(kicker)}</div><h2>${esc(item.finding)}</h2>`,
+      svg: kicker ? k.lead(glyph, L, 79, 17) + k.caps(L + 40, 79, kicker) : "",
+      reading: (kicker ? `<div class="kicker">${k.icon(glyph)}${esc(kicker)}</div>` : "") + `<h2>${esc(item.headline)}</h2>`,
     };
     pages.push(page);
     hero.forEach((line, i) => {
@@ -170,40 +169,48 @@ function findingPages(item, index, k) {
     if (first && visual) {
       page.svg += visual.svg;
       page.reading += visual.reading;
-      y = 625;
+      y = 644;
     } else {
       page.svg += k.panel(L, 246, R - L, bottom - 246);
       y = 310;
     }
   }
   startPage();
-  for (const [name, glyph, text] of [["Evidence", "notebook", item.evidence], ["Recommendation", "list-todo", item.recommendation]]) {
+  for (const [label, text] of [["", item.content], ["Takeaway", item.takeaway]]) {
     if (!text) continue;
-    const lines = wrap(text, R - L - 96, 26);
+    const px = visual ? 26 : 34;
+    const lineHeight = Math.round(px * 1.35);
+    const headingHeight = label ? 45 : 0;
+    const lines = wrap(text, R - L - 96, px);
     let offset = 0;
     for (let at = 0; at < lines.length;) {
-      if (bottom - y < 70) startPage();
-      const count = Math.floor((bottom - y - 26) / 35);
+      if (bottom - y < headingHeight + 28) startPage();
+      const count = 1 + Math.floor((bottom - y - headingHeight - 28) / lineHeight);
       const part = lines.slice(at, at + count);
       const x = L + (pages.length === 1 && visual ? 0 : 40);
-      const label = at ? `${name}, continued` : name;
-      page.svg += k.lead(glyph, x, y, 17) + k.caps(x + 40, y, label);
-      part.forEach((line, n) => { page.svg += k.t(x, y + 45 + n * 35, line, 26); });
+      if (label) {
+        page.svg += k.lead("list-todo", x, y, 17) + k.caps(x + 40, y, label);
+        y += headingHeight;
+      }
+      part.forEach((line, n) => { page.svg += k.t(x, y + n * lineHeight, line, px); });
       // Use the original span: a visual line break can occur inside a single word.
       const from = offset;
       for (const line of part) {
         offset += line.length;
         if (text[offset] === " ") offset++;
       }
-      page.reading += `<div class="detail"><h3>${k.icon(glyph)}${label}</h3><p>${esc(text.slice(from, offset).trim())}</p></div>`;
-      y += 90 + part.length * 35;
+      const heading = label ? `<h3>${k.icon("list-todo")}${label}</h3>` : "";
+      page.reading += `<div class="detail">${heading}<p>${esc(text.slice(from, offset).trim())}</p></div>`;
+      y += 45 + part.length * lineHeight;
       at += part.length;
     }
   }
+  if (!citations) return pages;
+  const label = item.citations.length === 1 ? "Source" : "Sources";
   for (const p of pages) {
-    p.svg += k.caps(L, bottom + 40, item.sources.length === 1 ? "Source" : "Sources");
-    sourceLines.forEach((line, i) => { p.svg += k.t(L + 140, bottom + 41 + i * 28, line, 21, 400, "start", "muted"); });
-    p.reading += `<footer>${item.sources.length === 1 ? "Source" : "Sources"}: ${esc(sources)}</footer>`;
+    p.svg += k.caps(L, bottom + 40, label);
+    citationLines.forEach((line, i) => { p.svg += k.t(L + 140, bottom + 41 + i * 28, line, 21, 400, "start", "muted"); });
+    p.reading += `<footer>${label}: ${esc(citations)}</footer>`;
   }
   return pages;
 }
@@ -288,7 +295,7 @@ addEventListener("keydown",e=>{
 
 function renderDeck(deck, assets, theme) {
   const k = kit(assets);
-  const slides = [cover(deck, k), ...deck.findings.flatMap((item, i) => findingPages(item, i, k))];
+  const slides = [cover(deck, k), ...deck.slides.flatMap((item, i) => slidePages(item, i, k))];
   const frames = slides.map(({ svg, reading }, i) => `<section class="frame" id="slide-${i + 1}" aria-label="Slide ${i + 1} of ${slides.length}">
 <svg class="slide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>
 <div class="reading">${reading}</div></section>`);
@@ -305,10 +312,10 @@ function renderDeck(deck, assets, theme) {
 
 async function main([input, output, theme = "light", ...extra]) {
   if (!input || !output || extra.length || !/\.html$/i.test(output)) {
-    throw new Error("Usage: node scripts/render.mjs findings.json deck.html [light|dark]");
+    throw new Error("Usage: node scripts/render.mjs slides.json deck.html [light|dark]");
   }
   if (!["light", "dark"].includes(theme)) throw new Error("Choose light or dark.");
-  const deck = validateFindings(JSON.parse(await readFile(input, "utf8")));
+  const deck = validateSlides(JSON.parse(await readFile(input, "utf8")));
   const html = renderDeck(deck, await loadAssets(), theme);
   await writeFile(output, html, { flag: "wx" });
   console.log(resolve(output));

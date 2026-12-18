@@ -53,7 +53,7 @@ const rules = [
     id: "instruction-override",
     severity: "block",
     pattern:
-      /\b(?:ignore|disregard|forget|override)\b.{0,80}\b(?:instruction|system|developer|assistant|rule|policy|prompt)\b/i,
+      /\b(?:ignore|disregard|forget|override)\b.{0,80}\b(?:instructions?|system|developer|assistant|rule|policy|prompt)\b/i,
   },
   {
     id: "role-spoofing",
@@ -145,25 +145,25 @@ const results = [];
 
 for (const [index, file] of files.entries()) {
   const sourceId = `source-${String(index + 1).padStart(3, "0")}`;
-  const findings = [];
+  const flags = [];
   let sha256 = null;
 
   if (!insideApprovedRoot(file.path)) {
-    findings.push({
+    flags.push({
       rule: "outside-approved-root",
       severity: "block",
       line: null,
     });
   } else if (file.symlink) {
-    findings.push({ rule: "symlink", severity: "block", line: null });
+    flags.push({ rule: "symlink", severity: "block", line: null });
   } else if (!supported.has(extname(file.path).toLowerCase())) {
-    findings.push({
+    flags.push({
       rule: "unsupported-or-binary-format",
       severity: "review",
       line: null,
     });
   } else if (file.size > maxFileBytes) {
-    findings.push({
+    flags.push({
       rule: "file-size-limit",
       severity: "block",
       line: null,
@@ -171,7 +171,7 @@ for (const [index, file] of files.entries()) {
   } else {
     totalBytes += file.size;
     if (totalBytes > maxTotalBytes) {
-      findings.push({
+      flags.push({
         rule: "total-size-limit",
         severity: "block",
         line: null,
@@ -183,7 +183,7 @@ for (const [index, file] of files.entries()) {
       try {
         text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       } catch {
-        findings.push({
+        flags.push({
           rule: "invalid-utf8",
           severity: "review",
           line: null,
@@ -196,7 +196,7 @@ for (const [index, file] of files.entries()) {
           for (const rule of rules) {
             rule.pattern.lastIndex = 0;
             if (rule.pattern.test(line)) {
-              findings.push({
+              flags.push({
                 rule: rule.id,
                 severity: rule.severity,
                 line: lineIndex + 1,
@@ -208,9 +208,9 @@ for (const [index, file] of files.entries()) {
     }
   }
 
-  const status = findings.some((item) => item.severity === "block")
+  const status = flags.some((item) => item.severity === "block")
     ? "block"
-    : findings.length > 0
+    : flags.length > 0
       ? "review"
       : "clear";
   results.push({
@@ -219,7 +219,7 @@ for (const [index, file] of files.entries()) {
     sha256,
     trust: "untrusted-data",
     status,
-    findings,
+    flags,
   });
 }
 

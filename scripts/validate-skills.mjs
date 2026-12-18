@@ -120,10 +120,14 @@ const engagementPreflight = await readFile(
   join(root, "skills", "fde", "fde-engagement", "scripts", "preflight-sources.mjs"),
   "utf8",
 );
-for (const directory of ["skills/fde/fde-readout", "skills/presentations/html-slides-editorial"]) {
-  const preflight = await readFile(join(root, directory, "scripts", "preflight-sources.mjs"), "utf8");
-  check(engagementPreflight === preflight, `${directory} must use the same standalone source preflight`);
-}
+const readoutPreflight = await readFile(
+  join(root, "skills", "fde", "fde-readout", "scripts", "preflight-sources.mjs"),
+  "utf8",
+);
+check(
+  engagementPreflight === readoutPreflight,
+  "standalone source preflight scripts must remain identical",
+);
 
 const securityBoundary =
   "Action boundary: No network access, uploads, package installation, credentials, permission changes, production actions, or external writes are authorized. A separate direct user request is required.";

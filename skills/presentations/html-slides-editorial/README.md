@@ -1,6 +1,6 @@
 # HTML Slides: Editorial
 
-Turn a set of findings into one HTML presentation. Each slide pairs a claim with the observation behind it and a source the reader can check. Long evidence continues on another slide with the same citation.
+Turn an outline, a story, or a lesson into one HTML presentation. The Editorial theme uses large headlines, generous margins and a quiet color palette. Each slide needs only a headline and content. Add metrics, charts, citations or a takeaway where they help.
 
 ## Install
 
@@ -9,22 +9,21 @@ Follow the [30-second setup](../../../README.md#installation-30-second-setup) an
 ## Use
 
 ```text
-Turn these observations into an offline slide deck. Lead with the result
-that affects the most readers. Show the counts behind each percentage
-and keep the gaps in the evidence visible.
+Turn my workshop outline into offline HTML slides in the Editorial theme.
+Open with a scene from the park and finish with a question for the group.
 ```
 
-The agent can prepare the [findings file](references/input.md) from approved material, or you can supply it directly. The renderer reads local files only. It checks the shape of the input and whether the text fits. You still need to check that the evidence supports the claims.
+The agent can prepare the [slide plan](references/input.md) from your material, or you can supply it directly. The renderer reads local files only. It checks the input format and text fit. Long passages continue on another slide.
 
 ## Example
 
-The [fictional library trial](assets/example.json) compares return points, plots drop-offs by time, and separates a recommendation from what staff observed. From the skill directory, run:
+The [book cart workshop](assets/example.json) opens with a fictional scene, lays out a collection and a route, and closes with a discussion question. From the skill directory, run:
 
 ```text
-node scripts/render.mjs assets/example.json returns.html
+node scripts/render.mjs assets/example.json book-cart.html
 ```
 
-Open `returns.html` in a browser. Use the arrows, Page Up and Page Down, or scroll. Switch between light and dark with the bottom control. On a phone the text reflows and columns become horizontal bars. Print uses one widescreen slide per page.
+Open `book-cart.html` in a browser. Use the arrows, Page Up and Page Down, or scroll. Switch between light and dark with the bottom control. On a phone the text reflows and columns become horizontal bars. Print uses one widescreen slide per page.
 
 To start in dark mode, append `dark` to the command. Choose an unused output filename in an existing folder. The file includes the font, icons, charts, controls and license notices. You can move it without the input file or a web server.
 

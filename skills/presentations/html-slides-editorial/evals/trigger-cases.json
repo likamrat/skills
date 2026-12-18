@@ -1,19 +1,19 @@
 {
   "skill_name": "html-slides-editorial",
   "should_trigger": [
-    "Turn these inspection findings and log excerpts into self-contained HTML slides using the Editorial theme.",
+    "Turn this workshop outline into self-contained HTML slides using the Editorial theme.",
     "I need slides of our survey results that open in a browser with no internet.",
-    "Make an offline deck from the trial results with the source under each claim.",
-    "Present the counts in this findings JSON as a dark browser deck.",
-    "Put these research observations into one HTML slide file I can send to reviewers.",
-    "Show our measured outcomes and their evidence as slides I can open from disk.",
-    "Build a light HTML presentation of the audit findings, including the sample sizes.",
-    "I have observations and citations but no numbers. Make a browser slide deck.",
-    "Make an offline findings presentation from the attached field notes.",
-    "Turn this comparison into evidence slides for a browser, with the proposed action clearly labeled."
+    "Make an offline slide deck for a talk about planning a garden.",
+    "Render this slides JSON as a dark browser presentation.",
+    "Put the story in one HTML file with a slide for each scene.",
+    "Create a browser deck explaining our software architecture to interns.",
+    "Build a light HTML presentation of the audit results, including sample sizes and citations.",
+    "Turn my lesson plan into browser slides with a closing discussion question.",
+    "Create an offline HTML deck for a strategy workshop from the attached outline.",
+    "Show the two proposals side by side in a browser presentation with a takeaway."
   ],
   "should_not_trigger": [
-    "Summarize the findings in an email.",
+    "Summarize the workshop in an email.",
     "Build a live dashboard that refreshes the chart from a database.",
     "Make an editable PowerPoint pitch deck for a product launch.",
     "Review this existing deck for awkward sentences.",

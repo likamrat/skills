@@ -74,7 +74,7 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 
 | Skill | Use it for |
 |---|---|
-| [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Present findings and sources in the Editorial theme as one offline HTML file |
+| [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn an outline, lesson, story, or report into an offline HTML presentation in the Editorial theme |
 
 ## How skills are tested
 
