@@ -17,7 +17,7 @@ Each slide requires two fields:
 | `headline` | A heading, up to two lines. |
 | `content` | The body text. Long passages continue on another slide with the same headline. |
 
-The remaining slide fields are optional. Choose at most one of `metrics`, `chart` and `points` for a slide. The [layout guide](layouts.md) explains which to use.
+The remaining slide fields are optional. Choose one of `metrics`, `chart` and `points`, or leave them out. A `line`, `area` or `step` chart may also have `points` beside it. The [layout guide](layouts.md) explains which to use.
 
 | Field | Shape |
 |---|---|
@@ -25,9 +25,37 @@ The remaining slide fields are optional. Choose at most one of `metrics`, `chart
 | `takeaway` | A separate closing point below the body text. |
 | `citations` | A nonempty array of short source descriptions. They appear in the footer and repeat on continuation slides. |
 | `metrics` | One to three objects with a short `label`, a `value` (number or formatted text), and an optional `note` for the unit, denominator or comparison. A single short value can sit beside the body text. |
-| `points` | An array of two or three objects. Each has a short `label` and a sentence in `text`. Each field must fit two lines. |
-| `chart` | An object with `type`, `label`, `data` and optional `max`. Use `bars` for up to six categories or `columns` for up to eight ordered points. Put the unit in `label`. |
+| `points` | Two or three objects with `label` and `text`. Each field fits two lines in the full-width layout. Beside a trend, use a one-line label and one short sentence. |
+| `chart` | An object with `type`, `label` and the values below. Put the unit and interval in `label`. |
 
-`chart.data` is a nonempty array of objects with a text `label` and a finite, nonnegative numeric `value`. The scale starts at zero and ends at the largest value unless you set `max` to a positive number at least as large as every value. Use `100` for percentages of a whole. For signed changes, use metrics instead. The renderer preserves input order and does not calculate rates or fill missing values.
+## Chart values
+
+For one series, `chart.data` is an array of objects with a text `label` and a numeric `value`. Use finite numbers without formatting. Order the rows as they should appear.
+
+| `type` | Values |
+|---|---|
+| `bars` | One to six nonnegative values |
+| `columns` | One to eight nonnegative values in order |
+| `line` | Two to twelve readings at regular intervals, including signed values |
+| `area` | One shaded line with two to twelve nonnegative readings |
+| `step` | Two to twelve levels, each held until the next reading |
+
+For two or three lines, replace `data` with `labels` and `series` on a `line` or `step` chart. `labels` lists the shared intervals. Each series has a distinct `label` and a `values` array of the same length. For example, this chart compares two routes:
+
+```json
+{
+  "type": "line",
+  "label": "Loans per trip",
+  "labels": ["Trip 1", "Trip 2", "Trip 3", "Trip 4"],
+  "series": [
+    { "label": "Park", "values": [8, 12, 10, 15] },
+    { "label": "Square", "values": [10, null, 14, 11] }
+  ]
+}
+```
+
+Use `null` on a trend to keep an unmeasured interval in place. The line breaks there. Each series needs at least two measured values. An optional `suffix` on the chart appends a unit such as `%` to each reading without converting it.
+
+The scale includes zero and all measured values. Optional `max` sets a positive upper bound at least as large as the highest value. For percentages of a whole, supply values on a zero to 100 scale and set `max` to `100`. **Data** opens a table of all trend values. Press Escape to return to the slide.
 
 Omit unused fields. Empty text, unknown fields, unsupported chart types, and labels that do not fit produce an error in the browser. Correct the named field in the copy and refresh.

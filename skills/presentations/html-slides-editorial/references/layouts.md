@@ -18,10 +18,22 @@ If a short talk spills onto a continuation slide, look for repetition first. Pre
 | How did the same measure change? | Two horizontal bars | Label the two readings. Use the headline or body for the difference, not a third bar. |
 | Which category is larger? | Horizontal bars | Keep a meaningful order or rank by value. |
 | How did values vary in sequence? | Columns | Preserve the order and interval. |
+| What changed over time? | Line | Use equal intervals and keep missing readings visible as gaps. |
+| How much was there at each interval? | Shaded area | Use a meaningful zero and a single nonnegative series. |
+| When did a setting or capacity change? | Step | Each level holds until the next reading. |
+| How do trends compare? | Two or three lines | Use the same intervals, units and scale. Distinguish series by name, stroke and marker. |
 | How did different measures move? | Metric cards | Give each value its own label and unit. Do not put unlike quantities on a shared scale. |
 
 Use a zero baseline. For shares of a whole expressed as percentages, set `chart.max` to `100`. This does not apply to growth rates. Use the same upper bound on charts that readers should compare directly. A missing observation is not zero. Never derive absolute values from a change alone.
 
+## Pair the trend with its meaning
+
+Use a full-width chart when the shape carries the argument. If the audience needs help reading it, add `points` for the changes that matter and put the scope or measurement caveat in `content` below the chart. Keep the caveat short enough to stay on the same slide. On a phone the chart comes first, followed by the notes.
+
+The first and last measured values get solid markers. Color separates series and does not imply improvement. The template thins labels when space is tight. Use **Data** for exact readings. Never drop inconvenient intervals or invent equally spaced observations. For irregular times, use labeled bars or a list instead.
+
 ## Read the sequence
 
 Read the headlines without the body text. They should carry the argument or the story. Then read just the body text and takeaways. Cut repeated totals, generic advice and commentary about the slides. If a claim depends on a guess, remove it or identify the open question before the audience reaches the decision.
+
+For a short talk with supporting detail, end the main sequence with the decision or question. Group optional detail under an `Appendix` section. Keep essential limits next to the claim, even if the method gets a separate slide.

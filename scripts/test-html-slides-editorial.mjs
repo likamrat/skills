@@ -20,7 +20,7 @@ function script(html, id) {
 
 for (const html of [template, checker]) {
   assert.match(html, /default-src 'none'/);
-  assert.doesNotMatch(html, /<(?:link|script|img|iframe)\b[^>]*\b(?:href|src)=|@import\b|url\((?!data:)/i);
+  assert.doesNotMatch(html, /<(?:link|script|img|iframe)\b[^>]*\b(?:href|src)=|@import\b|url\((?!data:|#)/i);
 }
 const engine = script(template, "editorial");
 script(template, "playback");
@@ -108,6 +108,39 @@ assert.ok(options.includes("Cart notes"));
 assert.throws(() => single({ ...plain, points: [points[0]] }), /points/);
 assert.throws(() => single({ ...plain, points, chart: paired }), /points/);
 assert.throws(() => single({ ...plain, points: [...points, { label: "Check", text: "" }] }), /text/);
+
+const trend = {
+  type: "line", label: "Occupancy", suffix: "%", max: 100,
+  data: [0, 30, null, 70, 90].map((value, i) => ({ label: `Stop ${i + 1}`, value })),
+};
+for (const type of ["line", "area", "step"]) {
+  const [, page] = single({ ...plain, points, chart: { ...trend, type } });
+  const desktop = page.split('<div class="reading">')[0];
+  const segments = [...desktop.matchAll(/<path class="trace" d="([^"]+)"/g)];
+  assert.equal(segments.length, 2, "A missing reading must break the line.");
+  assert.equal(segments[0][1].includes("H"), type === "step");
+  assert.equal((desktop.match(/class="wash"/g) ?? []).length, type === "area" ? 2 : 0);
+  assert.match(desktop, />0%<\/text>/);
+  assert.match(desktop, />90%<\/text>/);
+  assert.match(desktop, /Leave space for returns/);
+  assert.match(page, /<th scope="row">Stop 3<\/th><td>Not recorded<\/td>/);
+  assert.match(page, /<th scope="row">Stop 1<\/th><td>0%<\/td>/);
+}
+const multi = {
+  type: "line", label: "Net change", labels: ["Start", "Midpoint", "End"],
+  series: [{ label: "West", values: [-2, 0, 3] }, { label: "East", values: [2, 0, -1] }],
+};
+const twin = single({ ...plain, chart: multi })[1];
+assert.match(twin, /<th scope="row">Start<\/th><td>-2<\/td><td>2<\/td>/);
+assert.match(twin, /stroke-dasharray=/);
+assert.match(twin, /<th scope="col">West<\/th><th scope="col">East<\/th>/);
+assert.throws(() => single({ ...plain, chart: { ...multi, labels: ["One", "Two"] } }), /values/);
+assert.throws(() => single({ ...plain, chart: { ...multi, type: "area" } }), /area/);
+assert.throws(() => single({ ...plain, chart: { ...trend, max: 80 } }), /max/);
+assert.throws(() => single({ ...plain, chart: { ...trend, data: trend.data.slice(1, 3) } }), /two/);
+assert.throws(() => single({ ...plain, chart: { ...trend, data: [...trend.data, ...trend.data, ...trend.data] } }), /12/);
+const flat = single({ ...plain, chart: { ...trend, data: trend.data.map(d => ({ ...d, value: 0 })), max: 1 } })[1];
+assert.doesNotMatch(flat, /NaN|Infinity/);
 
 const focus = single({ ...plain, metrics: [{ label: "Minutes", value: 15, note: "Per stop" }] })[1];
 assert.match(focus, /<strong>Minutes<\/strong><b>15<\/b><span>Per stop<\/span>/);

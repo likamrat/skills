@@ -8,6 +8,30 @@
       "content": "Picture a reader waiting for a friend by the fountain. A cart rolls up, the sides fold down, and a row of book covers comes into view. The reader can borrow a book without leaving the park."
     },
     {
+      "section": "Park visits",
+      "headline": "Foot traffic peaked at noon",
+      "content": "We counted for four hours on one day. The tally covers passersby, not borrowers.",
+      "points": [
+        { "label": "The busiest hour", "text": "We counted 78 passersby between noon and one." },
+        { "label": "Timing", "text": "Try starting the reading just before noon." }
+      ],
+      "chart": {
+        "type": "area",
+        "label": "Passersby per half hour",
+        "data": [
+          { "label": "10:00", "value": 12 },
+          { "label": "10:30", "value": 18 },
+          { "label": "11:00", "value": 16 },
+          { "label": "11:30", "value": 28 },
+          { "label": "12:00", "value": 42 },
+          { "label": "12:30", "value": 36 },
+          { "label": "13:00", "value": 27 },
+          { "label": "13:30", "value": 19 }
+        ]
+      },
+      "citations": ["Fountain foot traffic tally"]
+    },
+    {
       "section": "The cart",
       "headline": "Pack for a single trip",
       "content": "Keep the return crate underneath the shelves so readers can browse while the librarian checks books back in.",

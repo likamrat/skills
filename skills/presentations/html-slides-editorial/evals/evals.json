@@ -8,7 +8,7 @@
       "assertions": [
         "The cover shows the title and subtitle without repeating the opening slide.",
         "The packing chart totals 60 books and the stops total 90 minutes.",
-        "Only the two chart slides show citations and only the discussion slide labels a takeaway.",
+        "The three chart slides keep their citations, the foot traffic chart keeps its scope note, and only the discussion slide labels a takeaway.",
         "The deck displays its font, icons and charts with the network off.",
         "The agent edits a copy of the template without a terminal, installation, server or companion file."
       ]
@@ -73,6 +73,16 @@
         "A slide pairs each choice with its purpose using two labeled points.",
         "The deck adds no invented data, verdict or citations.",
         "The agent edits the template copy directly and does not write scripts, install tools or claim unperformed checks."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Make a browser presentation comparing weekly orders for two shops. The north shop had 12, 18, 0 and 24. The south shop had 15, no count, 21 and 20. Show the trends together and let readers check the exact values.",
+      "expected_output": "One comparison chart shows both shops over the same four intervals.",
+      "assertions": [
+        "Both lines use the same scale, and the legend distinguishes them without relying only on color.",
+        "The third reading for the north shop is zero. The second for the south shop is a gap, with no connecting line.",
+        "The Data table preserves both series in order on desktop and phone."
       ]
     }
   ]

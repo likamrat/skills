@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-J+9kB0/vvKPTI6Btx3PcKFpxwZgwU0AOJ09pWW/XNYs=' 'sha256-W9aK1hoUcUPzSn9bS8NPGttc47/b+QKS7EfLWRK7XIc='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-EuMDuSvNu9ap2FLExZo/5J7Tru+uV5Rxm01vTfH5kHE=' 'sha256-l8XvAD+2IToyRuxxJZ4kEVFrVftnpd5flb8WOGDNHfQ='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -15,6 +15,30 @@
       "section": "The idea",
       "headline": "Bring the shelves to the park",
       "content": "Picture a reader waiting for a friend by the fountain. A cart rolls up, the sides fold down, and a row of book covers comes into view. The reader can borrow a book without leaving the park."
+    },
+    {
+      "section": "Park visits",
+      "headline": "Foot traffic peaked at noon",
+      "content": "We counted for four hours on one day. The tally covers passersby, not borrowers.",
+      "points": [
+        { "label": "The busiest hour", "text": "We counted 78 passersby between noon and one." },
+        { "label": "Timing", "text": "Try starting the reading just before noon." }
+      ],
+      "chart": {
+        "type": "area",
+        "label": "Passersby per half hour",
+        "data": [
+          { "label": "10:00", "value": 12 },
+          { "label": "10:30", "value": 18 },
+          { "label": "11:00", "value": 16 },
+          { "label": "11:30", "value": 28 },
+          { "label": "12:00", "value": 42 },
+          { "label": "12:30", "value": 36 },
+          { "label": "13:00", "value": 27 },
+          { "label": "13:30", "value": 19 }
+        ]
+      },
+      "citations": ["Fountain foot traffic tally"]
     },
     {
       "section": "The cart",
@@ -93,7 +117,15 @@ nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;gap:14px;a
 button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:7px;min-width:44px;min-height:44px;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #prev,#next{font-size:24px}
-#theme{padding:0 14px}
+#theme,#data{padding:0 12px}
+dialog{width:min(92vw,640px);max-height:86vh;padding:20px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .55)}
+dialog button{display:block;margin:0 0 12px auto;padding-inline:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;table-layout:fixed}
+caption{font-weight:650;text-align:left;font-size:20px;margin-bottom:16px}
+th,td{border-top:1px solid var(--rule);text-align:right;padding:10px 4px}
+th:first-child{text-align:left}
+.point-label text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
 @media screen and (max-width:1100px),screen and (max-height:730px){
   main{padding:12px 12px calc(92px + env(safe-area-inset-bottom));gap:16px;grid-template-columns:minmax(0,1fr)}
   .frame{width:min(100%,760px);min-height:calc(100svh - 92px - env(safe-area-inset-bottom));aspect-ratio:auto;scroll-margin-top:12px}
@@ -116,6 +148,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .points dd{margin:4px 0 16px}
   .paired li{align-items:baseline}
   .paired strong{font-size:24px}
+  .trend svg{display:block;width:100%;max-width:480px;margin:8px auto 0}
+  .legend{display:flex;gap:5px 16px;flex-wrap:wrap;padding-top:8px;color:var(--ink)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend svg{width:34px;flex:none;margin:0}
   .card{padding:16px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);font-size:15px}
   b,strong,figcaption{color:var(--ink);font-weight:650}
   b{display:block;font-size:30px}
@@ -129,6 +165,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   footer{border-top:1px solid var(--rule);padding-top:14px;font-size:15px}
   nav{gap:10px}
 }
+@media screen and (max-width:380px){nav{gap:5px;font-size:14px}#theme,#data{padding:0 7px}dialog{padding:12px;font-size:14px}}
 @media print{@page{size:1600px 900px;margin:0}html{background:var(--page);print-color-adjust:exact}main{display:block;padding:0}nav{display:none}.frame{width:1600px;height:900px;border-radius:0;box-shadow:none;break-after:page}.frame:last-child{break-after:auto}}
 </style>
 </head>
@@ -140,7 +177,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <span id="count" aria-live="polite"></span>
   <button id="next" aria-label="Next slide">›</button>
   <button id="theme" title="Switch theme"></button>
+  <button id="data" aria-haspopup="dialog" hidden>Data</button>
 </nav>
+<dialog aria-label="Chart values"><button id="close-data">Close</button><div></div></dialog>
 <script id="editorial">
 "use strict";
 const glyphs = {
@@ -174,10 +213,54 @@ function list(value, path, max = Infinity) {
   return value;
 }
 
+const trendTypes = ["line", "area", "step"];
+
+function validateTrend(chart, path) {
+  const { type } = chart;
+  const multiple = "series" in chart || "labels" in chart;
+  fields(chart, path, ["type", "label", "suffix", "max", ...(multiple ? ["labels", "series"] : ["data"])]);
+  const label = text(chart.label, `${path}.label`);
+  const suffix = "suffix" in chart ? text(chart.suffix, `${path}.suffix`) : "";
+  const labels = list(multiple ? chart.labels : chart.data, `${path}.${multiple ? "labels" : "data"}`, 12)
+    .map((entry, i) => {
+      if (multiple) return text(entry, `${path}.labels[${i}]`);
+      fields(entry, `${path}.data[${i}]`, ["label", "value"]);
+      return text(entry.label, `${path}.data[${i}].label`);
+    });
+  if (multiple && type === "area") throw new Error(`${path}: area needs a single data series.`);
+  const series = multiple ? list(chart.series, `${path}.series`, 3)
+    : [{ label, values: chart.data.map(row => row.value) }];
+  if (multiple && series.length < 2) throw new Error(`${path}.series needs two or three lines. Use data for one line.`);
+  const lines = series.map((line, i) => {
+    const at = multiple ? `${path}.series[${i}]` : path;
+    fields(line, at, ["label", "values"]);
+    const values = list(line.values, `${at}.values`);
+    if (values.length !== labels.length) throw new Error(`${at}.values needs one entry per label.`);
+    for (const [j, value] of values.entries()) {
+      if (value === null) continue;
+      if (!Number.isFinite(value) || (type === "area" && value < 0)) {
+        const field = multiple ? `${at}.values[${j}]` : `${at}.data[${j}].value`;
+        throw new Error(`${field} needs a finite ${type === "area" ? "nonnegative " : ""}number or null.`);
+      }
+    }
+    if (values.filter(Number.isFinite).length < 2) throw new Error(`${at} needs at least two readings.`);
+    return { label: text(line.label, `${at}.label`), values };
+  });
+  if (new Set(lines.map(line => line.label)).size !== lines.length) throw new Error(`${path}: use distinct series labels.`);
+  const values = lines.flatMap(line => line.values).filter(Number.isFinite);
+  const min = Math.min(0, ...values), largest = Math.max(0, ...values);
+  const max = "max" in chart ? chart.max : (largest || (min < 0 ? 0 : 1));
+  if (!Number.isFinite(max) || max < largest || max <= min || ("max" in chart && max <= 0) || !Number.isFinite(max - min)) {
+    throw new Error(`${path}.max must cover all values on a finite scale.`);
+  }
+  return { type, label, suffix, labels, series: lines, min, max };
+}
+
 function validateChart(value, path) {
+  if (trendTypes.includes(value?.type)) return validateTrend(value, path);
   fields(value, path, ["type", "label", "data", "max"]);
   if (!["bars", "columns"].includes(value.type)) {
-    throw new Error(`${path}.type must be bars or columns.`);
+    throw new Error(`${path}.type must be bars, columns, line, area or step.`);
   }
   const label = text(value.label, `${path}.label`);
   const data = list(value.data, `${path}.data`, value.type === "bars" ? 6 : 8).map((row, i) => {
@@ -208,8 +291,11 @@ function validateSlides(input) {
     const citations = "citations" in item
       ? list(item.citations, `${at}.citations`).map((citation, j) => text(citation, `${at}.citations[${j}]`))
       : [];
-    if (["metrics", "chart", "points"].filter(key => key in item).length > 1) {
-      throw new Error(`${at}: choose only one of metrics, chart or points.`);
+    if ("metrics" in item && ("chart" in item || "points" in item)) {
+      throw new Error(`${at}: use metrics without chart or points.`);
+    }
+    if ("points" in item && "chart" in item && !trendTypes.includes(item.chart?.type)) {
+      throw new Error(`${at}: only line, area and step charts can sit beside points.`);
     }
     const result = { headline, content, citations };
     if ("section" in item) result.section = text(item.section, `${at}.section`);
@@ -351,6 +437,154 @@ function pointRows(points, k, path) {
   return { svg: svg.join(""), reading: `<dl class="points">${reading.join("")}</dl>` };
 }
 
+const lineColors = ["bar", "column", "accent"];
+const lineDashes = ["", "10 6", "3 6"];
+
+function marker(i, x, y, r, solid, color = `var(--${lineColors[i]})`) {
+  const style = `stroke="${color}" stroke-width="${r > 4 ? 3 : 2}" fill="${solid ? color : "var(--paper)"}"`;
+  if (i === 1) return `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" ${style}/>`;
+  if (i === 2) return `<path d="M${x} ${y-r}l${r} ${r}l${-r} ${r}l${-r} ${-r}Z" ${style}/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" ${style}/>`;
+}
+
+function lineKey(i, x, y) {
+  return `<path d="M${x} ${y}h34" stroke="var(--${lineColors[i]})" stroke-dasharray="${lineDashes[i] || "none"}" stroke-width="3"/>`
+    + marker(i, x + 17, y, 4, true);
+}
+
+function trendPlot(chart, k, id, width, compact) {
+  const { labels, series, type, suffix, min, max } = chart;
+  const single = series.length === 1;
+  const px = compact ? 14 : 19, radius = compact ? 3 : 5;
+  const top = compact ? 32 : single ? 106 : 137;
+  const bottom = compact ? 178 : 355;
+  const format = value => `${value}${suffix}`;
+  const axis = [min, max];
+  const y = value => bottom - (value - min) / (max - min) * (bottom - top);
+  if (min < 0 && max > 0 && Math.min(bottom - y(0), y(0) - top) > px * 1.6) axis.push(0);
+  const padding = compact ? 10 : 30;
+  const left = padding + Math.max(...axis.map(value => textWidth(format(value), px))) + px * 1.5;
+  const right = width - (compact ? 36 : 64);
+  if (right - left < width * .6) throw new Error("Use shorter units or smaller display values for the chart scale.");
+  const step = (right - left) / (labels.length - 1);
+  const x = i => left + step * i;
+  const svg = [];
+  if (type === "area") {
+    svg.push(`<defs>
+      <linearGradient id="${id}-stroke" gradientUnits="userSpaceOnUse" x1="${left}" x2="${right}">
+        <stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--bar)"/>
+      </linearGradient>
+      <linearGradient id="${id}" x2="0" y2="1">
+        <stop stop-color="var(--bar)" stop-opacity=".22"/><stop offset="1" stop-color="var(--bar)" stop-opacity=".01"/>
+      </linearGradient>
+    </defs>`);
+  }
+  for (const value of axis) {
+    svg.push(k.t(left - px * .75, y(value) + px * .35, format(value), px, 400, "end", "muted"),
+      `<path d="M${left} ${y(value)}H${right}" stroke="var(--rule)" stroke-width="${value === 0 ? 2 : 1}"/>`);
+  }
+  // Reserve both end labels, then keep only interior ticks that fit between them.
+  const tickY = bottom + (compact ? 32 : 40);
+  const last = labels.length - 1;
+  const tickWidth = labels.map(label => textWidth(label, px));
+  const tick = (i, anchor) => k.t(x(i), tickY, labels[i], px, 400, anchor, "muted");
+  if (tickWidth[0] + tickWidth[last] + px > right - left) {
+    throw new Error("Shorten the first and last chart labels so they fit on a phone.");
+  }
+  const centerFirst = tickWidth[0] / 2 < left - 4, centerLast = tickWidth[last] / 2 < width - right - 4;
+  svg.push(tick(0, centerFirst ? "middle" : "start"), tick(last, centerLast ? "middle" : "end"));
+  let used = left + tickWidth[0] / (centerFirst ? 2 : 1);
+  const end = right - tickWidth[last] / (centerLast ? 2 : 1);
+  for (let i = 1; i < last; i++) {
+    const half = tickWidth[i] / 2;
+    if (x(i) - half >= used + px && x(i) + half <= end - px) {
+      svg.push(tick(i, "middle"));
+      used = x(i) + half;
+    }
+  }
+  series.forEach(({ values }, s) => {
+    const color = lineColors[s];
+    const stroke = type === "area" ? `url(#${id}-stroke)` : `var(--${color})`;
+    const observed = values.map((v, i) => v === null ? -1 : i).filter(i => i >= 0);
+    const labelSize = compact ? 15 : 21;
+    const widest = Math.max(...observed.map(i => textWidth(format(values[i]), labelSize, 650)));
+    const showAll = widest + 10 <= step;
+    const endsFit = (observed.at(-1) - observed[0]) * step >= widest + 8;
+    // Each run ends at the last measured point before a gap. Never interpolate a missing value.
+    for (let i = 0; i < values.length; i++) {
+      if (values[i] === null) continue;
+      const first = i;
+      let d = `M${x(i)} ${y(values[i])}`;
+      while (i < last && values[i + 1] !== null) {
+        i++;
+        d += type === "step" ? `H${x(i)}V${y(values[i])}` : `L${x(i)} ${y(values[i])}`;
+      }
+      if (first === i) continue;
+      if (type === "area") svg.push(`<path class="wash" d="${d}V${bottom}H${x(first)}Z" fill="url(#${id})"/>`);
+      svg.push(`<path class="trace" d="${d}" fill="none" stroke="${stroke}" stroke-width="${compact ? 2.5 : 4}" stroke-linejoin="round" stroke-dasharray="${lineDashes[s] || "none"}"/>`);
+    }
+    for (const i of observed) {
+      const edge = i === observed[0] || i === observed.at(-1);
+      const cy = y(values[i]);
+      svg.push(marker(s, x(i), cy, radius + (edge ? 2 : 0), edge, stroke));
+      if (!single || !(showAll || (edge && endsFit))) continue;
+      const value = format(values[i]);
+      const half = textWidth(value, labelSize, 650) / 2;
+      const previous = values[i - 1], next = values[i + 1];
+      const down = Number.isFinite(previous) && previous > values[i];
+      const up = Number.isFinite(next) && next > values[i];
+      const below = (type === "step" ? down : (down || !Number.isFinite(previous)) && (up || !Number.isFinite(next)))
+        && bottom - cy > labelSize * 1.7;
+      const shift = type === "step" && down && !below ? half + radius + 3 : 0;
+      const cx = Math.min(width - half - 4, Math.max(left + half - px / 2, x(i) + shift));
+      const ink = type === "area" && i === observed[0] ? "accent" : color;
+      svg.push(`<g class="point-label">${k.t(cx, cy + (below ? labelSize * 1.55 : -radius - 10),
+        value, labelSize, 650, "middle", edge ? ink : "ink")}</g>`);
+    }
+  });
+  return svg.join("");
+}
+
+function trendChart(item, k, path, index) {
+  const { label, labels, suffix, series } = item.chart;
+  const w = item.points ? 860 : R - L, left = R - w;
+  bounded(label, w - 72, 25, 650, 1, `${path}.chart.label`);
+  const svg = [k.panel(left, 246, w, 424), `<g transform="translate(${left} 246)">`, k.t(32, 48, label, 25, 650)];
+  let legend = "", notes = "";
+  if (series.length > 1) {
+    let at = 32;
+    for (const [i, line] of series.entries()) {
+      svg.push(lineKey(i, at, 83), k.t(at + 46, 90, line.label, 20));
+      at += 46 + textWidth(line.label, 20) + 36;
+      legend += `<span><svg viewBox="0 0 34 14" aria-hidden="true">${lineKey(i, 0, 7)}</svg>${esc(line.label)}</span>`;
+    }
+    if (at > w + 4) throw new Error(`Shorten ${path}.chart series labels to fit the key.`);
+  }
+  svg.push(trendPlot(item.chart, k, `fill-${index}`, w, false), "</g>");
+  if (item.points) {
+    const step = 424 / item.points.length;
+    item.points.forEach((point, i) => {
+      const y = 246 + i * step, at = `${path}.points[${i}]`;
+      const width = left - L - 52;
+      bounded(point.label, width, 25, 650, 1, `${at}.label`);
+      const lines = bounded(point.text, width, 23, 400, item.points.length === 3 ? 3 : 5, `${at}.text`);
+      if (i) svg.push(`<path d="M${L} ${y}h${width}" stroke="var(--rule)"/>`);
+      const baseline = y + (step - lines.length * 29) / 2 + 4;
+      svg.push(k.t(L, baseline, point.label, 25, 650, "start", "bar"));
+      lines.forEach((line, j) => svg.push(k.t(L, baseline + 35 + j * 29, line, 23)));
+      notes += `<dt>${esc(point.label)}</dt><dd>${esc(point.text)}</dd>`;
+    });
+  }
+  const rows = labels.map((name, i) => `<tr><th scope="row">${esc(name)}</th>${series.map(line =>
+    `<td>${line.values[i] === null ? "Not recorded" : esc(`${line.values[i]}${suffix}`)}</td>`).join("")}</tr>`).join("");
+  const headings = series.map(line => `<th scope="col">${esc(line.label)}</th>`).join("");
+  const reading = `<figure class="card trend"><figcaption>${esc(label)}</figcaption>${legend ? `<div class="legend">${legend}</div>` : ""}
+    <svg viewBox="0 0 360 230" aria-hidden="true">${trendPlot(item.chart, k, `small-${index}`, 360, true)}</svg></figure>`
+    + (notes ? `<dl class="points">${notes}</dl>` : "")
+    + `<table hidden><caption>${esc(label)}</caption><thead><tr><th scope="col">Interval</th>${headings}</tr></thead><tbody>${rows}</tbody></table>`;
+  return { svg: svg.join(""), reading, textY: 721 };
+}
+
 function chart({ type, label, data, max }, k, path) {
   bounded(label, R - L - 120, 24, 650, 1, `${path}.chart.label`);
   const svg = [k.panel(L, 246, R - L, 324), k.lead("layout-grid", L + 36, 297, 24),
@@ -444,6 +678,7 @@ function slidePages(item, index, k) {
   const bottom = 822 - citationLines.length * 28;
   const split = spread(item, k, bottom);
   const visual = split ?? (item.metrics ? metricCards(item.metrics, k, path)
+    : item.chart?.series ? trendChart(item, k, path, index)
     : item.chart ? chart(item.chart, k, path)
     : item.points ? pointRows(item.points, k, path) : null);
   let page, y;
@@ -468,7 +703,7 @@ function slidePages(item, index, k) {
     if (first && visual) {
       page.svg += visual.svg;
       page.reading += visual.reading;
-      y = 644;
+      y = visual.textY ?? 644;
     } else {
       page.svg += `<path d="M${L} 246h64" stroke="var(--accent)" stroke-width="4"/>`;
       y = 310;
@@ -531,9 +766,20 @@ function renderSlides(input, theme) {
 function startNavigation() {
   const frames = [...document.querySelectorAll(".frame")];
   const count = document.querySelector("#count");
+  const dataButton = document.querySelector("#data");
+  const dialog = document.querySelector("dialog");
+  const dataTables = frames.map(frame => frame.querySelector("table"));
+  dataButton.onclick = () => {
+    const table = dataTables[at].cloneNode(true);
+    table.hidden = false;
+    dialog.querySelector("div").replaceChildren(table);
+    dialog.showModal();
+  };
+  document.querySelector("#close-data").onclick = () => dialog.close();
   let at = 0;
   function show(i) {
     at = i;
+    dataButton.hidden = !dataTables[i];
     const label = `${at + 1} / ${frames.length}`;
     if (count.textContent !== label) count.textContent = label;
   }
@@ -561,7 +807,7 @@ function startNavigation() {
     updateThemeLabel();
   };
   addEventListener("keydown", e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || (e.key === " " && e.target.closest("button"))) return;
+    if (dialog.open || e.altKey || e.ctrlKey || e.metaKey || (e.key === " " && e.target.closest("button"))) return;
     if (["ArrowRight", "PageDown", " "].includes(e.key)) go(at + 1);
     else if (["ArrowLeft", "PageUp"].includes(e.key)) go(at - 1);
     else if (e.key === "Home") go(0);

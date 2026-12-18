@@ -15,9 +15,11 @@ Open with a scene from the park and finish with a question for the group.
 
 The agent copies the template and fills in the [slide plan](references/input.md). The browser checks the plan, lays out the slides and draws the charts. Long passages continue on another slide.
 
+For trends, choose a line, a shaded area or a stepped line. Compare up to three series on the same scale. Select **Data** on a trend slide to read every value, including gaps. The chart stays visible on phones even when there is only room to label some of the points.
+
 ## Example
 
-Open [template.html](assets/template.html) to see the fictional book cart workshop. It includes the [sample plan](assets/example.json), font, icons, layout rules, controls and license notices. Move or share the HTML file alone.
+Open [template.html](assets/template.html) to see the fictional book cart workshop. Slide 3 pairs a shaded line with two observations and a note on the limits of the count. The file includes the [sample plan](assets/example.json), font, icons, layout rules, controls and license notices. Move or share the HTML file alone.
 
 To make a deck by hand, save a copy and open it in a text editor. Replace the JSON inside the `slide-plan` block near the top. Keep the surrounding tags and escape literal `<` characters in the JSON as `\u003c`. Save and refresh the browser. To start in dark mode, set `data-theme="dark"` on the opening `<html>` tag.
 

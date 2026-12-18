@@ -48,11 +48,15 @@ Match the visual to the comparison. Read [the layout guide](references/layouts.m
 | A scene, explanation or question | `headline` and `content` alone |
 | One defining value | One entry in `metrics` for a large figure beside the text |
 | A change between two readings of one measure | Two `bars` in one `chart`, with a common scale and unit |
+| A trend across regular intervals | `line` for readings, `area` for volume above zero, `step` for levels held until a change |
+| Trends across groups | Two or three named series in one `line` or `step` chart on a shared scale |
 | Different measures or signed changes without comparable levels | Two or three `metrics` with explicit units |
 | Options, trade-offs or steps | Two or three `points`, each with a short label and explanation |
 | A decision or closing thought | Short `content` with a distinct `takeaway` |
 
 Review adjacent slides together. If several repeat the same cards, combine related measures, use a chart for a direct comparison, or drop the visual. Keep a repeated layout only when it helps the audience compare like with like.
+
+For a trend that needs explanation, place two or three short `points` beside the chart. Use `content` for a qualification that affects interpretation, such as a change in measurement. Keep missing intervals as `null`. Move supporting detail to an appendix only when the main talk stands on its own.
 
 ## Check what the material supports
 
@@ -72,4 +76,4 @@ Open the copy directly in a browser. The template validates the plan on opening.
 
 Compare the deck with the original brief. Remove sample content, repeated claims and unsupported conclusions. Check both color modes at desktop and phone widths, including continuation slides, navigation, text fit, icons, font loading and console errors. If browser tools are unavailable, deliver the copy and say which checks remain undone. Do not build a test runner.
 
-Return the full path to the HTML file. Do not publish or send the deck on the user's behalf without a separate request.
+On trend slides, use **Data** to check the exact values, interval order and gaps against the brief. Return the full path to the HTML file. Do not publish or send the deck on the user's behalf without a separate request.
