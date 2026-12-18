@@ -13,12 +13,6 @@ I turn tasks from my day-to-day work into [Agent Skills](https://agentskills.io/
 | [`fde-readout`](skills/fde/fde-readout/README.md) | Turn findings and recommendations into interactive HTML and editable PowerPoint slides from one plan. |
 | [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn notes into a single offline HTML presentation with charts, diagrams and a phone reading view. |
 
-### HTML Slides: Editorial
-
-[![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)](docs/images/html-slides-editorial.png?raw=true)
-
-[Browse the gallery](docs/html-slides-editorial-gallery.md) or try the [standalone template](skills/presentations/html-slides-editorial/assets/template.html).
-
 ## Installation (30-second setup)
 
 Run the command for the skill you want. The [installer](https://github.com/vercel-labs/skills) detects supported agents and asks where to install it.
