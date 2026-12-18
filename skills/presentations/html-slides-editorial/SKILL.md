@@ -43,6 +43,8 @@ For a quiz, mystery or live reveal, set `hideUpcomingPreviews` to `true`. Put th
 
 Let the `headline` state the point. Use `content` for a consequence, qualification or question. Cut recaps and move supporting calculations to the appendix.
 
+Do not use em dashes in slides or replies. Rewrite the sentence with a period, comma, colon or parentheses. Paraphrase instead of changing a direct quote.
+
 ## Choose a layout
 
 Match the visual to the comparison. Read [the layout guide](references/layouts.md) before filling the plan.

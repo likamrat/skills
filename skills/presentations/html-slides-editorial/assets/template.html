@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-MzjZc0o0K00o5TDb6nG53DRpdPQpvfDPh3GDVAZNJ9E=' 'sha256-QcvNaX7b/+DLQ7zjNOvIkSI9MpxflKNIvHyb+asin1Y='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-jqKmDw706e1AIyj7lVdxZ1ytbVkJJ8g7GJVDctHwgOQ=' 'sha256-QcvNaX7b/+DLQ7zjNOvIkSI9MpxflKNIvHyb+asin1Y='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -373,6 +373,9 @@ function text(value, path) {
   if (typeof value !== "string" || !value.trim()) {
     throw new Error(`${path} needs nonempty text.`);
   }
+  if (value.includes(String.fromCodePoint(0x2014)) || /&(?:mdash|#0*8212|#x0*2014);/i.test(value)) {
+    throw new Error(`${path} contains an em dash. Rewrite it with a period, comma, colon or parentheses.`);
+  }
   return value.replace(/\s+/gu, " ").trim();
 }
 
@@ -611,10 +614,10 @@ const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
 // Asta Sans advances in thousandths of an em, measured at each slide weight.
-const GLYPHS = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("") + "\u00b7\u2013\u2014\u2026\u00a0\u2019\u201c\u201d\u00d7";
+const GLYPHS = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("") + "\u00b7\u2013\u2026\u00a0\u2019\u201c\u201d\u00d7";
 const ADVANCE = {
-  400: [246,254,404,709,611,847,640,229,381,381,472,565,276,423,268,343,604,488,564,606,615,597,602,531,600,601,276,288,568,509,608,506,904,650,627,679,688,569,555,701,703,421,524,619,520,853,707,719,608,719,634,593,591,697,661,944,618,634,561,424,343,423,600,444,470,545,592,541,592,552,341,592,569,239,247,541,238,861,569,569,596,595,365,498,323,570,514,787,518,522,488,413,291,426,637,500,629,740,1000,246,229,404,404,596],
-  650: [246,271,458,687,617,875,655,249,390,390,472,586,297,455,285,367,611,488,573,615,622,606,612,543,614,609,283,300,590,528,630,516,899,684,646,690,701,584,566,707,720,434,536,644,527,873,715,729,620,729,651,608,602,713,678,965,653,665,577,424,367,423,600,458,476,559,611,554,611,565,368,612,585,258,258,570,260,871,585,584,616,615,384,506,332,585,544,796,549,557,510,416,320,425,668,500,642,753,1000,246,249,458,458,601],
+  400: [246,254,404,709,611,847,640,229,381,381,472,565,276,423,268,343,604,488,564,606,615,597,602,531,600,601,276,288,568,509,608,506,904,650,627,679,688,569,555,701,703,421,524,619,520,853,707,719,608,719,634,593,591,697,661,944,618,634,561,424,343,423,600,444,470,545,592,541,592,552,341,592,569,239,247,541,238,861,569,569,596,595,365,498,323,570,514,787,518,522,488,413,291,426,637,500,629,1000,246,229,404,404,596],
+  650: [246,271,458,687,617,875,655,249,390,390,472,586,297,455,285,367,611,488,573,615,622,606,612,543,614,609,283,300,590,528,630,516,899,684,646,690,701,584,566,707,720,434,536,644,527,873,715,729,620,729,651,608,602,713,678,965,653,665,577,424,367,423,600,458,476,559,611,554,611,565,368,612,585,258,258,570,260,871,585,584,616,615,384,506,332,585,544,796,549,557,510,416,320,425,668,500,642,1000,246,249,458,458,601],
 };
 const textWidth = (value, px, weight = 400) => [...String(value)].reduce(
   (sum, ch) => sum + (ADVANCE[weight][GLYPHS.indexOf(ch)] ?? 1100), 0,

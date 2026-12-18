@@ -84,18 +84,15 @@ for (const skillFile of skillFiles) {
   );
   names.push(name);
 
-  try {
-    const readme = await readFile(join(directory, "README.md"), "utf8");
+  const readmePath = join(directory, "README.md");
+  if (existsSync(readmePath)) {
+    const readme = await readFile(readmePath, "utf8");
+    const install = readme.split(/^## Install(?:ation)?\b/im)[1]?.split(/^##? /m)[0];
+    const command = `npx skills@latest add likamrat/skills --skill ${name}`;
     check(
-      !/\bnpx\s+(?:--yes\s+)?skills(?:@|\s)/i.test(readme),
-      `${name} README must link to the root install guide instead of duplicating skills CLI commands`,
+      install?.split(/\r?\n/).some((line) => line.trim() === command),
+      `${name} README must include this command under Install: ${command}`,
     );
-    check(
-      /README\.md#installation-30-second-setup/i.test(readme),
-      `${name} README must link to the root 30-second setup`,
-    );
-  } catch {
-    // A human-facing README is optional for small internal skills.
   }
 
   const packageTest = [

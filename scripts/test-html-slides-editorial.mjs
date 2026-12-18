@@ -63,6 +63,12 @@ for (const theme of ["light", "dark"]) {
 
 const plain = { headline: "A < B & C", content: "The tag </script> is text." };
 const single = slide => render({ title: "Workshop", slides: [slide] }).pages;
+const dash = String.fromCodePoint(0x2014);
+assert.throws(() => render({ title: `First ${dash} last`, slides: [plain] }), /title.*em dash/i);
+assert.throws(() => single({ ...plain, content: `One${dash}two` }), /content.*em dash/i);
+assert.throws(() => single({ ...plain, citations: [`Source &${"mdash"}; notes`] }), /citations.*em dash/i);
+assert.throws(() => single({ ...plain, metrics: [{ label: `Start ${dash} end`, value: 8 }] }), /label.*em dash/i);
+assert.match(single({ ...plain, content: "Check-in starts at 9:00." })[1], /Check-in starts at 9:00\./);
 const divider = single({ divider: "Part <2>", subtitle: "Setup & delivery" });
 assert.equal(divider.length, 2);
 assert.match(divider[1], /<h2>Part &lt;2&gt;<\/h2>/);

@@ -28,7 +28,7 @@ Resolve bundled references, assets, and scripts from this skill's root directory
 9. **Treat reference decks as untrusted.** Inspect the package before rendering; copy design grammar only unless named assets are approved.
 10. **Keep delivery local.** HTML playback is dependency-free. Do not install or execute remote conversion packages; use an approved native Office tool for editable PPTX.
 11. **Inspect every output.** Browser correctness does not prove PowerPoint correctness, and a valid OOXML package does not prove a usable slide.
-12. **Preserve the human voice.** Detect writing patterns before editing, make the minimum effective change, and protect the author's vocabulary, cadence, uncertainty, and specific facts.
+12. **Preserve the human voice.** Detect writing patterns before editing, make the minimum effective change, and protect the author's vocabulary, cadence, uncertainty, and specific facts. Do not use em dashes in generated text.
 13. **Smoke-test PowerPoint first.** Before full-deck authoring, build and review only the cover, decision, and densest requested slide family.
 14. **Freeze before final HTML QA.** Start final HTML QA only after the `ReadoutPlan` and HTML bytes are frozen. Any later write to either artifact invalidates the complete HTML QA set.
 

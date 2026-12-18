@@ -2,7 +2,7 @@
 
 In a copy of [the template](../assets/template.html), replace the JSON between the opening `slide-plan` script tag and its closing tag. The [book cart workshop](../assets/example.json) shows the complete object using invented material. You do not need a separate data file.
 
-Use valid JSON with double quotes and no comments. Encode every literal `<` as `\u003c` before inserting the JSON. Leave `&` as written. The browser treats strings as plain text and does not follow links.
+Use valid JSON with double quotes and no comments. Encode every literal `<` as `\u003c` before inserting the JSON. Leave `&` as written. The browser treats strings as plain text and does not follow links. The template rejects em dashes and identifies the field to rewrite.
 
 | Field | What to supply |
 |---|---|

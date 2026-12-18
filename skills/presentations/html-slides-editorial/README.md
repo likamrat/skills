@@ -24,7 +24,9 @@ I built that design into a reusable template with light and dark themes. The ski
 
 ## Install
 
-Choose `html-slides-editorial` in the [30-second setup](../../../README.md#installation-30-second-setup).
+```bash
+npx skills@latest add likamrat/skills --skill html-slides-editorial
+```
 
 ## Use
 

@@ -58,7 +58,7 @@ A draft can move under `skills/` after its trigger cases, behavior evals, packag
 6. Add behavior evals and near-miss trigger fixtures.
 7. Add the skill path to the root `package.json` `skills` array.
 8. Add the skill to the root README catalog.
-9. Link the skill README to the root [30-second setup](README.md#installation-30-second-setup). Do not duplicate end-user install commands.
+9. Give every skill README an `## Install` section with a copyable `npx skills@latest add likamrat/skills --skill <skill-name>` command. Replace `<skill-name>` with the skill's directory name.
 10. Run `npm run check`.
 
 ## Authoring contract
@@ -75,7 +75,7 @@ A draft can move under `skills/` after its trigger cases, behavior evals, packag
 - Describe what exists and what it does. Do not position a skill as the first, new, or part of a promised catalog.
 - Replace branding metaphors with the actor, evidence, action, control, or consequence they stand for.
 - Keep human-facing documentation direct and free of stock AI language.
-- Expand domain-specific acronyms on first use. Use periods, commas, colons or parentheses instead of em dashes.
+- Expand domain-specific acronyms on first use. Use periods, commas, colons or parentheses instead of em dashes in documentation and generated output.
 
 ## Release checklist
 

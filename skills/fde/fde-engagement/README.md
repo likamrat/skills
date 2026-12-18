@@ -72,7 +72,9 @@ The percentages are a sequencing heuristic, not a word-count formula. The editin
 
 ## Install
 
-Use the repository's canonical [30-second setup](../../../README.md#installation-30-second-setup).
+```bash
+npx skills@latest add likamrat/skills --skill fde-engagement
+```
 
 The installed package must keep `SKILL.md`, `references/`, `assets/`, `scripts/`, and `evals/` together.
 

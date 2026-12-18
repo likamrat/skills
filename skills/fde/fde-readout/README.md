@@ -23,7 +23,9 @@ Use a human-first 25/50/25 editing loop: the FDE supplies rough source notes, th
 
 ## Install
 
-Use the repository's canonical [30-second setup](../../../README.md#installation-30-second-setup) and select `fde-readout`.
+```bash
+npx skills@latest add likamrat/skills --skill fde-readout
+```
 
 Customer-authored sources pass through `scripts/preflight-sources.mjs` before the agent reads them. The manifest reports hashes, line numbers, and rule IDs without echoing source text.
 
