@@ -1,0 +1,12 @@
+{
+  "name": "likamrat-skills",
+  "owner": { "name": "likamrat" },
+  "plugins": [
+    {
+      "name": "html-slides-editorial",
+      "description": "Create offline HTML presentations with charts, architecture diagrams, light and dark themes, and a phone reading view.",
+      "version": "0.1.0",
+      "source": "./skills/presentations/html-slides-editorial"
+    }
+  ]
+}

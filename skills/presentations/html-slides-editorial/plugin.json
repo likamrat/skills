@@ -1,0 +1,7 @@
+{
+  "name": "html-slides-editorial",
+  "description": "Create offline HTML presentations with charts, architecture diagrams, light and dark themes, and a phone reading view.",
+  "version": "0.1.0",
+  "author": { "name": "likamrat" },
+  "license": "MIT"
+}

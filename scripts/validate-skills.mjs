@@ -114,6 +114,23 @@ for (const skillFile of skillFiles) {
 
 check(new Set(names).size === names.length, "skill names must be unique");
 
+const marketplace = JSON.parse(
+  await readFile(join(root, ".github", "plugin", "marketplace.json"), "utf8"),
+);
+const editorialPath = "skills/presentations/html-slides-editorial";
+const editorial = JSON.parse(
+  await readFile(join(root, editorialPath, "plugin.json"), "utf8"),
+);
+check(
+  marketplace.plugins.some((plugin) =>
+    plugin.source === `./${editorialPath}` &&
+    plugin.name === basename(editorialPath) &&
+    plugin.name === editorial.name &&
+    plugin.version === editorial.version
+  ),
+  "The Copilot marketplace must point to the Editorial skill and match its plugin name and version",
+);
+
 const engagementPreflight = await readFile(
   join(root, "skills", "fde", "fde-engagement", "scripts", "preflight-sources.mjs"),
   "utf8",
