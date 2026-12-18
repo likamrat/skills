@@ -52,7 +52,7 @@ Use at most nine components in total, including shared services. Links can run i
 
 ## Chart values
 
-For one series, `chart.data` is an array of objects with a text `label` and a numeric `value`. Use finite numbers without formatting. Order the rows as they should appear.
+For one series, `chart.data` is an array of objects with a text `label` and a numeric `value`. Use finite numbers without formatting. The template adds thousands separators to chart values, totals, scales and data tables. Order the rows as they should appear.
 
 | `type` | Values |
 |---|---|
@@ -83,7 +83,7 @@ Use `null` on a trend to keep an unmeasured interval in place. The line breaks t
 
 ### Pie and donut charts
 
-Use the same data for both. A donut shows the total in the center. **Data** lists the original values and each category's share.
+Use the same data for both. A donut shows the total in the center. A dot outside the circle marks each positive share below 2% without enlarging the slice. **Data** lists the original values and each category's share.
 
 ```json
 {

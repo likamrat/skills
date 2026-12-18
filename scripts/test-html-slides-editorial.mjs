@@ -194,6 +194,11 @@ for (const type of ["bars", "columns"]) {
   } })[1];
   assert.match(cost, />\$14,500<\/text>/);
   assert.match(cost, /West<\/span><strong>\$8,000<\/strong>/);
+  const distance = single({ ...plain, chart: {
+    type, label: "Distance", suffix: "m", data: [{ label: "East", value: 1250.5 }, { label: "West", value: 800 }],
+  } })[1];
+  assert.match(distance, />1,250\.5m<\/text>/);
+  assert.match(distance, /<strong>1,250\.5m<\/strong>/);
   assert.match(single({ ...plain, chart: { ...paired, type, suffix: "%" } })[1], /<strong>60%<\/strong><i style="width:60%"/);
 }
 assert.throws(() => single({ ...plain, chart: { ...paired, prefix: 1 } }), /prefix/);
@@ -219,6 +224,20 @@ for (const type of ["pie", "donut"]) {
     data: [{ label: "Here", value: 100 }, { label: "Away", value: 0 }] } })[1];
   assert.match(full, /<circle class="slice"/);
   assert.doesNotMatch(full, /NaN|Infinity/);
+  const skewed = single({ ...plain, chart: { ...parts, type,
+    data: [{ label: "Maps", value: 1 }, { label: "Stories", value: 9989 },
+      { label: "Music", value: 0 }, { label: "Guides", value: 10 }],
+  } })[1];
+  for (const view of skewed.split('<div class="reading">')) {
+    const dots = [...view.matchAll(/<circle class="slice-marker" cx="([^"]+)" cy="([^"]+)" r="([^"]+)"/g)];
+    assert.equal(dots.length, 2, "Mark tiny positive shares, not zero or the large slice.");
+    const [a, b] = dots;
+    assert.ok(Math.hypot(a[1] - b[1], a[2] - b[2]) > Number(a[3]) + Number(b[3]), "Markers across the seam overlap.");
+    assert.equal(view.includes(">10,000</text>"), type === "donut");
+  }
+  assert.match(skewed, />9,989<\/text>/);
+  assert.match(skewed, /Total: 10,000<\/caption>/);
+  assert.match(skewed, /Stories<\/th><td>9,989<\/td><td>99\.9%<\/td>/);
 }
 const smallPart = single({ ...plain, chart: { type: "donut", label: "Expenses", prefix: "$",
   data: [{ label: "Rent", value: 9999 }, { label: "Postage", value: 1 }],
@@ -335,6 +354,14 @@ for (const type of ["line", "step"]) {
 assert.match(single({ ...plain, chart: { ...trend, min: 0 } })[1], />0%<\/text>/);
 const cold = { type: "line", label: "Temperature", min: -10, max: -2,
   data: [{ label: "Morning", value: -7 }, { label: "Evening", value: -5 }] };
+const elevations = single({ ...plain, chart: { type: "line", label: "Height", suffix: "m", min: 1000, max: 2000,
+  data: [{ label: "A", value: 1250.5 }, { label: "B", value: 1700 }] } })[1];
+for (const view of elevations.split('<div class="reading">')) {
+  assert.match(view, /Scale: 1,000m to 2,000m/);
+  assert.match(view, />2,000m<\/text>/);
+  assert.match(view, />1,250\.5m<\/text>/);
+}
+assert.match(elevations, /<td>1,250\.5m<\/td>/);
 assert.match(single({ ...plain, chart: cold })[1], /Scale: -10 to -2/);
 assert.throws(() => single({ ...plain, chart: { ...cold, min: -7, max: -7 } }), /max/);
 assert.throws(() => single({ ...plain, chart: { ...ranged, min: 71 } }), /min/);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-jqKmDw706e1AIyj7lVdxZ1ytbVkJJ8g7GJVDctHwgOQ=' 'sha256-QcvNaX7b/+DLQ7zjNOvIkSI9MpxflKNIvHyb+asin1Y='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-gsXdK61kdsX4aZE+BofJg+zf1AZHfROyNsEty0c6PGk=' 'sha256-QcvNaX7b/+DLQ7zjNOvIkSI9MpxflKNIvHyb+asin1Y='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -856,7 +856,7 @@ function trendPlot(chart, k, id, width, compact) {
   const px = compact ? 14 : 19, radius = compact ? 3 : 5;
   const top = compact ? 32 : single ? 106 : 137;
   const bottom = compact ? 178 : 355;
-  const format = value => `${value}${suffix}`;
+  const format = value => chartValue(value, "", suffix);
   const axis = [min, max];
   const y = value => bottom - (value - min) / (max - min) * (bottom - top);
   if (min < 0 && max > 0 && Math.min(bottom - y(0), y(0) - top) > px * 1.6) axis.push(0);
@@ -970,7 +970,7 @@ function trendPlot(chart, k, id, width, compact) {
 function trendChart(item, k, path, index) {
   const { label, labels, suffix, series, min, max } = item.chart;
   const w = item.points ? 860 : R - L, left = R - w;
-  const scale = min > 0 || max < 0 ? `Scale: ${min}${suffix} to ${max}${suffix}` : "";
+  const scale = min > 0 || max < 0 ? `Scale: ${chartValue(min, "", suffix)} to ${chartValue(max, "", suffix)}` : "";
   const reserve = scale ? textWidth(scale, 20) + 24 : 0;
   bounded(label, w - 72 - reserve, 25, 650, 1, `${path}.chart.label`);
   const svg = [k.panel(left, 246, w, 424), `<g transform="translate(${left} 246)">`, k.t(32, 48, label, 25, 650)];
@@ -1001,7 +1001,7 @@ function trendChart(item, k, path, index) {
     });
   }
   const rows = labels.map((name, i) => `<tr><th scope="row">${esc(name)}</th>${series.map(line =>
-    `<td>${line.values[i] === null ? "Not recorded" : esc(`${line.values[i]}${suffix}`)}</td>`).join("")}</tr>`).join("");
+    `<td>${line.values[i] === null ? "Not recorded" : esc(chartValue(line.values[i], "", suffix))}</td>`).join("")}</tr>`).join("");
   const headings = series.map(line => `<th scope="col">${esc(line.label)}</th>`).join("");
   const reading = `<figure class="card trend"><figcaption>${esc(label)}</figcaption>${scale ? `<div class="scale">${esc(scale)}</div>` : ""}${legend ? `<div class="legend">${legend}</div>` : ""}
     <svg viewBox="0 0 360 230" aria-hidden="true">${trendPlot(item.chart, k, `small-${index}`, 360, true)}</svg></figure>`
@@ -1010,8 +1010,10 @@ function trendChart(item, k, path, index) {
   return { svg: svg.join(""), reading, textY: 721 };
 }
 
+const chartNumbers = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 17 });
+
 function chartValue(value, prefix, suffix) {
-  const number = prefix ? value.toLocaleString("en-US", { maximumSignificantDigits: 17 }) : String(value);
+  const number = prefix || Math.abs(value) >= 1000 ? chartNumbers.format(value) : String(value);
   return `${prefix}${number}${suffix}`;
 }
 
@@ -1019,7 +1021,11 @@ function partsChart({ type, label, data, total, prefix, suffix }, k, path) {
   const donut = type === "donut", percentages = suffix === "%";
   const colors = ["bar", "column", "accent", "violet", "finish"];
   const totalText = chartValue(Number(total.toPrecision(15)), prefix, suffix);
-  const slices = [], rows = [];
+  const slices = [], rows = [], markers = [];
+  const largest = Math.max(...data.map(row => row.value));
+  const seam = data.findIndex(row => row.value === largest);
+  const needsMarker = value => value > 0 && value / total < .02;
+  const border = data.some(row => needsMarker(row.value)) ? "" : ' stroke="var(--paper)" stroke-width="2"';
   const left = L + 538, right = R - 60;
   const step = Math.min(80, 284 / data.length);
   const radius = donut ? 126 : 98;
@@ -1047,7 +1053,9 @@ function partsChart({ type, label, data, total, prefix, suffix }, k, path) {
     if (row.value > 0) {
       // A complete circle has coincident endpoints, so a single SVG arc would disappear.
       if (ratio === 1) slices.push(`<circle class="slice" r="166" fill="${color}"/>`);
-      else slices.push(`<path class="slice" d="M0 0L${point(start, 166)}A166 166 0 ${ratio > .5 ? 1 : 0} 1 ${point(end, 166)}Z" fill="${color}" stroke="var(--paper)" stroke-width="2"/>`);
+      else slices.push(`<path class="slice" d="M0 0L${point(start, 166)}A166 166 0 ${ratio > .5 ? 1 : 0} 1 ${point(end, 166)}Z" fill="${color}"${border}/>`);
+      // Start after the largest slice so adjacent markers stay together across twelve o'clock.
+      if (needsMarker(row.value)) markers.push({ mid: (start + end) / 2 + (i < seam ? 1 : 0), color });
       const [x, y] = point((start + end) / 2, radius);
       // Keep the label inside the slice, away from the outer edge and donut hole.
       const clearance = Math.min(166 - radius, radius * Math.sin(Math.min(ratio, .5) * Math.PI));
@@ -1063,6 +1071,14 @@ function partsChart({ type, label, data, total, prefix, suffix }, k, path) {
     if (!percentages) svg.push(k.t(right - 142, y + 8, value, 24, 650, "end", "muted"));
     rows.push(`<tr><th scope="row" style="--slice:${color}">${esc(row.label)}</th>${percentages ? "" : `<td>${esc(value)}</td>`}<td>${esc(share)}</td></tr>`);
   });
+  // Separate the dots, never the data. Each leader starts at its slice's true midpoint.
+  let previous = -1;
+  for (const { mid, color } of markers.sort((a, b) => a.mid - b.mid)) {
+    previous = Math.max(mid, previous + .02);
+    const [x, y] = point(previous, 194);
+    slices.push(`<path d="M${point(mid, 166)}L${x} ${y}" stroke="${color}" stroke-width="3"/>`,
+      `<circle class="slice-marker" cx="${x}" cy="${y}" r="8" fill="${color}"/>`);
+  }
   if (donut) {
     const size = Math.min(48, Math.floor(144 / textWidth(totalText, 1, 650)));
     if (size < 18) throw new Error(`Shorten ${path}.chart units or use a pie to fit the total.`);
@@ -1074,7 +1090,8 @@ function partsChart({ type, label, data, total, prefix, suffix }, k, path) {
   const table = `<table class="shares"><caption>${esc(label)} · Total: ${esc(totalText)}</caption>`
     + `<thead><tr><th scope="col">Category</th>${percentages ? "" : '<th scope="col">Value</th>'}<th scope="col">Share</th></tr></thead>`
     + `<tbody>${rows.join("")}</tbody></table>`;
-  const reading = `<figure class="card parts"><figcaption>${esc(label)}</figcaption><svg viewBox="-174 -174 348 348" aria-hidden="true">${plot}</svg>${table}</figure>`;
+  const viewBox = markers.length ? "-206 -206 412 412" : "-174 -174 348 348";
+  const reading = `<figure class="card parts"><figcaption>${esc(label)}</figcaption><svg viewBox="${viewBox}" aria-hidden="true">${plot}</svg>${table}</figure>`;
   return { svg: svg.join(""), reading, textY: 721 };
 }
 

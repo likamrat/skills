@@ -80,6 +80,8 @@ Trace the main path through its destination. Keep each actor's role and authorit
 - Separate observations from explanations. Neither a before-and-after change nor a gap between groups proves what caused it. Report each group's change and the difference in gains. Attribute an effect only when the study design supports it. Leave out unsupported explanations. Label requested hypotheses and say how to check them.
 - State recommendations as proposals. Without a supplied target or benchmark, give the size of a change without calling it large, small, acceptable or easy to fix. Keep any uncertainty that affects the decision in the deck itself.
 
+For a proposed technical fix, walk through what happens if a step fails or its confirmation never arrives. If the fix blocks repeat attempts, explain how to check whether the work finished, retry a confirmed failure and resolve an uncertain outcome without repeating completed work.
+
 For an investment decision, name the work to fund, the first deliverable, and what would justify continuing or stopping. Weigh impact and cost as well as frequency. Describe a benefit in another setting as a possibility, not a promise. Missing evidence means the result is unknown, not that nobody tested it.
 
 Keep the decision date separate from progress reviews. Label proposed thresholds and alternative timelines on the slide. A target derived from a result must use the same measure, baseline and period. If timing changes, recalculate that scenario separately.

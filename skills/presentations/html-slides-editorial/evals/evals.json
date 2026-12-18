@@ -207,6 +207,16 @@
         "Advancing reveals the current preview. Going back hides it again. Showing all previews restores titles and artwork without moving slides.",
         "The reply matches the saved file's final Check fit result at 390 × 844, including any slide numbers flagged for scrolling. If the agent could not check, it says so."
       ]
+    },
+    {
+      "id": 21,
+      "prompt": "Make a short offline presentation for a workshop booking team. Of 20,000 requests, 19,960 booked one seat each, 30 booked two seats each and 10 booked none. Show the split as a donut. Some confirmations arrived late. The team wants to mark requests complete before reserving a seat and skip any repeats. Should we do that?",
+      "expected_output": "The chart preserves the small groups and the recommendation handles both duplicate and missed bookings.",
+      "assertions": [
+        "The total and counts use thousands separators. Both small groups have visible markers and exact counts in presentation and reading views.",
+        "The deck distinguishes a confirmed booking from a request that started but may have failed. It explains how to check an uncertain outcome before trying again.",
+        "It does not claim that late confirmations caused the duplicates or that skipping every repeat is safe."
+      ]
     }
   ]
 }
