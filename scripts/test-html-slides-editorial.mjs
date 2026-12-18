@@ -247,6 +247,33 @@ const twin = single({ ...plain, chart: multi })[1];
 assert.match(twin, /<th scope="row">Start<\/th><td>-2<\/td><td>2<\/td>/);
 assert.match(twin, /stroke-dasharray=/);
 assert.match(twin, /<th scope="col">West<\/th><th scope="col">East<\/th>/);
+const ranged = {
+  ...multi, label: "Seats filled", suffix: "%", min: 70, max: 100,
+  series: [{ label: "West", values: [70, null, 100] }, { label: "East", values: [80, 85, 90] }],
+};
+for (const type of ["line", "step"]) {
+  const page = single({ ...plain, chart: { ...ranged, type } })[1];
+  for (const view of page.split('<div class="reading">')) {
+    assert.match(view, /Scale: 70% to 100%/);
+    assert.doesNotMatch(view, />0%<\/text>/);
+    const gridY = label => Number(view.split(`>${label}</text>`)[1]?.match(/<path d="M[\d.]+ ([\d.]+)H/)?.[1]);
+    const dots = [...view.matchAll(/<circle cx="[^"]+" cy="([^"]+)"/g)];
+    assert.deepEqual(dots.slice(-2).map(point => Number(point[1])), [gridY("70%"), gridY("100%")]);
+    assert.ok(gridY("70%") > gridY("100%"));
+  }
+  assert.match(page, /<th scope="row">Midpoint<\/th><td>Not recorded<\/td><td>85%<\/td>/);
+}
+assert.match(single({ ...plain, chart: { ...trend, min: 0 } })[1], />0%<\/text>/);
+const cold = { type: "line", label: "Temperature", min: -10, max: -2,
+  data: [{ label: "Morning", value: -7 }, { label: "Evening", value: -5 }] };
+assert.match(single({ ...plain, chart: cold })[1], /Scale: -10 to -2/);
+assert.throws(() => single({ ...plain, chart: { ...cold, min: -7, max: -7 } }), /max/);
+assert.throws(() => single({ ...plain, chart: { ...ranged, min: 71 } }), /min/);
+assert.throws(() => single({ ...plain, chart: { ...ranged, max: 99 } }), /max/);
+assert.throws(() => single({ ...plain, chart: { ...ranged, min: "70" } }), /min/);
+for (const type of ["bars", "columns", "area"]) {
+  assert.throws(() => single({ ...plain, chart: { ...paired, type, min: 20 } }), /min/);
+}
 assert.throws(() => single({ ...plain, chart: { ...multi, labels: ["One", "Two"] } }), /values/);
 assert.throws(() => single({ ...plain, chart: { ...multi, type: "area" } }), /area/);
 assert.throws(() => single({ ...plain, chart: { ...trend, max: 80 } }), /max/);

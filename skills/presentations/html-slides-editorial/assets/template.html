@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-yUG5YfJxYKS00XYhXAe/Un25GGHBkfYZN+lRsW0ZtEI=' 'sha256-oaTV7ihr1JQQk6NAMczE8FgWnVHf3QDPZaOzawoVf70='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-ZPMmrrx23pQOUCs+SKsKTRGsnaKID12lanKtVo9SUVk=' 'sha256-oaTV7ihr1JQQk6NAMczE8FgWnVHf3QDPZaOzawoVf70='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -272,6 +272,8 @@ th:first-child{text-align:left}
 }
 @container reader (max-width:500px){
   .reading:has(.trend,.flow,.architecture){padding:16px}
+  .trend:has(.scale){padding-block:10px}
+  .trend:has(.scale)>svg{margin-top:0}
   .reading:has(.trend,.flow,.architecture) h2{margin:10px 0 14px;text-wrap:pretty}
   .trend+.points{display:grid;grid-template-columns:31% 1fr;margin:12px 0;line-height:1.35}
   .trend+.points :is(dt,dd){margin:0;padding:8px 0;border-top:1px solid var(--rule)}
@@ -363,7 +365,8 @@ const trendTypes = ["line", "area", "step"];
 function validateTrend(chart, path) {
   const { type } = chart;
   const multiple = "series" in chart || "labels" in chart;
-  fields(chart, path, ["type", "label", "suffix", "max", ...(multiple ? ["labels", "series"] : ["data", "gradient", "colorLabels"])]);
+  fields(chart, path, ["type", "label", "suffix", "max", ...(type === "area" ? [] : ["min"]),
+    ...(multiple ? ["labels", "series"] : ["data", "gradient", "colorLabels"])]);
   if ("gradient" in chart && chart.gradient !== "red-to-green") {
     throw new Error(`${path}.gradient must be red-to-green or omitted.`);
   }
@@ -399,10 +402,18 @@ function validateTrend(chart, path) {
   });
   if (new Set(lines.map(line => line.label)).size !== lines.length) throw new Error(`${path}: use distinct series labels.`);
   const values = lines.flatMap(line => line.values).filter(Number.isFinite);
-  const min = Math.min(0, ...values), largest = Math.max(0, ...values);
-  const max = "max" in chart ? chart.max : (largest || (min < 0 ? 0 : 1));
-  if (!Number.isFinite(max) || max < largest || max <= min || ("max" in chart && max <= 0) || !Number.isFinite(max - min)) {
+  const smallest = Math.min(...values), largest = Math.max(...values);
+  const min = "min" in chart ? chart.min : Math.min(0, smallest);
+  if (!Number.isFinite(min) || min > smallest) {
+    throw new Error(`${path}.min must be a finite number at or below the lowest reading.`);
+  }
+  const upper = Math.max(0, largest);
+  const max = "max" in chart ? chart.max : (upper === min ? upper + 1 : upper);
+  if (!Number.isFinite(max) || max < largest || max <= min || !Number.isFinite(max - min)) {
     throw new Error(`${path}.max must cover all values on a finite scale.`);
+  }
+  if ("max" in chart && !("min" in chart) && max <= 0) {
+    throw new Error(`${path}.max must be positive unless you also set min.`);
   }
   return { type, label, suffix, labels, series: lines, min, max, gradient: chart.gradient, colorLabels: chart.colorLabels };
 }
@@ -884,10 +895,13 @@ function trendPlot(chart, k, id, width, compact) {
 }
 
 function trendChart(item, k, path, index) {
-  const { label, labels, suffix, series } = item.chart;
+  const { label, labels, suffix, series, min, max } = item.chart;
   const w = item.points ? 860 : R - L, left = R - w;
-  bounded(label, w - 72, 25, 650, 1, `${path}.chart.label`);
+  const scale = min > 0 || max < 0 ? `Scale: ${min}${suffix} to ${max}${suffix}` : "";
+  const reserve = scale ? textWidth(scale, 20) + 24 : 0;
+  bounded(label, w - 72 - reserve, 25, 650, 1, `${path}.chart.label`);
   const svg = [k.panel(left, 246, w, 424), `<g transform="translate(${left} 246)">`, k.t(32, 48, label, 25, 650)];
+  if (scale) svg.push(k.t(w - 32, 48, scale, 20, 400, "end", "muted"));
   let legend = "", notes = "";
   if (series.length > 1) {
     let at = 32;
@@ -916,7 +930,7 @@ function trendChart(item, k, path, index) {
   const rows = labels.map((name, i) => `<tr><th scope="row">${esc(name)}</th>${series.map(line =>
     `<td>${line.values[i] === null ? "Not recorded" : esc(`${line.values[i]}${suffix}`)}</td>`).join("")}</tr>`).join("");
   const headings = series.map(line => `<th scope="col">${esc(line.label)}</th>`).join("");
-  const reading = `<figure class="card trend"><figcaption>${esc(label)}</figcaption>${legend ? `<div class="legend">${legend}</div>` : ""}
+  const reading = `<figure class="card trend"><figcaption>${esc(label)}</figcaption>${scale ? `<div class="scale">${esc(scale)}</div>` : ""}${legend ? `<div class="legend">${legend}</div>` : ""}
     <svg viewBox="0 0 360 230" aria-hidden="true">${trendPlot(item.chart, k, `small-${index}`, 360, true)}</svg></figure>`
     + (notes ? `<dl class="points">${notes}</dl>` : "")
     + `<table hidden><caption>${esc(label)}</caption><thead><tr><th scope="col">Interval</th>${headings}</tr></thead><tbody>${rows}</tbody></table>`;

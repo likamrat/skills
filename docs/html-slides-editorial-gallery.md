@@ -2,10 +2,10 @@
 
 [Back to the Editorial README](../skills/presentations/html-slides-editorial/README.md)
 
-- [Diagrams and processes](#diagrams-and-processes)
-- [Charts and numbers](#charts-and-numbers)
-- [Story and structure](#story-and-structure)
-- [Presenting and sharing](#presenting-and-sharing)
+1. [Diagrams and processes](#diagrams-and-processes)
+2. [Charts and numbers](#charts-and-numbers)
+3. [Story and structure](#story-and-structure)
+4. [Presenting and sharing](#presenting-and-sharing)
 
 ## Diagrams and processes
 
@@ -20,6 +20,8 @@
 | Shaded line with notes | Multiple lines |
 |:---:|:---:|
 | [![Foot traffic peaks at noon, with notes beside the plot and a source below.](images/html-slides-editorial/area.png)](images/html-slides-editorial/area.png?raw=true) | [![Three lines compare loans by location with different markers and stroke patterns.](images/html-slides-editorial/multi.png)](images/html-slides-editorial/multi.png?raw=true) |
+| **Full scale: 0% to 100%** | **Same readings: 85% to 100%** |
+| [![The park and square both filled at least 87% of their seats on all four visits.](images/html-slides-editorial/scale-full.png)](images/html-slides-editorial/scale-full.png?raw=true) | [![The narrower scale shows both rates falling by two percentage points on the third visit.](images/html-slides-editorial/scale-detail.png)](images/html-slides-editorial/scale-detail.png?raw=true) |
 | **Line with a missing reading** | **Stepped line** |
 | [![Seat occupancy over twelve trips, with a gap where nobody recorded attendance.](images/html-slides-editorial/line.png)](images/html-slides-editorial/line.png?raw=true) | [![Available seats hold steady between hourly updates.](images/html-slides-editorial/step.png)](images/html-slides-editorial/step.png?raw=true) |
 | **Progress with highlighted endpoints** | **Progress with colored numbers** |

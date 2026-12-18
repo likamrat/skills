@@ -26,7 +26,9 @@ If a short talk spills onto a continuation slide, look for repetition first. Pre
 | How do trends compare? | Two or three lines | Use the same intervals, units and scale. Distinguish series by name, stroke and marker. |
 | How did different measures move? | Metric cards | Give each value its own label and unit. Do not put unlike quantities on a shared scale. |
 
-Use a zero baseline. For shares of a whole expressed as percentages, set `chart.max` to `100`. This does not apply to growth rates. Use the same upper bound on charts that readers should compare directly. A missing observation is not zero. Never derive absolute values from a change alone.
+Keep zero as the baseline for bars, columns and areas. For shares of a whole, set `chart.max` to `100`. This does not apply to growth rates. A missing observation is not zero. Never derive absolute values from a change alone.
+
+For lines and steps, start with a scale that includes zero. If the readings crowd together, choose round [bounds](input.md#chart-scale) that leave space around the data. Use the same range across comparable charts. Keep the full scale when the audience needs to judge how much of the whole each value represents.
 
 ## Pair the trend with its meaning
 

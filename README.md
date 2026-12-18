@@ -3,7 +3,7 @@
 [![skills.sh installs](https://skills.sh/b/likamrat/skills?label=installs&style=flat-square&v=2)](https://skills.sh/likamrat/skills)
 [![Validate skills](https://github.com/likamrat/skills/actions/workflows/validate-skills.yml/badge.svg?branch=main)](https://github.com/likamrat/skills/actions/workflows/validate-skills.yml)
 
-I turn tasks from my day-to-day work into [Agent Skills](https://agentskills.io/specification.md) and share them here for the community to use and adapt.
+I turn tasks from my day-to-day work into [Agent Skills](https://agentskills.io/specification.md) for the community to use and adapt.
 
 ## Skills
 
@@ -15,7 +15,14 @@ I turn tasks from my day-to-day work into [Agent Skills](https://agentskills.io/
 
 ## Installation (30-second setup)
 
-Run the command for the skill you want. The [installer](https://github.com/vercel-labs/skills) detects supported agents and asks where to install it.
+Choose your skills and agents in the [installer](https://github.com/vercel-labs/skills).
+
+```bash
+npx skills@latest add likamrat/skills
+```
+
+<details>
+<summary>Individual skills and updates</summary>
 
 ```bash
 npx skills@latest add likamrat/skills --skill fde-engagement
@@ -28,16 +35,6 @@ npx skills@latest add likamrat/skills --skill fde-readout
 ```bash
 npx skills@latest add likamrat/skills --skill html-slides-editorial
 ```
-
-Example prompt for `fde-engagement`:
-
-```text
-Use fde-engagement to help us decide whether to automate our weekly reports.
-What should we measure before we start building?
-```
-
-<details>
-<summary>More install options and updates</summary>
 
 ```bash
 # List available skills
@@ -71,6 +68,10 @@ npx skills@latest update --project -y
 
 </details>
 
+## Make them yours
+
+Set your preferred slide theme or report format in your project's `AGENTS.md` or `CLAUDE.md` so skill updates won't overwrite your preferences.
+
 ## Contributing
 
 Automated checks cover packaging and installation. [Fresh-session tests](docs/skill-evolution.md) assess how agents use a skill, and the [FDE evaluator](evals/fde-e2e/README.md) grades recorded outcomes.
@@ -81,4 +82,5 @@ Matt Pocock's [Skills for Real Engineers](https://github.com/mattpocock/skills) 
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+- [MIT](LICENSE)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)

@@ -10,7 +10,7 @@ Turn your notes into a single HTML presentation that works offline. Present in w
 | **Connected steps** | **Progress with colored numbers** |
 | [![Four steps take a book from selection to checkout.](../../../docs/images/html-slides-editorial/flow.png)](../../../docs/images/html-slides-editorial/flow.png?raw=true) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png?raw=true) |
 
-[All 26 examples](../../../docs/html-slides-editorial-gallery.md)
+[All 28 examples](../../../docs/html-slides-editorial-gallery.md)
 
 ## Install
 

@@ -59,7 +59,7 @@ Match the visual to the comparison. Read [the layout guide](references/layouts.m
 
 Review adjacent slides together. If several repeat the same cards, combine related measures, use a chart for a direct comparison, or drop the visual. Keep a repeated layout only when it helps the audience compare like with like.
 
-For a trend, use `points` only for insights the headline and plot do not already show. Prefer two short notes. Use `content` for a qualification that affects interpretation. Keep missing intervals as `null`. Move supporting detail to an appendix only when the main talk stands on its own.
+For a trend, use `points` only for insights the headline and plot do not already show. Prefer two short notes. Keep missing intervals as `null`. If a zero baseline hides differences between lines, use a [labeled range](references/input.md#chart-scale) and state the size of the change in words. Keep essential caveats on the slide, even if the method goes in an appendix.
 
 When the user wants to show progress from a worse starting point to a better outcome, set `chart.gradient` to `red-to-green` on a single trend. Set `chart.colorLabels` to `true` if the numbers should follow the gradient too. Color follows the sequence, not the height of each point. Keep the default palette when the direction of improvement is unclear.
 
@@ -68,12 +68,13 @@ Trace the main path through its destination. Show known supporting systems in `a
 ## Check what the material supports
 
 - Trace each factual statement to supplied material or a calculation. Keep units, denominators and citations with the relevant claim. Distinguish a percentage change from a percentage-point difference. Never invent a baseline, quote, measurement or citation.
+- Check each claim about a lead or gap against both series. Subtract in the same order at each interval, then compare consecutive differences before rounding. Both readings can fall while the lead stays the same.
 - Separate observations from explanations. A change does not establish its cause, impact on an unmeasured outcome, or whether a remedy will work. Leave out unsupported explanations. If the user asks for hypotheses, label them on the slide and say how to check them.
 - State recommendations as proposals. Without a supplied target or benchmark, give the size of a change without calling it large, small, acceptable or easy to fix. Keep any uncertainty that affects the decision in the deck itself.
 
 For an investment decision, name the work to fund, the first deliverable, and what would justify continuing or stopping. Weigh impact and cost as well as frequency. Describe a benefit in another setting as a possibility, not a promise. Missing evidence means the result is unknown, not that nobody tested it.
 
-Separate elapsed time, paid work and spending. For a savings estimate, show the volume, labor per unit, rate, costs that would actually fall and added expenses. If inputs are missing, state what to measure and how. A break-even calculation gives a condition, not proof of savings.
+Separate elapsed time, paid work and spending. For labor savings, check volume, paid time per unit, rates and which expenses would fall. If costs are missing, name the items included in the subtotal on the slide and in the summary. Do not label it net savings. State the assumptions behind payback estimates and what would need to change to break even.
 
 ## Make the presentation
 
