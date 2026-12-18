@@ -16,7 +16,15 @@ Use them, challenge them, and adapt them to your work. Keep the person making th
 
 ## Installation (30-second setup)
 
-Install a named skill with the open [`skills`](https://github.com/vercel-labs/skills) CLI. This example installs `fde-engagement`:
+Choose a skill and run its command with the open [`skills`](https://github.com/vercel-labs/skills) command-line interface (CLI).
+
+For [HTML Slides: Editorial](#presentations):
+
+```bash
+npx skills@latest add likamrat/skills --skill html-slides-editorial
+```
+
+For customer discovery and delivery:
 
 ```bash
 npx skills@latest add likamrat/skills --skill fde-engagement
@@ -24,7 +32,7 @@ npx skills@latest add likamrat/skills --skill fde-engagement
 
 The installer detects your supported agents and asks where to install the skill.
 
-For a non-interactive GitHub Copilot project install:
+For a non-interactive GitHub Copilot project install of `fde-engagement`:
 
 ```bash
 npx skills@latest add likamrat/skills --skill fde-engagement --agent github-copilot -y
@@ -75,6 +83,21 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 | Skill | Use it for |
 |---|---|
 | [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn an outline, lesson, story, or report into an offline HTML presentation in the Editorial theme |
+
+**HTML Slides: Editorial** puts the slides, charts, fonts, and controls in one file. Open it in a browser with JavaScript enabled. You can present offline, switch between light and dark, or read the same deck on a phone. On trend slides, select **Data** to check the exact values and see which readings are missing.
+
+![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)
+
+Try this after [installing the skill](#installation-30-second-setup):
+
+```text
+Use html-slides-editorial to make a short, dark deck for our workshop team.
+Attendance over five weekly sessions was 12, 18, 15, 24, and 28.
+Show the trend and end by asking how many seats to set up next time.
+Save it as one HTML file I can open offline.
+```
+
+To try it without installing the skill, download [the standalone template](skills/presentations/html-slides-editorial/assets/template.html) and open it locally. It includes a fictional book cart workshop. The [layout guide](skills/presentations/html-slides-editorial/references/layouts.md) explains when to use a single number, a comparison, or a trend.
 
 ## How skills are tested
 
