@@ -8,11 +8,13 @@ import {
   rm,
   writeFile,
 } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+const skills = manifest.skills.map((path) => basename(path));
 const cli = "npx";
 const version = process.env.SKILLS_SMOKE_VERSION ?? "1.5.22";
 const source = process.env.SKILLS_SMOKE_SOURCE ?? root;
@@ -62,12 +64,11 @@ try {
   const list = run(["add", source, "--list"]);
   check(list.status === 0, `source discovery failed:\n${list.output}`);
   check(
-    list.output.includes("fde-engagement") &&
-      list.output.includes("fde-readout"),
-    "source discovery did not list both skills",
+    skills.every((skill) => list.output.includes(skill)),
+    "source discovery did not list all registered skills",
   );
 
-  for (const skill of ["fde-engagement", "fde-readout"]) {
+  for (const skill of skills) {
     const cwd = await project(`install-${skill}`);
     const install = run(
       [
@@ -85,22 +86,19 @@ try {
       install.status === 0,
       `${skill} project install failed:\n${install.output}`,
     );
+    const installed = join(cwd, ".agents", "skills", skill);
     try {
-      await access(join(cwd, ".agents", "skills", skill, "SKILL.md"));
-      await access(
-        join(
-          cwd,
-          ".agents",
-          "skills",
-          skill,
-          "scripts",
-          "preflight-sources.mjs",
-        ),
-      );
-    } catch {
-      failures.push(
-        `${skill} project install is missing SKILL.md or source preflight`,
-      );
+      await access(join(installed, "SKILL.md"));
+      if (skill === "html-slides-editorial") {
+        const result = spawnSync(process.execPath, [
+          join(root, "scripts", "test-html-slides-editorial.mjs"), installed,
+        ], { cwd, encoding: "utf8" });
+        check(result.status === 0, `installed ${skill} failed: ${result.stderr}`);
+      } else {
+        await access(join(installed, "scripts", "preflight-sources.mjs"));
+      }
+    } catch (error) {
+      failures.push(`${skill} project install check failed: ${error.message}`);
     }
     if (skill === "fde-readout") {
       try {
@@ -184,7 +182,7 @@ try {
     { cwd: wildcardCwd },
   );
   check(wildcard.status === 0, `wildcard install failed:\n${wildcard.output}`);
-  for (const skill of ["fde-engagement", "fde-readout"]) {
+  for (const skill of skills) {
     try {
       await access(
         join(wildcardCwd, ".agents", "skills", skill, "SKILL.md"),

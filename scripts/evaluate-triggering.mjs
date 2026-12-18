@@ -46,10 +46,14 @@ if (
   process.exit(2);
 }
 
-const skillRoot = join(root, "skills", "fde", skillName);
 const registeredSkillRoots = (manifest.skills ?? []).map((path) =>
   resolve(root, path),
 );
+const skillRoot = registeredSkillRoots.find((path) => basename(path) === skillName);
+if (!skillRoot) {
+  console.error(`Unknown skill: ${skillName}`);
+  process.exit(2);
+}
 const triggerPath = join(skillRoot, "evals", "trigger-cases.json");
 const triggers = JSON.parse(await readFile(triggerPath, "utf8"));
 const allCases = [

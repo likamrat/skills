@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
-import { access, readFile, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { readFile, readdir } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -83,23 +84,22 @@ for (const skillFile of skillFiles) {
   );
   names.push(name);
 
-  try {
-    const readme = await readFile(join(directory, "README.md"), "utf8");
+  const readmePath = join(directory, "README.md");
+  if (existsSync(readmePath)) {
+    const readme = await readFile(readmePath, "utf8");
+    const install = readme.split(/^## Install(?:ation)?\b/im)[1]?.split(/^##? /m)[0];
+    const command = `npx skills@latest add likamrat/skills --skill ${name}`;
     check(
-      !/\bnpx\s+(?:--yes\s+)?skills(?:@|\s)/i.test(readme),
-      `${name} README must link to the root install guide instead of duplicating skills CLI commands`,
+      install?.split(/\r?\n/).some((line) => line.trim() === command),
+      `${name} README must include this command under Install: ${command}`,
     );
-    check(
-      /README\.md#installation-30-second-setup/i.test(readme),
-      `${name} README must link to the root 30-second setup`,
-    );
-  } catch {
-    // A human-facing README is optional for small internal skills.
   }
 
-  const packageTest = join(directory, "scripts", "test-package.mjs");
-  try {
-    await access(packageTest);
+  const packageTest = [
+    join(directory, "scripts", "test-package.mjs"),
+    join(root, "scripts", `test-${basename(directory)}.mjs`),
+  ].find(existsSync);
+  if (packageTest) {
     const result = spawnSync(process.execPath, [packageTest], {
       cwd: root,
       encoding: "utf8",
@@ -109,8 +109,6 @@ for (const skillFile of skillFiles) {
         `${name} package tests failed:\n${result.stdout}${result.stderr}`,
       );
     }
-  } catch {
-    // Per-skill package tests are optional for small, instruction-only skills.
   }
 }
 

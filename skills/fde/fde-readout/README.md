@@ -2,7 +2,7 @@
 
 Create evidence-bound customer, technical-handoff, and leadership readouts as interactive HTML, editable PowerPoint, or both.
 
-The skill uses one validated `ReadoutPlan` for content, evidence, slide structure, speaker notes, brand, and delivery requirements. HTML and PPTX render the same narrative from one plan.
+One validated `ReadoutPlan` keeps the figures, recommendations and speaker notes consistent across HTML and PowerPoint. It also defines the evidence, slide structure, branding and delivery requirements. Review each format separately for layout and file integrity.
 
 The plan may use approved branding or an explicitly authorized unbranded neutral original design. Unbranded readouts keep an empty wordmark and do not fabricate a logo, pseudo-brand, or reusable identity.
 
@@ -23,7 +23,9 @@ Use a human-first 25/50/25 editing loop: the FDE supplies rough source notes, th
 
 ## Install
 
-Use the repository's canonical [30-second setup](../../../README.md#installation-30-second-setup) and select `fde-readout`.
+```bash
+npx skills@latest add likamrat/skills --skill fde-readout
+```
 
 Customer-authored sources pass through `scripts/preflight-sources.mjs` before the agent reads them. The manifest reports hashes, line numbers, and rule IDs without echoing source text.
 
