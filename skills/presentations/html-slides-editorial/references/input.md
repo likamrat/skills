@@ -75,6 +75,12 @@ For two or three lines, replace `data` with `labels` and `series` on a `line` or
 
 Use `null` on a trend to keep an unmeasured interval in place. The line breaks there. Each series needs at least two measured values. An optional `suffix` on the chart appends a unit such as `%` to each reading without converting it.
 
+### Progress colors
+
+For a single `line`, `area` or `step` chart, add `"gradient": "red-to-green"` to the chart object. The line and markers change from red through amber to green between the first and last measured points. A shaded area follows the same colors and fades toward zero.
+
+The first and last numbers appear larger and match the ends of the line. Intermediate numbers stay neutral unless you add `"colorLabels": true` alongside `gradient`. Missing intervals leave gaps without restarting the colors. Neither setting changes the numbers or scale.
+
 The scale includes zero and all measured values. Optional `max` sets a positive upper bound at least as large as the highest value. For percentages of a whole, supply values on a zero to 100 scale and set `max` to `100`. **Data** opens a table of all trend values. Press Escape to return to the slide.
 
 Omit unused fields. Empty text, unknown fields, unsupported chart types, and labels that do not fit produce an error in the browser. Correct the named field in the copy and refresh.

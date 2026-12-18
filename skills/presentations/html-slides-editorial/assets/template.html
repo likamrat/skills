@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-3Gb3h+Umu/l/sd0NlgWTQZvPcwgVVa3PwP0fM9jqYM0=' 'sha256-mEop2lvfLVPZeHPY+J4hxfEJb8nquj3sZZjbqMdDQgY='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-8dfeuz7CXZRU5wxMEqcVG/89QYT342WLdN9pgzHN5JI=' 'sha256-mEop2lvfLVPZeHPY+J4hxfEJb8nquj3sZZjbqMdDQgY='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -155,8 +155,10 @@
 [hidden]{display:none!important}
 main[role=alert],noscript{display:block;max-width:42rem;margin:10vh auto;padding:2rem;line-height:1.5;overflow-wrap:anywhere}
 html{--page:#f4f5f9;--paper:#fff;--canvas:#eceef5;--ink:#222635;--muted:#515767;--rule:#cdd2df;--accent:#8f2966;--bar:#086d7c;--column:#a14d16;
+  --start:#bd2f32;--warm:#b24a08;--middle:#926100;--finish:#247534;
   background:var(--canvas);color:var(--ink);color-scheme:light;font-family:"Asta Sans",system-ui,sans-serif}
-html[data-theme=dark]{--page:#111215;--paper:#16171b;--canvas:#24262c;--ink:#f2f3f5;--muted:#a2a7b2;--rule:#3b3c40;--accent:#d97cb4;--bar:#48bfd2;--column:#f2a262;color-scheme:dark}
+html[data-theme=dark]{--page:#111215;--paper:#16171b;--canvas:#24262c;--ink:#f2f3f5;--muted:#a2a7b2;--rule:#3b3c40;--accent:#d97cb4;--bar:#48bfd2;--column:#f2a262;
+  --start:#ff605c;--warm:#ff973b;--middle:#e8b431;--finish:#60c65b;color-scheme:dark}
 body{margin:0}
 main{display:grid;gap:36px;justify-items:center;padding:28px 0 96px}
 .frame{width:min(96vw,calc((100vh - 124px) * 16 / 9));aspect-ratio:16/9;border-radius:14px;background:var(--page);box-shadow:0 0 0 1px var(--rule);scroll-margin-top:28px}
@@ -344,7 +346,13 @@ const trendTypes = ["line", "area", "step"];
 function validateTrend(chart, path) {
   const { type } = chart;
   const multiple = "series" in chart || "labels" in chart;
-  fields(chart, path, ["type", "label", "suffix", "max", ...(multiple ? ["labels", "series"] : ["data"])]);
+  fields(chart, path, ["type", "label", "suffix", "max", ...(multiple ? ["labels", "series"] : ["data", "gradient", "colorLabels"])]);
+  if ("gradient" in chart && chart.gradient !== "red-to-green") {
+    throw new Error(`${path}.gradient must be red-to-green or omitted.`);
+  }
+  if ("colorLabels" in chart && (!chart.gradient || typeof chart.colorLabels !== "boolean")) {
+    throw new Error(`${path}.colorLabels requires a gradient and a boolean value.`);
+  }
   const label = text(chart.label, `${path}.label`);
   const suffix = "suffix" in chart ? text(chart.suffix, `${path}.suffix`) : "";
   const labels = list(multiple ? chart.labels : chart.data, `${path}.${multiple ? "labels" : "data"}`, 12)
@@ -379,7 +387,7 @@ function validateTrend(chart, path) {
   if (!Number.isFinite(max) || max < largest || max <= min || ("max" in chart && max <= 0) || !Number.isFinite(max - min)) {
     throw new Error(`${path}.max must cover all values on a finite scale.`);
   }
-  return { type, label, suffix, labels, series: lines, min, max };
+  return { type, label, suffix, labels, series: lines, min, max, gradient: chart.gradient, colorLabels: chart.colorLabels };
 }
 
 function validateChart(value, path) {
@@ -567,7 +575,7 @@ function kit() {
     return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`;
   };
   const t = (x, y, value, px, weight = 400, anchor = "start", color = "ink") =>
-    `<text x="${x}" y="${y}" font-size="${px}" font-weight="${weight}" text-anchor="${anchor}" fill="var(--${color})">${esc(value)}</text>`;
+    `<text x="${x}" y="${y}" font-size="${px}" font-weight="${weight}" text-anchor="${anchor}" fill="${color.startsWith("url(#") ? color : `var(--${color})`}">${esc(value)}</text>`;
   const panel = (x, y, w, h) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="var(--paper)" stroke="var(--rule)" stroke-width="1.25"/>`;
   const caps = (x, y, value) =>
@@ -740,7 +748,7 @@ function lineKey(i, x, y) {
 }
 
 function trendPlot(chart, k, id, width, compact) {
-  const { labels, series, type, suffix, min, max } = chart;
+  const { labels, series, type, suffix, min, max, gradient, colorLabels } = chart;
   const single = series.length === 1;
   const px = compact ? 14 : 19, radius = compact ? 3 : 5;
   const top = compact ? 32 : single ? 106 : 137;
@@ -756,7 +764,23 @@ function trendPlot(chart, k, id, width, compact) {
   const step = (right - left) / (labels.length - 1);
   const x = i => left + step * i;
   const svg = [];
-  if (type === "area") {
+  if (gradient) {
+    // Anchor the ramp to the first and last observations, not the value range or each separate run.
+    const values = series[0].values;
+    const start = x(values.findIndex(Number.isFinite)), end = x(values.findLastIndex(Number.isFinite));
+    svg.push(`<defs>
+      <linearGradient id="${id}-stroke" gradientUnits="userSpaceOnUse" x1="${start}" x2="${end}">
+        <stop stop-color="var(--start)"/><stop offset=".42" stop-color="var(--warm)"/>
+        <stop offset=".72" stop-color="var(--middle)"/><stop offset="1" stop-color="var(--finish)"/>
+      </linearGradient>
+      ${type === "area" ? `<linearGradient id="${id}-fade" x2="0" y2="1">
+        <stop stop-color="white" stop-opacity=".21"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="${id}-mask" maskUnits="userSpaceOnUse" x="0" y="${top}" width="${width}" height="${bottom - top}">
+        <rect y="${top}" width="${width}" height="${bottom - top}" fill="url(#${id}-fade)"/>
+      </mask>` : ""}
+    </defs>`);
+  } else if (type === "area") {
     svg.push(`<defs>
       <linearGradient id="${id}-stroke" gradientUnits="userSpaceOnUse" x1="${left}" x2="${right}">
         <stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--bar)"/>
@@ -791,12 +815,13 @@ function trendPlot(chart, k, id, width, compact) {
   }
   series.forEach(({ values }, s) => {
     const color = lineColors[s];
-    const stroke = type === "area" ? `url(#${id}-stroke)` : `var(--${color})`;
+    const stroke = gradient || type === "area" ? `url(#${id}-stroke)` : `var(--${color})`;
     const observed = values.map((v, i) => v === null ? -1 : i).filter(i => i >= 0);
-    const labelSize = compact ? 15 : 21;
-    const widest = Math.max(...observed.map(i => textWidth(format(values[i]), labelSize, 650)));
+    const size = edge => (compact ? 15 : 21) + (gradient && edge ? (compact ? 2 : 5) : 0);
+    const widest = Math.max(...observed.map(i => textWidth(format(values[i]), size(i === observed[0] || i === observed.at(-1)), 650)));
     const showAll = widest + 10 <= step;
     const endsFit = (observed.at(-1) - observed[0]) * step >= widest + 8;
+    const stride = Math.ceil((widest + 10) / step);
     // Each run ends at the last measured point before a gap. Never interpolate a missing value.
     for (let i = 0; i < values.length; i++) {
       if (values[i] === null) continue;
@@ -807,14 +832,19 @@ function trendPlot(chart, k, id, width, compact) {
         d += type === "step" ? `H${x(i)}V${y(values[i])}` : `L${x(i)} ${y(values[i])}`;
       }
       if (first === i) continue;
-      if (type === "area") svg.push(`<path class="wash" d="${d}V${bottom}H${x(first)}Z" fill="url(#${id})"/>`);
+      if (type === "area") {
+        const fill = gradient ? `fill="${stroke}" mask="url(#${id}-mask)"` : `fill="url(#${id})"`;
+        svg.push(`<path class="wash" d="${d}V${bottom}H${x(first)}Z" ${fill}/>`);
+      }
       svg.push(`<path class="trace" d="${d}" fill="none" stroke="${stroke}" stroke-width="${compact ? 2.5 : 4}" stroke-linejoin="round" stroke-dasharray="${lineDashes[s] || "none"}"/>`);
     }
     for (const i of observed) {
       const edge = i === observed[0] || i === observed.at(-1);
       const cy = y(values[i]);
       svg.push(marker(s, x(i), cy, radius + (edge ? 2 : 0), edge, stroke));
-      if (!single || !(showAll || (edge && endsFit))) continue;
+      const spaced = gradient && (i - observed[0]) % stride === 0 && observed.at(-1) - i >= stride;
+      if (!single || !(showAll || (edge ? endsFit : spaced))) continue;
+      const labelSize = size(edge);
       const value = format(values[i]);
       const half = textWidth(value, labelSize, 650) / 2;
       const previous = values[i - 1], next = values[i + 1];
@@ -824,9 +854,11 @@ function trendPlot(chart, k, id, width, compact) {
         && bottom - cy > labelSize * 1.7;
       const shift = type === "step" && down && !below ? half + radius + 3 : 0;
       const cx = Math.min(width - half - 4, Math.max(left + half - px / 2, x(i) + shift));
-      const ink = type === "area" && i === observed[0] ? "accent" : color;
+      const ink = gradient ? (i === observed[0] ? "start" : "finish")
+        : type === "area" && i === observed[0] ? "accent" : color;
+      const interior = gradient ? (colorLabels ? stroke : "muted") : "ink";
       svg.push(`<g class="point-label">${k.t(cx, cy + (below ? labelSize * 1.55 : -radius - 10),
-        value, labelSize, 650, "middle", edge ? ink : "ink")}</g>`);
+        value, labelSize, 650, "middle", edge ? ink : interior)}</g>`);
     }
   });
   return svg.join("");

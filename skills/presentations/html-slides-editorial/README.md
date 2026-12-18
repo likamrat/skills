@@ -19,6 +19,8 @@ Select any thumbnail to see it at full size. All examples use the same template 
 | Line with a missing reading | Stepped line |
 |:---:|:---:|
 | [![Seat occupancy over twelve trips, with a gap where nobody recorded attendance.](../../../docs/images/html-slides-editorial/line.png)](../../../docs/images/html-slides-editorial/line.png) | [![Available seats hold steady between hourly updates.](../../../docs/images/html-slides-editorial/step.png)](../../../docs/images/html-slides-editorial/step.png) |
+| **Progress with highlighted endpoints** | **Progress with colored numbers** |
+| [![The shaded line moves from red through amber to green. Only the first and last numbers use color.](../../../docs/images/html-slides-editorial/progress.png)](../../../docs/images/html-slides-editorial/progress.png) | [![The numbers follow the red-to-green gradient along the line, including at a temporary dip.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png) |
 | **Horizontal bars** | **Columns** |
 | [![Book counts by category, ordered from largest to smallest.](../../../docs/images/html-slides-editorial/bars.png)](../../../docs/images/html-slides-editorial/bars.png) | [![Four columns show how long the cart stays at each stop.](../../../docs/images/html-slides-editorial/columns.png)](../../../docs/images/html-slides-editorial/columns.png) |
 | **Two-value comparison** | **Exact chart data** |
@@ -58,6 +60,8 @@ Open with a scene from the park and finish with a question for the group.
 ```
 
 The agent copies the template and fills in the [slide plan](references/input.md). The browser checks the plan, lays out the slides and draws the charts. Long passages continue on another slide.
+
+To highlight improvement, ask for a [red-to-green trend](references/input.md#progress-colors). Choose whether to color just the first and last numbers or every visible reading.
 
 ## Example
 

@@ -195,6 +195,44 @@ const multi = {
   type: "line", label: "Net change", labels: ["Start", "Midpoint", "End"],
   series: [{ label: "West", values: [-2, 0, 3] }, { label: "East", values: [2, 0, -1] }],
 };
+const progress = {
+  ...trend, gradient: "red-to-green",
+  data: [null, 35, 80, 55, null, 70, 75, null].map((value, i) => ({ label: `Trip ${i + 1}`, value })),
+};
+for (const type of ["line", "step", "area"]) {
+  const page = single({ ...plain, chart: { ...progress, type } })[1];
+  const [desktop, phone] = page.split('<div class="reading">');
+  for (const plot of [desktop, phone]) {
+    const gradient = plot.match(/<linearGradient id="([^"]+-stroke)" gradientUnits="userSpaceOnUse" x1="([^"]+)" x2="([^"]+)">([\s\S]*?)<\/linearGradient>/);
+    assert.ok(gradient);
+    const [, id, start, end, stops] = gradient;
+    const dots = [...plot.matchAll(/<circle cx="([^"]+)"/g)];
+    assert.equal(start, dots[0][1]);
+    assert.equal(end, dots.at(-1)[1]);
+    assert.match(stops, /--start.*--middle.*--finish/s);
+    const traces = plot.match(/<path class="trace"[^>]+>/g);
+    assert.equal(traces.length, 2);
+    assert.ok(traces.every(line => line.includes(`stroke="url(#${id})"`)));
+    assert.match(plot, /fill="var\(--start\)">35%<\/text>/);
+    assert.match(plot, /fill="var\(--finish\)">75%<\/text>/);
+    if (type === "area") assert.ok(plot.includes(`fill="url(#${id})" mask="url(#`));
+  }
+  assert.match(desktop, /fill="var\(--muted\)">80%<\/text>/);
+}
+const labeled = single({ ...plain, chart: { ...progress, colorLabels: true } })[1];
+assert.match(labeled, /fill="url\(#fill-0-stroke\)">55%<\/text>/);
+const dense = single({ ...plain, chart: { ...progress, colorLabels: true,
+  data: Array.from({ length: 11 }, (_, i) => ({ label: String(i + 1), value: 50 + 4 * i })),
+} })[1].split('<div class="reading">')[1];
+assert.match(dense, /fill="var\(--start\)">50%<\/text>/);
+assert.match(dense, /fill="url\(#small-0-stroke\)">\d+%<\/text>/);
+assert.match(dense, /fill="var\(--finish\)">90%<\/text>/);
+assert.ok((dense.match(/class="point-label"/g) ?? []).length < 11);
+assert.doesNotMatch(single({ ...plain, chart: trend })[1], /--start|--finish/);
+assert.throws(() => single({ ...plain, chart: { ...multi, gradient: "red-to-green" } }), /gradient/);
+assert.throws(() => single({ ...plain, chart: { ...trend, gradient: "unknown" } }), /gradient/);
+assert.throws(() => single({ ...plain, chart: { ...trend, colorLabels: true } }), /colorLabels/);
+assert.throws(() => single({ ...plain, chart: { ...progress, colorLabels: "yes" } }), /colorLabels/);
 const twin = single({ ...plain, chart: multi })[1];
 assert.match(twin, /<th scope="row">Start<\/th><td>-2<\/td><td>2<\/td>/);
 assert.match(twin, /stroke-dasharray=/);

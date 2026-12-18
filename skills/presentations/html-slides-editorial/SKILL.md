@@ -61,6 +61,8 @@ Review adjacent slides together. If several repeat the same cards, combine relat
 
 For a trend, use `points` only for insights the headline and plot do not already show. Prefer two short notes. Use `content` for a qualification that affects interpretation. Keep missing intervals as `null`. Move supporting detail to an appendix only when the main talk stands on its own.
 
+When the user wants to show progress from a worse starting point to a better outcome, set `chart.gradient` to `red-to-green` on a single trend. Set `chart.colorLabels` to `true` if the numbers should follow the gradient too. Color follows the sequence, not the height of each point. Keep the default palette when the direction of improvement is unclear.
+
 Trace the main path through its destination. Show known supporting systems in `architecture.shared` when the brief describes their role but not specific connections. Never invent arrows. Split a crowded map at a named boundary.
 
 ## Check what the material supports

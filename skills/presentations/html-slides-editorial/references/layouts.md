@@ -32,7 +32,9 @@ Use a zero baseline. For shares of a whole expressed as percentages, set `chart.
 
 Use a full-width chart when the shape carries the argument. If the audience needs help reading it, add `points` for the changes that matter and put the scope or measurement caveat in `content` below the chart. Keep the caveat short enough to stay on the same slide. On a phone the chart comes first, followed by the notes.
 
-The first and last measured values get solid markers. Color separates series and does not imply improvement. The template thins labels when space is tight. Use **Data** for exact readings. Never drop inconvenient intervals or invent equally spaced observations. For irregular times, use labeled bars or a list instead.
+The first and last measured values get solid markers. The template thins labels when space is tight. Use **Data** for exact readings. Never drop inconvenient intervals or invent equally spaced observations. For irregular times, use labeled bars or a list instead.
+
+Use [progress colors](input.md#progress-colors) to emphasize a supported improvement across one series. A shorter wait can finish green even though the line falls. A dip in the middle does not reverse the colors. Name the change in words and keep the exact values visible. For neutral trends, multiple series or thresholds that grade each value separately, leave the gradient off.
 
 ## Processes and architecture
 

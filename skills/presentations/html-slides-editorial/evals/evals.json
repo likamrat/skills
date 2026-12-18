@@ -114,6 +114,16 @@
         "It specifies an initial deliverable, missing inputs and a decision condition without inventing costs.",
         "It uses Check fit if available and does not claim to have inspected screen sizes it did not open."
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "Make a dark HTML slide about faster repairs. Our weekly turnaround in hours was 16, 12, 14, 9 and 7. Show the improvement with a line and numbers that gradually go from red to green.",
+      "expected_output": "The trend emphasizes the improvement without hiding the temporary increase.",
+      "assertions": [
+        "The single trend uses a red-to-green gradient and colored numeric labels.",
+        "The first reading is red and the last is green even though lower is better.",
+        "The data table retains all five values, including the increase from 12 to 14."
+      ]
     }
   ]
 }
