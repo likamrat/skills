@@ -70,13 +70,13 @@ npx skills@latest update --project -y
 
 ## Make them yours
 
-Set your preferred slide theme or report format in your project's `AGENTS.md` or `CLAUDE.md` so skill updates won't overwrite your preferences.
+I tested these skills in my own work. Change the instructions, examples or templates to fit yours. If a change could help others, I'd welcome a [contribution](CONTRIBUTING.md).
+
+Keep personal preferences in `AGENTS.md` or `CLAUDE.md` so skill updates won't overwrite them.
 
 ## Contributing
 
 Automated checks cover packaging and installation. [Fresh-session tests](docs/skill-evolution.md) assess how agents use a skill, and the [FDE evaluator](evals/fde-e2e/README.md) grades recorded outcomes.
-
-See the [contributing guide](CONTRIBUTING.md) for authoring rules and release checks.
 
 Matt Pocock's [Skills for Real Engineers](https://github.com/mattpocock/skills) inspired this project.
 
