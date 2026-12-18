@@ -2,9 +2,7 @@
 
 Turn an outline, a story, or a lesson into one HTML file that opens offline. Start with a headline and a paragraph. Add a chart, a diagram, or a decision where the audience needs it.
 
-[Install the skill](#install) · [Try the standalone template](assets/template.html) · [Choose a layout](references/layouts.md)
-
-## Gallery
+## Featured examples
 
 Select a thumbnail to open the full-size image.
 
@@ -27,7 +25,7 @@ Turn my workshop outline into offline HTML slides in the Editorial theme.
 Open with a scene from the park and finish with a question for the group.
 ```
 
-The agent copies the template and fills in the [slide plan](references/input.md). The browser checks the plan, lays out the slides and draws the charts. Long passages continue on another slide.
+The agent copies the template and fills in the [slide plan](references/input.md). The browser checks the plan, lays out the slides and draws the charts. Long passages continue on another slide. The [layout guide](references/layouts.md) explains when to use each format.
 
 To highlight improvement, ask for a [red-to-green trend](references/input.md#progress-colors). Choose whether to color just the first and last numbers or every visible reading.
 
