@@ -161,6 +161,16 @@ assert.match(comparison, /Opening<\/span><strong>30<\/strong><i style="width:30%
 assert.match(comparison, /Closing<\/span><strong>60<\/strong><i style="width:60%"/);
 assert.throws(() => single({ ...plain, chart: { ...paired, max: 50 } }), /max/);
 assert.throws(() => single({ ...plain, chart: { ...paired, max: 0 } }), /max/);
+for (const type of ["bars", "columns"]) {
+  const cost = single({ ...plain, chart: {
+    type, label: "Cost per trip", prefix: "$", data: [{ label: "East", value: 14500 }, { label: "West", value: 8000 }],
+  } })[1];
+  assert.match(cost, />\$14,500<\/text>/);
+  assert.match(cost, /West<\/span><strong>\$8,000<\/strong>/);
+  assert.match(single({ ...plain, chart: { ...paired, type, suffix: "%" } })[1], /<strong>60%<\/strong><i style="width:60%"/);
+}
+assert.throws(() => single({ ...plain, chart: { ...paired, prefix: 1 } }), /prefix/);
+assert.match(single({ ...plain, chart: { ...paired, prefix: "<" } })[1], /<strong>&lt;30<\/strong>/);
 
 const points = [
   { label: "Keep", text: "Leave space for returns." },

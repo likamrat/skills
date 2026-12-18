@@ -84,7 +84,7 @@ Separate presentation workflows drift. Numbers change, recommendations move, and
 |---|---|
 | [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn an outline, lesson, story, or report into an offline HTML presentation in the Editorial theme |
 
-**HTML Slides: Editorial** puts the slides, charts, diagrams, fonts, and controls in one file. Open it in a browser with JavaScript enabled. You can present offline, switch between light and dark, or read the same deck on a phone. Select the slide counter to browse thumbnails and **Check fit** to see which slides need scrolling on a phone.
+**HTML Slides: Editorial** puts the slides, charts, diagrams, fonts, and controls in one offline file. Open it in a browser with JavaScript enabled. Desktop previews show one widescreen slide at a time, even in a side panel. Select **Read** for a scrolling layout or **Present** to return to the same slide. Switch between light and dark, or open the slide counter to browse thumbnails and **Check fit**.
 
 [![The same slide in dark mode on desktop and light mode on a phone. A shaded line shows foot traffic peaking at noon, with notes beside the chart on desktop and below it on the phone.](docs/images/html-slides-editorial.png)](skills/presentations/html-slides-editorial/README.md#gallery)
 

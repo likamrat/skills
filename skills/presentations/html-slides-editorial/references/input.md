@@ -59,6 +59,8 @@ For one series, `chart.data` is an array of objects with a text `label` and a nu
 | `area` | One shaded line with two to twelve nonnegative readings |
 | `step` | Two to twelve levels, each held until the next reading |
 
+For bars and columns, use `prefix` for a currency symbol or `suffix` for a unit such as `%`. With `"prefix": "$"`, the number `1250` appears as `$1,250`. Keep the original amounts in `data` and name the currency and period in `label`. Formatting does not change the scale.
+
 For two or three lines, replace `data` with `labels` and `series` on a `line` or `step` chart. `labels` lists the shared intervals. Each series has a distinct `label` and a `values` array of the same length. For example, this chart compares two routes:
 
 ```json

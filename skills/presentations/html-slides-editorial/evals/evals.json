@@ -124,6 +124,16 @@
         "The first reading is red and the last is green even though lower is better.",
         "The data table retains all five values, including the increase from 12 to 14."
       ]
+    },
+    {
+      "id": 13,
+      "prompt": "I have a narrow desktop preview and my colleagues will read this on their phones. Make offline slides about a rental counter. Monthly fees rose from $1,200 to $1,800 and average pickup time fell from seven minutes to four. Does the change pay for itself?",
+      "expected_output": "A widescreen presentation with a separate reading view and an honest comparison of cost and time.",
+      "assertions": [
+        "A narrow desktop panel shows one complete 16:9 slide. Switching to reading and back keeps the selected slide.",
+        "The comparison labels both dollar amounts directly and retains the monthly basis.",
+        "It distinguishes elapsed time from paid time and identifies missing volume, labor and cost information before claiming savings."
+      ]
     }
   ]
 }

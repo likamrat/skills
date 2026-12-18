@@ -10,7 +10,7 @@ For a choice, use `points` to show what each option means. Keep labels parallel 
 
 For a funding request, distinguish the proposed commitment from the next decision. Describe what the investment buys and which result would change the choice. A count alone does not establish the cost of each case, its consequences, or how much an intervention would prevent. If the alternatives cannot be ranked yet, specify the comparison to run and what should wait.
 
-If a short talk spills onto a continuation slide, look for repetition first. Preserve qualifications and citations. The template stacks columns on narrow screens, so each label should make sense without phrases like "on the left."
+If a short talk spills onto a continuation slide, look for repetition first. Preserve qualifications and citations. Reading view stacks columns, so each label should make sense without phrases like "on the left."
 
 ## Figures and charts
 
@@ -30,7 +30,7 @@ Use a zero baseline. For shares of a whole expressed as percentages, set `chart.
 
 ## Pair the trend with its meaning
 
-Use a full-width chart when the shape carries the argument. If the audience needs help reading it, add `points` for the changes that matter and put the scope or measurement caveat in `content` below the chart. Keep the caveat short enough to stay on the same slide. On a phone the chart comes first, followed by the notes.
+Use a full-width chart when the shape carries the argument. If the audience needs help reading it, add `points` for the changes that matter and put the scope or measurement caveat in `content` below the chart. Keep the caveat short enough to stay on the same slide. In reading view the chart comes first, followed by the notes.
 
 The first and last measured values get solid markers. The template thins labels when space is tight. Use **Data** for exact readings. Never drop inconvenient intervals or invent equally spaced observations. For irregular times, use labeled bars or a list instead.
 
@@ -38,9 +38,9 @@ Use [progress colors](input.md#progress-colors) to emphasize a supported improve
 
 ## Processes and architecture
 
-Use `flow` when the audience needs to follow a sequence. Start each label with a verb and describe the handoff in `text`. The steps run across the slide on desktop and down the page on a phone. Use `points` instead if the items have no required order.
+Use `flow` when the audience needs to follow a sequence. Start each label with a verb and describe the handoff in `text`. The steps run across the slide in presentation view and down the page in reading view. Use `points` instead if the items have no required order.
 
-Use `architecture` when the audience needs to see which components connect. Group them by location, responsibility or layer. State what the arrows mean in `content`. If arrows show where records travel, do not also use them to show who owns a component. On a phone, each component lists its destinations.
+Use `architecture` when the audience needs to see which components connect. Group them by location, responsibility or layer. State what the arrows mean in `content`. If arrows show where records travel, do not also use them to show who owns a component. In reading view, each component lists its destinations.
 
 Follow the main path through its destination. A fourth group can separate the final handoff from the system that initiates it. If a service supports the process as a whole, use `shared` for its role without implying a direct link. When a particular connection matters and is known, put the component in a group and draw the arrow instead.
 

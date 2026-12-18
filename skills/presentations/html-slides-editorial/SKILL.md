@@ -71,7 +71,9 @@ Trace the main path through its destination. Show known supporting systems in `a
 - Separate observations from explanations. A change does not establish its cause, impact on an unmeasured outcome, or whether a remedy will work. Leave out unsupported explanations. If the user asks for hypotheses, label them on the slide and say how to check them.
 - State recommendations as proposals. Without a supplied target or benchmark, give the size of a change without calling it large, small, acceptable or easy to fix. Keep any uncertainty that affects the decision in the deck itself.
 
-For an investment decision, name the work to fund, the first deliverable, and what would justify continuing or stopping. Weigh impact and cost as well as frequency. If the figures cannot establish the return, say which inputs are missing and propose a bounded way to collect them. Do not convert an operational change into savings without a basis for the conversion.
+For an investment decision, name the work to fund, the first deliverable, and what would justify continuing or stopping. Weigh impact and cost as well as frequency. Describe a benefit in another setting as a possibility, not a promise. Missing evidence means the result is unknown, not that nobody tested it.
+
+Separate elapsed time, paid work and spending. For a savings estimate, show the volume, labor per unit, rate, costs that would actually fall and added expenses. If inputs are missing, state what to measure and how. A break-even calculation gives a condition, not proof of savings.
 
 ## Make the presentation
 
@@ -83,9 +85,10 @@ For an investment decision, name the work to fund, the first deliverable, and wh
 
 Open the copy directly in a browser. The template validates the plan on opening. If it reports an error, correct the named field in the copy and reload. Shorten labels without changing meaning or units. Long passages continue on another slide.
 
-1. Compare the deck with the brief. Remove sample content, repeated claims and unsupported conclusions. Check arrow directions and use **Data** to verify chart readings and gaps.
+1. Compare the deck with the brief. Remove sample content, repeated claims and unsupported conclusions. Check that the summary and appendix use the same decision criteria. Check arrow directions and use **Data** to verify chart readings and gaps.
 2. Select the slide counter, then **Check fit**. Even in a side panel, this measures desktop artwork and a phone layout for every slide. On flagged slides, cut repetition or split the material. Keep citations and caveats visible. Reload and recheck after edits.
-3. Use the browser's viewport controls when available. Inspect every slide at 1440 × 900 and 390 × 844 in light and dark. Check the bottom of each slide against the navigation bar, diagram reading order, fonts, icons and console errors. Select a thumbnail and verify the progress bar and continuation order.
-4. Report only the views you inspected. If limited to a panel, distinguish the size check from a visual review. If you cannot open the file, say so. Do not build a test runner.
+3. Desktop previews show one 16:9 slide at a time. Narrow touchscreens start in reading view. Use **Read** and **Present** to inspect both layouts on the same slide. Resizing alone does not switch views.
+4. When viewport controls are available, inspect every slide at 1440 × 900 in presentation view and 390 × 844 in reading view, in light and dark. Check the bottom of each slide against the navigation bar, diagram reading order, fonts, icons and console errors. Select a thumbnail and verify the progress bar and continuation order.
+5. Report only the views you inspected. If limited to a panel, distinguish the size check from a visual review. If you cannot open the file, say so. Do not build a test runner.
 
 Return the full path to the HTML file. Do not publish or send the deck on the user's behalf without a separate request.
