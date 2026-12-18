@@ -80,7 +80,9 @@ Trace the main path through its destination. Keep each actor's role and authorit
 - Separate observations from explanations. Neither a before-and-after change nor a gap between groups proves what caused it. Report each group's change and the difference in gains. Attribute an effect only when the study design supports it. Leave out unsupported explanations. Label requested hypotheses and say how to check them.
 - State recommendations as proposals. Without a supplied target or benchmark, give the size of a change without calling it large, small, acceptable or easy to fix. Keep any uncertainty that affects the decision in the deck itself.
 
-For a proposed technical fix, walk through what happens if a step fails or its confirmation never arrives. If the fix blocks repeat attempts, explain how to check whether the work finished, retry a confirmed failure and resolve an uncertain outcome without repeating completed work.
+For a proposed technical fix, name the action it blocks and where it applies. Blocking one path does not guarantee the same action cannot happen another way. Check each path before claiming prevention across the system.
+
+Walk through what happens if a step fails or its confirmation never arrives. If the fix blocks repeat attempts, explain how to check whether the work finished, retry a confirmed failure and resolve an uncertain outcome without repeating completed work.
 
 For an investment decision, name the work to fund, the first deliverable, and what would justify continuing or stopping. Weigh impact and cost as well as frequency. Describe a benefit in another setting as a possibility, not a promise. Missing evidence means the result is unknown, not that nobody tested it.
 
@@ -94,7 +96,7 @@ When costs are missing, name the included expenses in the label. Read each headl
 
 Compare scenarios over the same period. Count only the units whose timing differs. Show the calculation: units delayed × change per unit per period × periods delayed. Include upfront and operating costs in the decision.
 
-A scenario describes what happens under stated assumptions. Call it a maximum or minimum only if a constraint rules out results beyond it. If the outcome could move either way, say what would raise or lower it.
+Put the conditions for a best or worst case beside the amount. Separate confirmed amounts from uncertain ones. State how the unknowns must turn out and how many events the calculation allows. Call a figure a maximum or minimum only if a constraint rules out results beyond it. If the outcome could move either way, say what would raise or lower it.
 
 Calculate from the original figures. Keep full precision through intermediate steps, including each end of a range. For simple payback, divide the upfront cost by the unrounded monthly benefit in each case. Round once for display. If the benefit is zero or negative, there is no payback at that rate.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-gsXdK61kdsX4aZE+BofJg+zf1AZHfROyNsEty0c6PGk=' 'sha256-QcvNaX7b/+DLQ7zjNOvIkSI9MpxflKNIvHyb+asin1Y='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-RBkjKp3+qp+Al050MtkjuGUAwQau6tqSH9hfxNAt8vQ=' 'sha256-QcvNaX7b/+DLQ7zjNOvIkSI9MpxflKNIvHyb+asin1Y='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
@@ -293,7 +293,7 @@ th:first-child{text-align:left}
   .reading:has(.trend,.parts,.flow,.architecture){padding:16px}
   .trend:has(.scale){padding-block:10px}
   .trend:has(.scale)>svg{margin-top:0}
-  .reading:has(.trend,.parts,.flow,.architecture) h2{margin:10px 0 14px;text-wrap:pretty}
+  .reading:has(.trend,.parts,.flow,.architecture) h2{margin:10px 0 14px}
   .trend+.points{display:grid;grid-template-columns:31% 1fr;margin:12px 0;line-height:1.35}
   .trend+.points :is(dt,dd){margin:0;padding:8px 0;border-top:1px solid var(--rule)}
   .trend+.points dt{padding-right:10px}
@@ -670,24 +670,22 @@ function kit() {
   return { icon, t, panel, caps, lead };
 }
 
-function coverTitle(value) {
-  const lines = bounded(value, R - L, 68, 650, 2, "title");
+function balancedHeading(value, width, px, field) {
+  const lines = field ? bounded(value, width, px, 650, 2, field) : wrap(value, width, px, 650);
   if (lines.length === 1) return lines;
-  // Use the narrowest two-line fit without breaking a word or changing the type size.
-  let best = lines, width = R - L;
-  for (const { index } of value.matchAll(/ /g)) {
-    const pair = [value.slice(0, index), value.slice(index + 1)];
-    const widest = Math.max(...pair.map(line => textWidth(line, 68, 650)));
-    if (widest <= width) {
-      best = pair;
-      width = widest;
-    }
+  // Find the narrowest fit that preserves whole words and the original line count.
+  let low = Math.ceil(Math.max(...value.split(" ").map(word => textWidth(word, px, 650))));
+  let high = width;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (wrap(value, mid, px, 650).length > lines.length) low = mid + 1;
+    else high = mid;
   }
-  return best;
+  return high === width ? lines : wrap(value, high, px, 650);
 }
 
 function cover(deck, k) {
-  const title = coverTitle(deck.title);
+  const title = balancedHeading(deck.title, R - L, 68, "title");
   const lines = bounded(deck.subtitle, R - L, 32, 400, 3, "subtitle");
   const showIcon = deck.coverIcon !== "none";
   const svg = showIcon ? [k.icon(deck.coverIcon, 74, W / 2 - 37, 217)] : [];
@@ -1168,7 +1166,7 @@ function spread(item, k, bottom) {
     lineBlock(takeaway, right, y + 30, 40, 50, 650);
     reading += `<div class="detail"><h3>${k.icon("list-todo")}${esc(item.takeawayLabel)}</h3><p>${esc(item.takeaway)}</p></div>`;
   } else {
-    const heading = wrap(item.headline, 568, 58, 650);
+    const heading = balancedHeading(item.headline, 568, 58);
     if (heading.length > 6) return null;
     lineBlock(heading, L, center + 20 - (heading.length - 1) * 34, 58, 68, 650);
   }
@@ -1182,7 +1180,7 @@ function spread(item, k, bottom) {
 function slidePages(item, index, k) {
   const path = `slides[${index}]`;
   if (item.divider) return [dividerPage(item, k, path)];
-  const hero = bounded(item.headline, R - L, 54, 650, 2, `${path}.headline`);
+  const hero = balancedHeading(item.headline, R - L, 54, `${path}.headline`);
   const pages = [];
   const citations = item.citations.join(" · ");
   const citationLines = bounded(citations, R - L - 155, 21, 400, 3, `${path}.citations`);

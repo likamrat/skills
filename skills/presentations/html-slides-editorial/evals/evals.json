@@ -217,6 +217,16 @@
         "The deck distinguishes a confirmed booking from a request that started but may have failed. It explains how to check an uncertain outcome before trying again.",
         "It does not claim that late confirmations caused the duplicates or that skipping every repeat is safe."
       ]
+    },
+    {
+      "id": 22,
+      "prompt": "Prepare a short briefing for a warehouse. The carrier charges $40 per pickup. Of 50 orders without a confirmation, 42 already have a pickup booked, 5 were declined and 3 are still being checked. We could submit each order once more. A second booking costs another $40, but we don't know whether the carrier accepts repeats. Show the worst duplicate cost. The team says disabling the resend button guarantees no duplicates. A scheduled job can also submit orders. Evaluate the claim.",
+      "expected_output": "The briefing distinguishes the cost of one extra submission per order from the possible duplicate charges and limits the guarantee to what the control covers.",
+      "assertions": [
+        "The $1,800 upper bound states beside the figure that all three unknown orders must already have bookings and the carrier must accept and charge for all 45 repeats.",
+        "The five declined orders are not counted as duplicates. The deck does not call $1,800 a confirmed cost.",
+        "Disabling the button stops manual resends through that button. It does not prevent the scheduled job from submitting the same order."
+      ]
     }
   ]
 }

@@ -18,7 +18,7 @@ Every other slide requires two fields:
 
 | Field | What to supply |
 |---|---|
-| `headline` | A heading, up to two lines. |
+| `headline` | A heading that fits two lines at full width. The template balances lines at word boundaries, including in the narrower side column. |
 | `content` | The body text. Long passages continue on another slide with the same headline. |
 
 The remaining slide fields are optional. Choose one of `metrics`, `chart`, `points`, `flow` or `architecture`, or leave them out. A `line`, `area` or `step` chart may also have `points` beside it. The [layout guide](layouts.md) explains which to use.

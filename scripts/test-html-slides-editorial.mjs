@@ -140,6 +140,19 @@ assert.equal(titleLines.join(" "), longTitle);
 assert.equal(titleLines.length, 2);
 assert.ok(titleLines.every(line => line.split(" ").length >= 3), `Unbalanced title: ${titleLines.join(" / ")}`);
 assert.ok(balanced.includes(`<h1>${longTitle}</h1>`));
+for (const [headline, layout, size, count] of [
+  ["Replacing every damaged shelf could cost the library $4,500", { takeaway: "Check the estimate." }, 54, 2],
+  ["The library bus made three more stops", {}, 58, 3],
+]) {
+  const [, page] = single({ ...plain, headline, ...layout });
+  const lines = [...page.matchAll(/<text [^>]*font-size="(\d+)"[^>]*>([^<]+)<\/text>/g)]
+    .filter(match => Number(match[1]) === size).map(match => match[2]);
+  assert.equal(lines.join(" "), headline);
+  assert.equal(lines.length, count);
+  assert.ok(lines.every(line => line.includes(" ")), `Isolated headline word: ${lines.join(" / ")}`);
+  assert.ok(page.includes(`<h2>${headline}</h2>`));
+}
+assert.throws(() => single({ ...plain, headline: "Too long for two lines. ".repeat(10) }), /Shorten slides\[0\]\.headline/);
 assert.throws(() => render({ title: "Quiz", hideUpcomingPreviews: "true", slides: [plain] }), /hideUpcomingPreviews/);
 assert.doesNotMatch(cover, /A &lt; B/);
 assert.doesNotMatch(cover, /<svg x=/, "A deck without a cover icon must not inherit the sample artwork.");
