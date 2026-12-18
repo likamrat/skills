@@ -128,6 +128,19 @@ for (const [change, reason] of [
 
 const [cover, body] = single(plain);
 assert.doesNotMatch(cover, /A &lt; B/);
+assert.doesNotMatch(cover, /<svg x=/, "A deck without a cover icon must not inherit the sample artwork.");
+assert.equal(render({ title: "Workshop", coverIcon: "none", slides: [plain] }).pages[0], cover);
+const icons = JSON.parse(await read("assets/icons.json"));
+for (const [coverIcon, drawing] of Object.entries(icons)) {
+  const [page] = render({ title: "Workshop", coverIcon, slides: [plain] }).pages;
+  for (const view of page.split('<div class="reading">')) {
+    assert.ok(view.includes(drawing), `Missing ${coverIcon} on the cover`);
+    assert.match(view, /<svg x="[^"]+"[^>]*aria-hidden="true"/);
+  }
+}
+for (const coverIcon of ["constructor", "__proto__", "<svg/>", null, false]) {
+  assert.throws(() => render({ title: "Workshop", coverIcon, slides: [plain] }), /coverIcon/);
+}
 assert.match(body, /<h2>A &lt; B &amp; C<\/h2>/);
 assert.match(body, /&lt;\/script&gt; is text/);
 assert.doesNotMatch(body, /<footer>|<h3>|<figure|class="metrics"/);

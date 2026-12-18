@@ -8,6 +8,7 @@ Use valid JSON with double quotes and no comments. Encode every literal `<` as `
 |---|---|
 | `title` | The cover title, up to two lines. |
 | `subtitle` | Optional text below the cover title. |
+| `coverIcon` | Optional name: `plane`, `chart`, `network`, `briefcase`, `book-open`, `notebook`, `list-todo`, `layout-grid` or `grid-2x2`. Omit it or use `none` for a plain cover. |
 | `slides` | A nonempty array in presentation order. The renderer adds the cover separately. |
 
 A chapter divider takes only `divider` (a short title) and an optional `subtitle`. For example, `{"divider":"Behind the cart"}` starts a section without a body paragraph.

@@ -10,7 +10,7 @@ Turn your notes into a single HTML presentation that works offline. Present in w
 | **Connected steps** | **Progress with colored numbers** |
 | [![Four steps take a book from selection to checkout.](../../../docs/images/html-slides-editorial/flow.png)](../../../docs/images/html-slides-editorial/flow.png?raw=true) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png?raw=true) |
 
-[All 28 examples](../../../docs/html-slides-editorial-gallery.md)
+[All 30 examples](../../../docs/html-slides-editorial-gallery.md)
 
 ## Install
 
@@ -23,7 +23,7 @@ Turn my workshop outline into offline HTML slides in the Editorial theme.
 Open with a scene from the park and finish with a question for the group.
 ```
 
-For a [red-to-green trend](references/input.md#progress-colors), specify whether to color the endpoints or all visible values. See the [layout guide](references/layouts.md) for other chart and diagram options.
+The cover can use a [bundled icon](references/input.md) or just the title and subtitle. For a [red-to-green trend](references/input.md#progress-colors), specify whether to color the endpoints or all visible values. See the [layout guide](references/layouts.md) for other chart and diagram options.
 
 **Check fit** flags overflow, split words and slides that need scrolling on a 390 × 844 phone. **Data** shows every reading on a trend chart, including gaps.
 

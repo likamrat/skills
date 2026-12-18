@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-jvHEhmRZNScoNoqWUrB0nOGYogQNmjrcGp9/S8Mn3MQ=' 'sha256-uRE+Ulzkri7ZaIXbkOydaRV3r7/lpt0Q2k60GmWiDTg='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-m3oDr9WBtbh+CA42yePbvBwVKGhw66ZuCTjQaYqA3xQ=' 'sha256-uRE+Ulzkri7ZaIXbkOydaRV3r7/lpt0Q2k60GmWiDTg='">
 <title>Editorial slides</title>
 <!-- Edit the JSON below in your copy. Encode every literal less-than sign as \u003c. -->
 <script id="slide-plan" type="application/json">
 {
   "title": "A library on wheels",
+  "coverIcon": "book-open",
   "subtitle": "Planning a neighborhood book cart",
   "slides": [
     {
@@ -332,6 +333,10 @@ th:first-child{text-align:left}
 <script id="editorial">
 "use strict";
 const glyphs = {
+  "plane": "<path d=\"M12 2Q14 2 14 6V9L22 14V16L14 13.5V18L17 20.5V22L12 21L7 22V20.5L10 18V13.5L2 16V14L10 9V6Q10 2 12 2Z\"/>",
+  "chart": "<path d=\"M3 3V21H22M6 15L11 9L15 12L21 5\"/><circle cx=\"21\" cy=\"5\" r=\"1.5\"/>",
+  "network": "<rect x=\"9\" y=\"2\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"M12 7V12M5 16V12H19V16\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"16\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"/>",
+  "briefcase": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 7V4Q8 3 9 3H15Q16 3 16 4V7M2 11L10 14H14L22 11M12 13V16\"/>",
   "book-open": "<path d=\"M12 7v14\"></path><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"></path>",
   "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>",
   "list-todo": "<rect x=\"3\" y=\"5\" width=\"6\" height=\"6\" rx=\"1\"></rect><path d=\"m3 17 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path>",
@@ -494,9 +499,13 @@ function validateArchitecture(value, path) {
 }
 
 function validateSlides(input) {
-  fields(input, "deck", ["title", "subtitle", "slides"]);
+  fields(input, "deck", ["title", "subtitle", "coverIcon", "slides"]);
   const title = text(input.title, "title");
   const subtitle = "subtitle" in input ? text(input.subtitle, "subtitle") : "";
+  const coverIcon = "coverIcon" in input ? text(input.coverIcon, "coverIcon") : "none";
+  if (coverIcon !== "none" && !Object.hasOwn(glyphs, coverIcon)) {
+    throw new Error(`coverIcon must be none or one of: ${Object.keys(glyphs).join(", ")}.`);
+  }
   const slides = list(input.slides, "slides").map((item, i) => {
     const at = `slides[${i}]`;
     if (item && Object.hasOwn(item, "divider")) {
@@ -552,7 +561,7 @@ function validateSlides(input) {
     if ("takeaway" in item) result.takeaway = text(item.takeaway, `${at}.takeaway`);
     return result;
   });
-  return { title, subtitle, slides };
+  return { title, subtitle, coverIcon, slides };
 }
 
 const W = 1600, H = 900, L = 88, R = W - L;
@@ -619,13 +628,14 @@ function kit() {
 function cover(deck, k) {
   const title = bounded(deck.title, R - L, 68, 650, 2, "title");
   const lines = bounded(deck.subtitle, R - L, 32, 400, 3, "subtitle");
-  const svg = [k.icon("book-open", 74, W / 2 - 37, 217)];
+  const showIcon = deck.coverIcon !== "none";
+  const svg = showIcon ? [k.icon(deck.coverIcon, 74, W / 2 - 37, 217)] : [];
   title.forEach((line, i) => svg.push(k.t(W / 2, 430 - (title.length - i - 1) * 78, line, 68, 650, "middle")));
   svg.push(`<rect x="${W / 2 - 28}" y="476" width="56" height="3" rx="1" fill="var(--accent)"/>`);
   lines.forEach((line, i) => svg.push(k.t(W / 2, 550 + i * 42, line, 32, 400, "middle", "muted")));
   return {
     svg: svg.join(""),
-    reading: `<div class="cover">${k.icon("book-open", 48)}<h1>${esc(deck.title)}</h1>${deck.subtitle ? `<p>${esc(deck.subtitle)}</p>` : ""}</div>`,
+    reading: `<div class="cover">${showIcon ? k.icon(deck.coverIcon, 48) : ""}<h1>${esc(deck.title)}</h1>${deck.subtitle ? `<p>${esc(deck.subtitle)}</p>` : ""}</div>`,
   };
 }
 

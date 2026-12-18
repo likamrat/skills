@@ -155,6 +155,16 @@
         "The phone layout keeps the dollar amounts and their labels readable, with no words squeezed into vertical fragments.",
         "The rendered main talk has four slides after the cover, including any continuations."
       ]
+    },
+    {
+      "id": 16,
+      "prompt": "Make a short decision deck with a plain cover. Branch leads review refund requests before payment. Three branches reported $9,000 less in monthly handling costs and $2,000 less in postage. I don't know whether handling includes postage. We can add six more branches now or add two and decide on the other four after three months. What might waiting cost? Would an earlier check help?",
+      "expected_output": "The decision stays at three months. The deck distinguishes review from approval and shows how overlapping costs affect the estimate.",
+      "assertions": [
+        "The cover has no icon. The workflow describes review without assuming approval or payment of every request.",
+        "At the reported per-branch rates, waiting on four branches for three months gives a $36,000 difference if postage is included and $44,000 if separate. Neither is guaranteed savings.",
+        "An earlier check is optional and does not silently replace the three-month decision or shorten the financial comparison."
+      ]
     }
   ]
 }
