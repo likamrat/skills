@@ -24,13 +24,17 @@ I built that design into a reusable template with light and dark themes. The ski
 
 ## Install
 
+Run this command once to install the skill. It downloads the package from this GitHub repository.
+
 ```bash
 npx skills@latest add likamrat/skills --skill html-slides-editorial
 ```
 
-In the **GitHub Copilot app**, open **Customize** and use the marketplace settings next to the marketplace list. Add `likamrat/skills`, then find `html-slides-editorial` and select **Install**. Choose either the app or the command above, not both.
+Alternatively, in the **GitHub Copilot app**, open **Customize** and use the marketplace settings next to the marketplace list. Add `likamrat/skills`, then find `html-slides-editorial` and select **Install**.
 
 ## Use
+
+The template, font, icons and source checker come with the skill. Creating and viewing slides requires no downloads or connection to GitHub.
 
 ```text
 Turn my workshop outline into offline HTML slides in the Editorial theme.
@@ -51,7 +55,7 @@ To edit a copy by hand, replace the JSON inside `slide-plan` with [your own plan
 
 For a live reveal, open the slide counter and choose **Hide upcoming previews**, or press **Alt+P**. Future slides show only their numbers. Use **Show upcoming previews** to restore them.
 
-The separate [source checker](assets/check-sources.html) checks third-party files locally before the agent reads them.
+The [source checker](assets/check-sources.html) checks selected files locally without displaying their contents. A clear result does not certify a file as safe. If a file needs review, summarize the relevant facts in your own words instead of sharing the original.
 
 ## License
 
