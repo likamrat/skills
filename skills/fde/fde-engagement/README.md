@@ -1,5 +1,7 @@
 # Forward deployed engineering (FDE) engagement skill
 
+[Install](#install) | [Walkthrough](#fictional-walkthrough) | [View on skills.sh](https://skills.sh/likamrat/skills/fde-engagement) | [All skills](https://github.com/likamrat/skills#skills)
+
 Use this Agent Skill to practice FDE judgment, conduct a customer engagement, review FDE work, or produce a decision-focused readout.
 
 The skill first checks whether FDE fits the problem. It uses authorized evidence to map the workflow and asks who handles exceptions before proposing an architecture. It blocks production recommendations until the required checks pass.

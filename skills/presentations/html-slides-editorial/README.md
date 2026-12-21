@@ -1,5 +1,7 @@
 # HTML Slides: Editorial
 
+[Install](#install) | [Featured examples](#featured-examples) | [View on skills.sh](https://skills.sh/likamrat/skills/html-slides-editorial) | [All skills](https://github.com/likamrat/skills#skills)
+
 I wanted a consistent look for my presentations, from a quick overview with a few charts to an architecture deep dive with detailed diagrams. GitHub's clean, minimal interface and color palette inspired the design.
 
 I built that design into a reusable template with light and dark themes. The skill turns your notes into HTML slides you can present in widescreen or read on your phone, even offline.
@@ -26,7 +28,7 @@ I built that design into a reusable template with light and dark themes. The ski
 
 To try the slides before installing, open the [sample deck on GitHub](https://github.com/likamrat/skills/blob/main/skills/presentations/html-slides-editorial/assets/template.html), select **Download raw file** and open the saved file in a browser. On the foot traffic slide, select **Data** to see the counts behind the chart.
 
-Install [HTML Slides: Editorial](https://skills.sh/likamrat/skills/html-slides-editorial) with the skills.sh command:
+To install HTML Slides: Editorial, run:
 
 ```bash
 npx skills@latest add likamrat/skills --skill html-slides-editorial

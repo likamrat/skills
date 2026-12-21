@@ -3,15 +3,15 @@
 [![skills.sh installs](https://skills.sh/b/likamrat/skills?label=installs&style=flat-square&v=2)](https://skills.sh/likamrat/skills)
 [![Validate skills](https://github.com/likamrat/skills/actions/workflows/validate-skills.yml/badge.svg?branch=main)](https://github.com/likamrat/skills/actions/workflows/validate-skills.yml)
 
-I turn tasks from my day-to-day work into [Agent Skills](https://agentskills.io/specification.md) for the community to use and adapt.
+I turn tasks from my day-to-day work into [Agent Skills](https://agentskills.io/specification.md) for the community to use and adapt. [Browse the full collection on skills.sh](https://skills.sh/likamrat/skills).
 
 ## Skills
 
-| Skill | Use it for |
-|---|---|
-| [`fde-engagement`](skills/fde/fde-engagement/README.md) | Decide whether forward deployed engineering (FDE) fits the problem. Map the workflow, test the solution and plan the handoff. |
-| [`fde-readout`](skills/fde/fde-readout/README.md) | Turn findings and recommendations into interactive HTML and editable PowerPoint slides from one plan. |
-| [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn notes into offline HTML slides with charts and architecture diagrams. [Browse 36 examples](docs/html-slides-editorial-gallery.md) or [try the sample deck](skills/presentations/html-slides-editorial/README.md#install). |
+| Skill | Use it for | Examples |
+|---|---|---|
+| [`fde-engagement`](skills/fde/fde-engagement/README.md) | Decide whether forward deployed engineering (FDE) fits the problem. Map the workflow, test the solution and plan the handoff. | [Invoice approval walkthrough](skills/fde/fde-engagement/README.md#fictional-walkthrough) |
+| [`fde-readout`](skills/fde/fde-readout/README.md) | Turn FDE findings and recommendations into interactive HTML and editable PowerPoint slides from one plan. | [Customer readout in both formats](skills/fde/fde-readout/README.md#example) |
+| [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn notes into offline HTML slides with charts and architecture diagrams. | [Gallery](docs/html-slides-editorial-gallery.md) and [sample deck](skills/presentations/html-slides-editorial/README.md#install) |
 
 ## Installation (30-second setup)
 
