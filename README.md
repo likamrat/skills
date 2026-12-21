@@ -11,7 +11,7 @@ I turn tasks from my day-to-day work into [Agent Skills](https://agentskills.io/
 |---|---|
 | [`fde-engagement`](skills/fde/fde-engagement/README.md) | Decide whether forward deployed engineering (FDE) fits the problem. Map the workflow, test the solution and plan the handoff. |
 | [`fde-readout`](skills/fde/fde-readout/README.md) | Turn findings and recommendations into interactive HTML and editable PowerPoint slides from one plan. |
-| [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn notes into a single offline HTML presentation with charts, diagrams and a phone reading view. |
+| [`html-slides-editorial`](skills/presentations/html-slides-editorial/README.md) | Turn notes into offline HTML slides with charts and architecture diagrams. [Browse 36 examples](docs/html-slides-editorial-gallery.md) or [try the sample deck](skills/presentations/html-slides-editorial/README.md#install). |
 
 ## Installation (30-second setup)
 
