@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Forward Deployed Engineering",
+      "skills": ["fde-engagement", "fde-readout"]
+    },
+    {
+      "title": "Presentations",
+      "skills": ["html-slides-editorial"]
+    }
+  ]
+}

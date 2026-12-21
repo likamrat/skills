@@ -6,7 +6,7 @@ license: MIT
 compatibility: Use local file tools to copy and edit the template. Open the result in a browser with JavaScript enabled.
 metadata:
   author: likamrat
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # HTML Slides: Editorial
