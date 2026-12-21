@@ -36,6 +36,9 @@ Alternatively, in the **GitHub Copilot app**, open **Customize** and use the mar
 
 The template, font, icons and source checker come with the skill. Creating and viewing slides requires no downloads or connection to GitHub.
 
+> [!NOTE]
+> When working with documents from other people, review them for sensitive information and unintended instructions before sharing them with your agent. The skill includes a local [source checker](assets/check-sources.html), but it cannot guarantee that a file is safe.
+
 ```text
 Turn my workshop outline into offline HTML slides in the Editorial theme.
 Open with a scene from the park and finish with a question for the group.
@@ -54,8 +57,6 @@ To edit a copy by hand, replace the JSON inside `slide-plan` with [your own plan
 **Read** and **Present** switch views without losing your place. Print gives you one 16:9 slide per page.
 
 For a live reveal, open the slide counter and choose **Hide upcoming previews**, or press **Alt+P**. Future slides show only their numbers. Use **Show upcoming previews** to restore them.
-
-The [source checker](assets/check-sources.html) checks selected files locally without displaying their contents. A clear result does not certify a file as safe. If a file needs review, summarize the relevant facts in your own words instead of sharing the original.
 
 ## License
 
