@@ -1,10 +1,16 @@
 # HTML Slides: Editorial
 
-[Install](#install) | [Featured examples](#featured-examples) | [View on skills.sh](https://skills.sh/likamrat/skills/html-slides-editorial) | [All skills](https://github.com/likamrat/skills#skills)
+[Install](#install) | [Watch demo](#demo) | [Featured examples](#featured-examples) | [View on skills.sh](https://skills.sh/likamrat/skills/html-slides-editorial) | [All skills](https://github.com/likamrat/skills#skills)
 
 I wanted a consistent look for my presentations, from a quick overview with a few charts to an architecture deep dive with detailed diagrams. GitHub's clean, minimal interface and color palette inspired the design.
 
 I built that design into a reusable template with light and dark themes. The skill turns your notes into HTML slides you can present in widescreen or read on your phone, even offline.
+
+## Demo
+
+Watch eight foot traffic counts become a chart, then see the same slide in dark mode and on a phone.
+
+https://github.com/user-attachments/assets/e79d7e7e-0df5-4bb6-b126-95103e9d58d6
 
 ## Featured examples
 
