@@ -3,10 +3,12 @@
   "groupings": [
     {
       "title": "Forward Deployed Engineering",
+      "description": "Plan a customer engagement, test the solution and present the decision in HTML or PowerPoint.",
       "skills": ["fde-engagement", "fde-readout"]
     },
     {
       "title": "Presentations",
+      "description": "Turn notes into HTML slides with charts and architecture diagrams. Present offline or read the same file on a phone.",
       "skills": ["html-slides-editorial"]
     }
   ]

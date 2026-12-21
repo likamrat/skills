@@ -2,7 +2,7 @@
   "name": "likamrat-skills",
   "version": "0.1.0",
   "private": true,
-  "description": "Agent Skills that describe how specific work should be carried out with AI",
+  "description": "Agent Skills for offline HTML presentations, forward deployed engineering and customer decision readouts.",
   "repository": {
     "type": "git",
     "url": "https://github.com/likamrat/skills.git"
@@ -11,6 +11,10 @@
   "license": "MIT",
   "keywords": [
     "agent-skills",
+    "html-slides",
+    "html-presentations",
+    "architecture-diagrams",
+    "data-visualization",
     "ai-at-work",
     "role-specific-ai",
     "forward-deployed-engineering",

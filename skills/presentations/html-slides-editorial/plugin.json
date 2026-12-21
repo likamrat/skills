@@ -1,6 +1,6 @@
 {
   "name": "html-slides-editorial",
-  "description": "Create offline HTML presentations with charts, architecture diagrams, light and dark themes, and a phone reading view.",
+  "description": "Turn notes into HTML slides with charts and architecture diagrams. Present offline in light or dark mode, or read the same file on a phone.",
   "version": "0.1.2",
   "author": { "name": "likamrat" },
   "license": "MIT"

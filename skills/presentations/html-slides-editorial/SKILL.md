@@ -1,7 +1,7 @@
 ---
 name: html-slides-editorial
 description: >-
-  Use when the user wants HTML slides in the Editorial theme or a self-contained presentation that opens offline in a browser. Works with outlines, talks, lessons, stories, proposals, reports, and slide plans in JSON.
+  Use when the user wants HTML slides in the Editorial theme, a browser presentation or an offline slide deck. Turn notes, outlines, reports or JSON slide plans into a self-contained HTML presentation with charts, architecture diagrams and sources. Present in widescreen or read on a phone.
 license: MIT
 compatibility: Use local file tools to copy and edit the template. Open the result in a browser with JavaScript enabled.
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 # HTML Slides: Editorial
 
-Apply the Editorial theme to the user's material. Let the purpose of the talk guide the slide order and wording. Deliver one self-contained HTML file. For an editable PowerPoint, a customer engagement decision readout, or a live dashboard, use the workflow for that format.
+Create HTML slides for talks, lessons, stories and proposals. Use the Editorial theme for charts, architecture diagrams and step-by-step explanations. Let the purpose of the talk guide the slide order and wording. Deliver one self-contained HTML file that opens offline in a browser. For an editable PowerPoint, a customer engagement decision readout, or a live dashboard, use the workflow for that format.
 
 Work offline. Resolve bundled assets from the installed skill directory and user files from the caller's workspace. The README's install command is for the user, not part of making slides. Never install or update software, start a server, upload material or fetch external resources. If a bundled asset is missing, stop and report it.
 

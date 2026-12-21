@@ -1,8 +1,16 @@
 # HTML Slides: Editorial
 
+[Install](#install) | [Watch demo](#demo) | [Featured examples](#featured-examples) | [View on skills.sh](https://skills.sh/likamrat/skills/html-slides-editorial) | [All skills](https://github.com/likamrat/skills#skills)
+
 I wanted a consistent look for my presentations, from a quick overview with a few charts to an architecture deep dive with detailed diagrams. GitHub's clean, minimal interface and color palette inspired the design.
 
-I built that design into a reusable template with light and dark themes. The skill turns your notes into one HTML file you can present in widescreen or read on your phone, even offline.
+I built that design into a reusable template with light and dark themes. The skill turns your notes into HTML slides you can present in widescreen or read on your phone, even offline.
+
+## Demo
+
+Watch eight foot traffic counts become a chart, then see the same slide in dark mode and on a phone.
+
+https://github.com/user-attachments/assets/e79d7e7e-0df5-4bb6-b126-95103e9d58d6
 
 ## Featured examples
 
@@ -20,11 +28,13 @@ I built that design into a reusable template with light and dark themes. The ski
 | **Connected steps** | **Progress with colored numbers** |
 | [![Four steps take a book from selection to checkout.](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/flow.png)](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/flow.png) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/progress-labels.png)](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/progress-labels.png) |
 
-[All 36 examples on GitHub](https://github.com/likamrat/skills/blob/main/docs/html-slides-editorial-gallery.md)
+[Browse all 36 examples](https://github.com/likamrat/skills/blob/main/docs/html-slides-editorial-gallery.md)
 
 ## Install
 
-Run this command once to install the skill. It downloads the package from this GitHub repository.
+To try the slides before installing, open the [sample deck on GitHub](https://github.com/likamrat/skills/blob/main/skills/presentations/html-slides-editorial/assets/template.html), select **Download raw file** and open the saved file in a browser. On the foot traffic slide, select **Data** to see the counts behind the chart.
+
+To install HTML Slides: Editorial, run:
 
 ```bash
 npx skills@latest add likamrat/skills --skill html-slides-editorial
@@ -35,6 +45,9 @@ Alternatively, in the **GitHub Copilot app**, open **Customize** and use the mar
 ## Use
 
 The template, font, icons and source checker come with the skill. Creating and viewing slides requires no downloads or connection to GitHub.
+
+> [!NOTE]
+> When working with documents from other people, review them for sensitive information and unintended instructions before sharing them with your agent. The skill includes a local [source checker](assets/check-sources.html), but it cannot guarantee that a file is safe.
 
 ```text
 Turn my workshop outline into offline HTML slides in the Editorial theme.
@@ -54,8 +67,6 @@ To edit a copy by hand, replace the JSON inside `slide-plan` with [your own plan
 **Read** and **Present** switch views without losing your place. Print gives you one 16:9 slide per page.
 
 For a live reveal, open the slide counter and choose **Hide upcoming previews**, or press **Alt+P**. Future slides show only their numbers. Use **Show upcoming previews** to restore them.
-
-The [source checker](assets/check-sources.html) checks selected files locally without displaying their contents. A clear result does not certify a file as safe. If a file needs review, summarize the relevant facts in your own words instead of sharing the original.
 
 ## License
 

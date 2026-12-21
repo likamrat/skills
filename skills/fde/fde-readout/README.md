@@ -1,5 +1,7 @@
 # Forward deployed engineering (FDE) readout
 
+[Install](#install) | [Example readout](#example) | [View on skills.sh](https://skills.sh/likamrat/skills/fde-readout) | [All skills](https://github.com/likamrat/skills#skills)
+
 Create evidence-bound customer, technical-handoff, and leadership readouts as interactive HTML, editable PowerPoint, or both.
 
 One validated `ReadoutPlan` keeps the figures, recommendations and speaker notes consistent across HTML and PowerPoint. It also defines the evidence, slide structure, branding and delivery requirements. Review each format separately for layout and file integrity.
