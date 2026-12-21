@@ -114,6 +114,19 @@ for (const skillFile of skillFiles) {
 
 check(new Set(names).size === names.length, "skill names must be unique");
 
+const { groupings } = JSON.parse(await readFile(join(root, "skills.sh.json"), "utf8"));
+const groupedSkills = groupings.flatMap((group) => {
+  check(
+    group.title?.trim() && Array.isArray(group.skills) && group.skills.length > 0,
+    "Each skills.sh group needs a title and at least one skill",
+  );
+  return group.skills;
+});
+check(
+  JSON.stringify(groupedSkills.sort()) === JSON.stringify([...names].sort()),
+  "skills.sh.json must list every published skill exactly once",
+);
+
 const marketplace = JSON.parse(
   await readFile(join(root, ".github", "plugin", "marketplace.json"), "utf8"),
 );

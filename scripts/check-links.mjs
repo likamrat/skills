@@ -148,8 +148,9 @@ async function inspectMarkdown(path) {
     }
   }
 
+  // A linked image ends its source URL before the enclosing link's destination.
   const barePattern = /https?:\/\/[^\s<>"'`]+/g;
-  for (const match of searchable.matchAll(barePattern)) {
+  for (const match of searchable.replaceAll(")](", " ").matchAll(barePattern)) {
     const url = trimUrl(match[0]);
     if (!linkedUrls.has(url)) externalUrls.add(url);
   }

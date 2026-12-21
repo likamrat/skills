@@ -57,7 +57,7 @@ A draft can move under `skills/` after its trigger cases, behavior evals, packag
 5. Add deterministic scripts only for repeatable checks or fragile operations.
 6. Add behavior evals and near-miss trigger fixtures.
 7. Add the skill path to the root `package.json` `skills` array.
-8. Add the skill to the root README catalog.
+8. Add the skill to the root README catalog and list its name in one group in [skills.sh.json](skills.sh.json).
 9. Give every skill README an `## Install` section with a copyable `npx skills@latest add likamrat/skills --skill <skill-name>` command. Replace `<skill-name>` with the skill's directory name.
 10. Run `npm run check`.
 

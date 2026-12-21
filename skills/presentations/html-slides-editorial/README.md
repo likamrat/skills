@@ -16,11 +16,11 @@ I built that design into a reusable template with light and dark themes. The ski
 
 | Architecture diagram | Shaded line with notes |
 |:---:|:---:|
-| [![A loan register updates the catalog and sends a receipt to the printer.](../../../docs/images/html-slides-editorial/architecture.png)](../../../docs/images/html-slides-editorial/architecture.png?raw=true) | [![Foot traffic peaks at noon, with notes beside the plot and a source below.](../../../docs/images/html-slides-editorial/area.png)](../../../docs/images/html-slides-editorial/area.png?raw=true) |
+| [![A loan register updates the catalog and sends a receipt to the printer.](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/architecture.png)](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/architecture.png) | [![Foot traffic peaks at noon, with notes beside the plot and a source below.](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/area.png)](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/area.png) |
 | **Connected steps** | **Progress with colored numbers** |
-| [![Four steps take a book from selection to checkout.](../../../docs/images/html-slides-editorial/flow.png)](../../../docs/images/html-slides-editorial/flow.png?raw=true) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](../../../docs/images/html-slides-editorial/progress-labels.png)](../../../docs/images/html-slides-editorial/progress-labels.png?raw=true) |
+| [![Four steps take a book from selection to checkout.](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/flow.png)](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/flow.png) | [![On-time returns rise from 48% to 96%. The line and numbers shift from red to green.](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/progress-labels.png)](https://raw.githubusercontent.com/likamrat/skills/main/docs/images/html-slides-editorial/progress-labels.png) |
 
-[All 36 examples](../../../docs/html-slides-editorial-gallery.md)
+[All 36 examples on GitHub](https://github.com/likamrat/skills/blob/main/docs/html-slides-editorial-gallery.md)
 
 ## Install
 

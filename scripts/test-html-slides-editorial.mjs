@@ -1,12 +1,21 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { runInNewContext } from "node:vm";
 
 const root = process.argv[2] ?? fileURLToPath(new URL("../skills/presentations/html-slides-editorial/", import.meta.url));
 const read = async path => (await readFile(join(root, path), "utf8")).replaceAll("\r\n", "\n");
+const readme = await read("README.md");
+const readmeUrl = pathToFileURL(join(root, "README.md"));
+const skillUrl = new URL(".", readmeUrl);
+for (const [, target] of readme.matchAll(/\]\(([^)\r\n]+)\)/g)) {
+  const url = new URL(target, readmeUrl);
+  if (url.protocol === "https:") continue;
+  assert.ok(url.href.startsWith(skillUrl.href), `README link leaves the installed skill: ${target}`);
+  await access(url);
+}
 const template = await read("assets/template.html");
 const checker = await read("assets/check-sources.html");
 const { evals } = JSON.parse(await read("evals/evals.json"));
